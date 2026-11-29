@@ -89,14 +89,14 @@ runs x 28.66-32.66 through a d4.8 window in rib_f, the d2 x 1 magnet sits in its
 corner (x 32.6-33.0, y 31.0-36.3) and the TMAG5273 moves to x 33.2-35.2 (package + shells check PASS, G-codes re-sliced).
 
 ## Cart A v2.3: live cart check (2026-11-29, guest carts in Claude's browser, nothing ordered)
-For **2 pumps** (the 2 assembled boards) plus 1 spare motor. V = price in the cart that day, incl. VAT unless noted; E = estimate.
+For **2 pumps** (the 2 assembled boards); the motors are already ordered. V = price in the cart that day, incl. VAT unless noted; E = estimate.
 | Shop | Items in the cart | Goods | Shipping | Total |
 |---|---|---|---|---|
-| precisionminidrives.com (HK) | 3 x NFP-608-26.45-SGM (6.03 each, EUR view; 6.60 USD) | 18.09 | 32.00 DHL / FedEx Express to DE (free above 150 USD, code FREE-SHIPPING) | **50.09 V** (+ import VAT on delivery possible) |
+| precisionminidrives.com (HK) | ~~3 x NFP-608-26.45-SGM~~: **already ordered by the owner** (removed from the cart; the cart showed 6.03 each + 32.00 express shipping) | - | - | **0** |
 | AliExpress | z12 m0.3 pinion 1.98 bore, 10 pcs (4.49); 3 x z40 m0.3 1.98 bore (2.49 each); diametric magnet Radial-D2x1mm, 50 pcs (9.69) | 21.65 | 0.56 | **22.21 V** |
 | GHW-Modellbau | DIN 975 M2 x 500 brass rod (2.60); DIN 934 M2 brass nut, 50 (3.80); DIN 963 M2 x 12 countersunk A2, 50 (8.75) | 15.15 | from 5.90 | **21.05 V** |
 | Amazon.de | Loctite 648 5 ml (8.29, B0000WRNVM); Loctite superglue gel 3 g (6.99, B005HJQ3FK); 2 mm steel balls 440C, 50 (5.26, B0FDR7GFJY); 1 mm double-sided foam tape 6 mm x 12 m (6.79, B0BC28KP2N); clear 2 mm acrylic rod 5 x 250 mm (4.42, B07QVHH991) | 31.75 | 0 on an eligible first order, else per account | **31.75 V** |
-| **Carts total** | | | | **125.10** |
+| **Carts total** | | | | **75.01** |
 | JLC3DP (not in a cart: uploads are blocked in Claude's browser) | nylon set: OpenTube_A bottom 9.20 + top 8.57 + yoke + pusher + button plunger cm3, MJF PA12 | about 12 per set (0.28 USD/g x 1.6, min 1.5 USD per part) + black dye | 8-18 USD | **about 20-30 E per set** |
 | JLCPCB (not orderable) | cart A board 6 layers, 5 PCBs, 2 assembled | | | **about 315 E**; STM32C011F4U6TR (C5456188) still stock 0 on 2026-11-29 |
 Owner already has: Ampul cells, cartridges, Insight adapters. Loctite 648 + superglue (15.28) can be dropped if already at hand.

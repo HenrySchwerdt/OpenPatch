@@ -16,8 +16,8 @@ joint; the seamless gate checked the package model instead of the loft). All gat
 import + views). Print **TEST5** (1 h 12, adaptive layers) first; full halves BODEN6 (2 h 53) / DECKEL7 (2 h 38). TEST4, BODEN5,
 DECKEL6 and older are obsolete.
 
-Live cart check 2026-11-29 (`docs/CART-ORDER.md`, last section, nothing ordered): motors 50.09 (3 pcs, 32 of it express
-shipping), AliExpress 22.21, GHW 21.05, Amazon 31.75: **125 EUR in carts** for 2 pumps; nylon about 20-30 per set (estimate),
+Live cart check 2026-11-29 (`docs/CART-ORDER.md`, last section, nothing ordered): motors already ordered by the owner;
+AliExpress 22.21, GHW 21.05, Amazon 31.75: **75 EUR in carts** for 2 pumps; nylon about 20-30 per set (estimate),
 board about 315 (estimate, STM32C011 still stock 0). TEST5 / BODEN6 / DECKEL7 are on the printer card.
 
 ## Cart A v2.2: lock face in the halves, screwed closed (2026-11-28, mechanical)
