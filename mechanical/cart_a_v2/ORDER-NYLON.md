@@ -43,6 +43,23 @@ A spare pair of halves costs little extra and saves a re-order if a fit needs a 
    afterwards.
 2. The lock switch reading (adapter locked / free) still needs a bench check with the real board: margins 0.17 / 0.20 mm.
 
+## Printability check 2026-11-29 (`mjf_printability.py` -> `../out/cart_a_v2_mjf/print/printability_report.json`): DO NOT ORDER YET
+JLC3DP MJF rules: wall >= 0.8 mm (1.0 recommended), holes >= 1.5, assembly clearance 0.2-0.4, details >= 0.5-0.8, escape holes for
+enclosed hollows (none here: every part is one closed shell without inner voids). Wall thickness measured by rays from every B-rep face
+into the material (exact OCCT), checked in SolidCraft sections. Findings:
+1. **Top half, the 5 nut pockets:** hex AF 4.15 (corners d4.79) inside the d4.4 screw columns: about 0.11 mm wall at the flats and
+   the corners break out. Cannot be printed; the nuts would turn when the closing screws are tightened. Fix: local nut boss d6.4
+   (0.8 mm wall at the corners) over the nut height + 0.8.
+2. **Yoke:** the M2 nut pocket is open toward +x, the delivery direction; the nut pushes against nothing when the pump delivers
+   (only friction or glue, and glue holds badly on PA12); the floor behind it (retract side) is 0.4 mm. Fix: capture the nut on both
+   sides (side-insert slot, 0.8 mm walls) -> yoke 3.2 instead of 2.0 long; the yoke budget is 2.4 (free length 26.1 - stroke 23.7),
+   so the stroke drops by 0.8 mm (1.59 -> about 1.54 ml deliverable), or a DIN 439 flat nut (1.2 high) keeps it to -0.4 mm.
+3. **Pusher:** 0.4 mm floor between the stem press hole and the front face. Fix: press hole 0.4 shorter (floor 0.8).
+4. **Button plunger:** the retaining collar is 0.6 thick. Fix: 0.8 (it moves down only by the 0.3 button stroke; free below).
+Harmless (MJF rounds them): the feathered start / end of the tongue (x 7.0-8 and 61-64, near side) and a feather edge where the
+lock face's lowered strip runs out at the far front corner (x 70-71.9, y 48.9): 0.06-0.1 mm tips, no load, no fit surface.
+The same findings 1-4 hold for the FDM files (FDM nut pocket AF 4.1 in d4.4: 0.15 mm).
+
 ## JLC3DP quote 2026-11-29 (owner's order set, prepared in the owner's browser; saving to the cart needs the JLC3DP login)
 MJF PA12-HP, black, dyed black, qty 2 each, customs 'Plastic Enclosure': bottom 7.02, top 6.52, yoke 2.10, button plunger 2.10,
 pusher_tab 2.10 USD = **19.84 USD** + 1.50 USD Global Standard Direct Line to DE (9-11 days). JLC3DP Black Friday: 10 USD nylon coupon.
