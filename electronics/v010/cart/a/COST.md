@@ -131,3 +131,24 @@ Other levers without a new layout: Global Standard Direct Line shipping instead 
 fewer part types (1.53 USD per unique part: merging resistor values in A1 saves about 10 EUR).
 With a new layout only: all parts on one side -> Economic PCBA (about 40 EUR less).
 Estimate with coupons + cheaper shipping: **about 200-215 EUR** instead of 304 (5 PCBs, 2 assembled, incl. VAT).
+
+## Live JLC quote in the owner's account (2026-11-29, DEV gerbers + jlc-a6-dev BOM / CPL, NOT saved to the cart)
+JLC read the gerbers as a 6-layer 21.41 x 31.36 board. Options: 0.8 mm, FR4 TG155, ENIG 1U", epoxy filled + capped vias (free),
+min via 0.2 / 0.35 (+ mandatory 4-wire Kelvin test), confirm production file, 5 PCBs; Standard PCBA both sides, 2 boards, JLC edge
+rails, confirm parts placement.
+| Line | EUR |
+|---|---|
+| PCB (special offer 29.23, ENIG 15.71, TG155 3.13, 0.2 mm via 15.68, Kelvin test 15.42, confirm file 0.96, ...) | 80.21 |
+| PCBA setup / stencil | 47.05 / 15.11 |
+| Components, 37 lines incl. attrition (STM32C011 excluded: stock 0) | 51.03 |
+| Feeder loading (extended parts) | 50.97 |
+| PCB assembly fixture | 15.11 |
+| X-ray (HJ-840 LGA) / hand soldering (USB-C shell legs) / SMT / placement confirm / manual / packing | 3.01 / 3.30 / 2.12 / 0.41 / 0.16 / 0.46 |
+| **Total without shipping and VAT** | **268.93** |
++ STM32C011 pre-order (5 pcs, about 9 EUR), shipping (DHL 21.20 or Global Standard Direct Line), import VAT 19 %:
+**about 355 EUR** without coupons (the 304 EUR estimate missed the fixture, X-ray, hand soldering and parts attrition);
+with the Black Friday coupons (PCB 6-32L 40 USD, PCBA 15-30 USD, parts 15 USD) and the cheaper shipping about 270-290 EUR.
+JLC checks: BOM matched 37 / 38 (5 rows only flagged for mixed designator prefixes, correct parts; USB-C "difficult part, reviewed
+after ordering"; AND3 C54929506 3D model made after payment, +1 day). 3D placement preview top + bottom: every part on its pads,
+pin 1 / polarity consistent (U1, U3, U5, U6, U7A/B, U8, U10, U20, Q1, QBA, U32-U34), SW2 lever toward the lock pin, J2 opening toward
+the plug side; J3 (AVX IDC) has no JLC 3D model (placeholder): checked in JLC's placement confirmation. No DFM error shown on upload.
