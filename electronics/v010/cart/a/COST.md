@@ -90,4 +90,9 @@ The A board carries parts on both sides, so it needs **Standard PCBA**. Fee tier
 | 5 PCBs, **2 assembled** | 77.85 | 40.79 | 115.63 | 21.42 | 48.58 | **about 304 EUR** |
 | 5 PCBs, 5 assembled | 77.85 | 100.39 | 115.63 | 21.42 | 59.91 | **about 375 EUR** |
 Fixed share (PCB + fees + shipping + VAT) about 256 EUR; each further assembled board adds only about 24 EUR (parts 20.4 + VAT),
-so "one board" costs about the same as two (the 2nd board about 24 EUR). Still blocked: STM32C011F4U6TR stock 0 (2026-11-29).
+so "one board" costs about the same as two (the 2nd board about 24 EUR).
+**STM32C011F4U6TR (2026-11-29):** stock 0, but JLC lists it as a **pre-order part** (minimum 5, about 9.85 USD, estimated lead time
+about 11 days): pre-order it into the owner's JLC parts library, then place the PCBA order; not a hard blocker. Why it ran out: on
+2026-11-24 (owner rule "only parts in JLC stock") it had 35 pieces and was flagged low, but nothing was reserved; by 2026-11-27 it
+was 0. The same die in TSSOP-20 (STM32C011F6P6, C5456198) has 6366 in stock but needs a different footprint (re-layout).
+Other thin lines on 2026-11-29: HJ-840 (C50052094) 68, AVX 9175 IDC (C7434809) 94: buy them into the parts library with the pre-order.
