@@ -1,0 +1,23 @@
+{
+ "solids": 1,
+ "valid": true,
+ "volume_cm3": 0.078,
+ "bbox_mm": [
+  11.1,
+  8.5,
+  8.5
+ ],
+ "mesh": {
+  "open_edges": 0,
+  "tolerance": 0.005,
+  "angular": 0.05,
+  "sliver_edges": 0
+ },
+ "handle": {
+  "len": 10.5,
+  "w": 1.4,
+  "into_disc": 0.2,
+  "r_center": 3.4
+ },
+ "pass": true
+}

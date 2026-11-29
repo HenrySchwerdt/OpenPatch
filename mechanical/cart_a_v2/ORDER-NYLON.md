@@ -15,7 +15,8 @@ face, outline at the face = the adapter outline, no hole in a lock feature.
 | `OpenTube_A_bottom.stl` | bottom half with the lock face (lower half), tongue, 2 pins, 5 screw holes | 9.20 cm3 | 1 |
 | `OpenTube_A_top.stl` | top half with the lock face (upper half), groove, 5 nut pockets, button + LED holes | 8.57 cm3 | 1 |
 | `OpenTube_A_yoke.stl` | yoke (lead screw nut + stem) | 0.19 cm3 | 1 |
-| `OpenTube_A_pusher.stl` | pusher disc | 0.06 cm3 | 1 |
+| `OpenTube_A_pusher_tab.stl` | pusher disc **with a breakaway handle** (JLC3DP refuses parts under 2 x 2 x 10 mm; the plain pusher is 8.5 x 8.5 x 2.3): cut the 1.4 x 1.4 handle off the disc back face and file flush (`mjf_pusher_tab.py`, SolidCraft checked) | 0.08 cm3 | 1 |
+| (`OpenTube_A_pusher.stl`) | plain pusher, for services without a minimum size | 0.06 cm3 | - |
 | `OpenTube_A_button_plunger.stl` | button plunger | 0.07 cm3 | 1 |
 
 Material / process: **MJF (HP Multi Jet Fusion) PA12, dyed black**, standard finish (bead-blasted). SLS PA12 black also works.
@@ -41,3 +42,7 @@ A spare pair of halves costs little extra and saves a re-order if a fit needs a 
    outline, 1.16 mm off the bore (loose). Fix `../print/A_lock/make_face.py` first if not - the nylon parts cannot be adjusted
    afterwards.
 2. The lock switch reading (adapter locked / free) still needs a bench check with the real board: margins 0.17 / 0.20 mm.
+
+## JLC3DP quote 2026-11-29 (owner's order set, prepared in the owner's browser; saving to the cart needs the JLC3DP login)
+MJF PA12-HP, black, dyed black, qty 2 each, customs 'Plastic Enclosure': bottom 7.02, top 6.52, yoke 2.10, button plunger 2.10,
+pusher_tab 2.10 USD = **19.84 USD** + 1.50 USD Global Standard Direct Line to DE (9-11 days). JLC3DP Black Friday: 10 USD nylon coupon.
