@@ -101,3 +101,19 @@ For **2 pumps** (the 2 assembled boards); the motors are already ordered. V = pr
 | JLCPCB | cart A board 6 layers, 5 PCBs, 2 assembled | | | **about 304 E** (`electronics/v010/cart/a/COST.md`); STM32C011F4U6TR (C5456188) stock 0 but a JLC **pre-order part**: min 5, about 9.85 USD, about 11 days lead time |
 Checked against the v2.3 part list (`mechanical/cart_a_v2/package.py` parts()): the first cart missed the 2 gear thrust washers and the lock pin; added. Owner already has: motors (ordered), Ampul cells, cartridges, Insight adapters. Loctite 648 + superglue (15.28) can be dropped if already at hand.
 Other nylon services: Craftcloud (compares many MJF shops) asks to accept its terms before it quotes: not done without the owner's OK. At about 9 EUR per set incl. shipping JLC3DP is hard to beat.
+
+### Amazon-only variant (owner 2026-11-29: "everything mechanical from Amazon, then only PCBWay + Amazon")
+Guest basket in Claude's browser, nothing ordered; replaces the AliExpress + GHW lines except the magnet. **73.85 EUR** (+ 3.49 shipping for the shims).
+| Part | Amazon listing | Price | Delivery (shown) |
+|---|---|---|---|
+| Pinion m0.3 z12, 4.2 x 4 mm, 2 mm tight fit, 10 pcs | B0FXLQWKRJ | 9.73 | 18 Dec |
+| Gear m0.3 z40, d12.6 x 2 mm, 2 mm tight fit, 5 pcs | B0FHPDTWKH | 12.84 | 18 Dec |
+| M2 x 0.4 brass threaded rod 2 x 150 mm + 4 brass nuts (lead screw + yoke nut) | B0FSXHKFCL | 5.59 | 7 Dec |
+| M2 A2 set: 30 x M2 x 12 countersunk (DIN 7991 hex socket, head d4.0 vs d3.8 of DIN 965: sits about 0.1 proud) + 220 nuts | B0DJ96B1G2 | 7.99 | 7 Dec |
+| 2 mm stainless 304 rod, 6 x 100 mm (lock pin 3.1, stem 26.9) | B0D1CD2SMY | 4.15 | 5 Dec |
+| DIN 988 shim 3 x 6 x 0.2 A2, 10 pcs (gear thrust washers) | B0DCVQ5PS1 | 1.80 (+3.49) | 4 Dec |
+| Loctite 648, superglue gel, 2 mm balls, 1 mm foam tape, 2 mm acrylic rod | as above | 31.75 | 3-7 Dec |
+**Not on Amazon.de: the diametric 2 x 1 magnet** (only axial ones, which do not work for the TMAG5273 angle): AliExpress
+1005010279518166 "Radial-D2x1mm" 9.69 + 0.56. Since AliExpress is needed for it anyway, the z12 / z40 there cost 11.96 instead of
+22.57 and arrive about 7-9 Dec instead of 18 Dec.
+Nylon at PCBWay: 3D printing is RFQ only (no instant price); JLC3DP instant 19.24 USD for 2 sets.

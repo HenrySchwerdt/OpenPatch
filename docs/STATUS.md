@@ -23,6 +23,10 @@ Amazon 31.75: **80 EUR in carts** for 2 pumps; nylon about 20-30 per set (estima
 it ran out because it was only flagged low (35 on 2026-11-24), not reserved. HJ-840 68 / cell IDC 94: reserve them with it.
 Nylon live quote (JLC3DP, 2026-11-29): 2 sets MJF PA12 black 17.74 USD + 1.50 shipping to DE; the pusher is below JLC3DP's
 10 mm minimum (print it FDM). PCBWay board alternative: PCB 48.82 USD + assembly 88 USD for 2 (parts extra), see cart/a/COST.md.
+Owner 2026-11-29: boards from PCBWay, mechanics from Amazon. Amazon basket 73.85 EUR has every mechanical part except the diametric
+2 x 1 magnet (not on amazon.de: AliExpress). Before the board order: J2 plug check with the real motor (ordered), the HIGH review
+finding (lock switch margin) and J3 lead gauge -> revision A1; PCBWay promos found: PCBA shipping up to 29 USD free (1-20 pcs),
+5 USD new-member coupon; no PCBWay Black Friday code found (JLC's runs to 2 Dec).
 Smallest board order: JLC assembles at least 2 boards; 5 PCBs + 2 assembled about 304 EUR, 5 assembled about 375 EUR
 (`electronics/v010/cart/a/COST.md`, current Standard PCBA fee tiers).
 
