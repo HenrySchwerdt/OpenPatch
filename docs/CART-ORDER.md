@@ -113,6 +113,8 @@ Guest basket in Claude's browser, nothing ordered; replaces the AliExpress + GHW
 | 2 mm stainless 304 rod, 6 x 100 mm (lock pin 3.1, stem 26.9) | B0D1CD2SMY | 4.15 | 5 Dec |
 | DIN 988 shim 3 x 6 x 0.2 A2, 10 pcs (gear thrust washers) | B0DCVQ5PS1 | 1.80 (+3.49) | 4 Dec |
 | Loctite 648, superglue gel, 2 mm balls, 1 mm foam tape, 2 mm acrylic rod | as above | 31.75 | 3-7 Dec |
+One-click link that puts all 11 items into the owner's own Amazon basket (opens a sign-in / confirm page in the owner's browser):
+https://www.amazon.de/gp/aws/cart/add.html?ASIN.1=B0FXLQWKRJ&Quantity.1=1&ASIN.2=B0FHPDTWKH&Quantity.2=1&ASIN.3=B0FSXHKFCL&Quantity.3=1&ASIN.4=B0DJ96B1G2&Quantity.4=1&ASIN.5=B0D1CD2SMY&Quantity.5=1&ASIN.6=B0DCVQ5PS1&Quantity.6=1&ASIN.7=B0000WRNVM&Quantity.7=1&ASIN.8=B005HJQ3FK&Quantity.8=1&ASIN.9=B0FDR7GFJY&Quantity.9=1&ASIN.10=B0BC28KP2N&Quantity.10=1&ASIN.11=B07QVHH991&Quantity.11=1
 **Not on Amazon.de: the diametric 2 x 1 magnet** (only axial ones, which do not work for the TMAG5273 angle): AliExpress
 1005010279518166 "Radial-D2x1mm" 9.69 + 0.56. Since AliExpress is needed for it anyway, the z12 / z40 there cost 11.96 instead of
 22.57 and arrive about 7-9 Dec instead of 18 Dec.
