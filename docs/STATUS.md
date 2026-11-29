@@ -19,6 +19,8 @@ DECKEL6 and older are obsolete.
 Live cart check 2026-11-29 (`docs/CART-ORDER.md`, last section, nothing ordered): motors already ordered by the owner;
 AliExpress 22.21, GHW 21.05, Amazon 31.75: **75 EUR in carts** for 2 pumps; nylon about 20-30 per set (estimate),
 board about 315 (estimate, STM32C011 still stock 0). TEST5 / BODEN6 / DECKEL7 are on the printer card.
+Smallest board order: JLC assembles at least 2 boards; 5 PCBs + 2 assembled about 304 EUR, 5 assembled about 375 EUR
+(`electronics/v010/cart/a/COST.md`, current Standard PCBA fee tiers).
 
 ## Cart A v2.2: lock face in the halves, screwed closed (2026-11-28, mechanical)
 Owner print of v2.1: head never seamless / not sitting well, two rear hooks too weak, no tongue and groove; cartridge fits. Owner:

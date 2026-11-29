@@ -80,3 +80,14 @@ Difference at 5 boards: 6 layers +21.76 EUR on the PCB (77.85 vs 56.09), +25.9 E
 is B's live 4-layer quote plus the high-precision extras B's 6-layer quote listed (0.2 mm drill, 4-wire test, TG155): **re-quote it**;
 the 4-layer board also needs filled + capped vias in pads (HJ-840, U30 pad 6, USB D-, J2, driver pads), free on 6 layers but an
 extra option on 4 layers that is **not priced** here. PCBA fees are JLC's published standard model (E).
+
+## Smallest order (owner question 2026-11-29: "only one board?")
+JLC cannot assemble a single board: **PCBA minimum is 2 boards** (Economic 2-50, Standard 2-80,000; the PCB minimum is 5).
+The A board carries parts on both sides, so it needs **Standard PCBA**. Fee tiers from JLC's help page "PCB Assembly Cost"
+(read 2026-11-29): setup 51.12 USD double-sided, stencil 16.42 USD double-sided, 1.53 USD per unique part (38 lines = 58.14).
+| Order | PCB 6 L (E) | parts | PCBA fees | shipping | import VAT 19 % | **total** |
+|---|---|---|---|---|---|---|
+| 5 PCBs, **2 assembled** | 77.85 | 40.79 | 115.63 | 21.42 | 48.58 | **about 304 EUR** |
+| 5 PCBs, 5 assembled | 77.85 | 100.39 | 115.63 | 21.42 | 59.91 | **about 375 EUR** |
+Fixed share (PCB + fees + shipping + VAT) about 256 EUR; each further assembled board adds only about 24 EUR (parts 20.4 + VAT),
+so "one board" costs about the same as two (the 2nd board about 24 EUR). Still blocked: STM32C011F4U6TR stock 0 (2026-11-29).
