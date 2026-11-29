@@ -152,3 +152,15 @@ JLC checks: BOM matched 37 / 38 (5 rows only flagged for mixed designator prefix
 after ordering"; AND3 C54929506 3D model made after payment, +1 day). 3D placement preview top + bottom: every part on its pads,
 pin 1 / polarity consistent (U1, U3, U5, U6, U7A/B, U8, U10, U20, Q1, QBA, U32-U34), SW2 lever toward the lock pin, J2 opening toward
 the plug side; J3 (AVX IDC) has no JLC 3D model (placeholder): checked in JLC's placement confirmation. No DFM error shown on upload.
+
+### Cheaper without a redesign (checked 2026-11-29 against the live quote)
+| Lever | Saving (EUR, before VAT) | Note |
+|---|---|---|
+| OSP instead of ENIG | 15.71 | JLC offers OSP on this 6-layer board (it was the default); flat finish, fine for the LGA / QFN parts; only the 3 spare bare PCBs age |
+| FR4 TG135 instead of TG155 | 3.13 | JLC's standard material, fine for two reflow passes |
+| Global Standard Direct Line instead of DHL Express | about 15 | slower; check the price at checkout |
+| Black Friday coupons (to 2 Dec) | about 60-80 | PCB 6-32L 40 USD, PCBA 15 / flash 30 USD, parts 15 USD (maybe usable on the STM32 pre-order) |
+| 0.25 mm via drills instead of 0.20 (would drop the 0.2 mm via fee 15.68 + 4-wire test 15.42) | **not possible without re-routing** | KiCad DRC on a scratch copy: 199 hole-clearance violations (hole edge < 0.2 mm to other copper) |
+The STM32C011F4U6TR cannot be sourced inside the PCBA order (JLC part search: no idle stock, no other source in the dialog): JLC
+pre-order (5 pcs) first, or a redesign to the in-stock TSSOP-20 STM32C011F6P6 (C5456198, 6316 pcs; larger footprint, re-place + re-route).
+Estimate with OSP + TG135 + cheaper shipping + coupons + STM32 pre-order: **about 220-240 EUR incl. VAT** (instead of about 355).
