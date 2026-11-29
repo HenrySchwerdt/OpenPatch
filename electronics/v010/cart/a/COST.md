@@ -164,3 +164,17 @@ the plug side; J3 (AVX IDC) has no JLC 3D model (placeholder): checked in JLC's 
 The STM32C011F4U6TR cannot be sourced inside the PCBA order (JLC part search: no idle stock, no other source in the dialog): JLC
 pre-order (5 pcs) first, or a redesign to the in-stock TSSOP-20 STM32C011F6P6 (C5456198, 6316 pcs; larger footprint, re-place + re-route).
 Estimate with OSP + TG135 + cheaper shipping + coupons + STM32 pre-order: **about 220-240 EUR incl. VAT** (instead of about 355).
+
+## Board order checklist (prepared 2026-11-29 in the owner's JLC account; nothing paid)
+1. **STM32C011F4U6TR pre-order:** 5 pcs in the JLC parts cart (8.67 EUR, price confirmed within 48 h after payment, about 11 days).
+   The owner pays it; the parts then land in "My Parts Lib".
+2. **Coupons claimed** (Payments > Coupon): BF PCB 6-32L 36.54 EUR (PCB over 73.08, valid to 2026-12-18); PCBA flash 27.41 EUR
+   (over 91.35, to 2026-12-13); BF PCBA 13.70 and BF PCBA Parts 13.70 (over 91.35, to 2026-12-18); new-user PCB 5.48 / SMT 9.14 /
+   shipping 9.14 (to 2026-12-28). Usually one coupon per order line: use PCB 6-32L + PCBA flash.
+3. **Quote "openpatch-cart-a-gerbers"** (saved PCBA quote, DEV gerbers + jlc-a6-dev BOM / CPL): when the STM32 is in the parts lib,
+   open it, in the BOM step pick U30 from "My Inventory", and set **ENIG** again: OSP is 15.78 EUR cheaper (64.43 vs 80.21) but puts
+   the PCB under the 73.08 minimum of the 36.54 EUR coupon (ENIG with coupon 43.67). Keep: 6 layers, 0.8 mm, TG155 (forced by the
+   0.2 mm vias), epoxy filled + capped vias, confirm production file, 2 boards both sides, confirm parts placement.
+4. **Shipping EuroPacket 5.02 EUR** (4-7 days; Global Standard 1.37 is limited to 150 USD value; DHL Express 21.20).
+Expected: PCB 43.67 + PCBA 161.32 (188.73 - 27.41) + U30 feeder about 1.4 + STM32 8.67 + shipping 5.02 = **about 220 EUR before
+import VAT, about 262 EUR with 19 % VAT** (instead of about 355 EUR).
