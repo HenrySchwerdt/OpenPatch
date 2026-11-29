@@ -21,6 +21,8 @@ AliExpress 22.21, GHW 26.25 (incl. the 2 gear thrust washers + d2 silver steel f
 Amazon 31.75: **80 EUR in carts** for 2 pumps; nylon about 20-30 per set (estimate). TEST5 / BODEN6 / DECKEL7 are on the printer card.
 **STM32C011F4U6TR is a JLC pre-order part** (stock 0, min 5, about 9.85 USD, about 11 days): pre-order it, then order the board;
 it ran out because it was only flagged low (35 on 2026-11-24), not reserved. HJ-840 68 / cell IDC 94: reserve them with it.
+Nylon live quote (JLC3DP, 2026-11-29): 2 sets MJF PA12 black 17.74 USD + 1.50 shipping to DE; the pusher is below JLC3DP's
+10 mm minimum (print it FDM). PCBWay board alternative: PCB 48.82 USD + assembly 88 USD for 2 (parts extra), see cart/a/COST.md.
 Smallest board order: JLC assembles at least 2 boards; 5 PCBs + 2 assembled about 304 EUR, 5 assembled about 375 EUR
 (`electronics/v010/cart/a/COST.md`, current Standard PCBA fee tiers).
 
