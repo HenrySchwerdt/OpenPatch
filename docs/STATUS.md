@@ -1,7 +1,7 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-11-28 (cart A v2.3: back to the FACE4 lock face, test coupon TEST5)**.
+> It is updated on every push. Last updated: **2026-11-29 (cart A v2.3: TEST5 on the printer card; live cart prices for 2 pumps)**.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
 Owner on TEST4: the adapter sits loose and slips; FACE4 (`u8.png`, A_lock coupon of 2026-11-26) had the best shape and fit, everything
@@ -15,6 +15,10 @@ the board is unchanged. Owner: everything smooth: no seam groove any more, pure 
 joint; the seamless gate checked the package model instead of the loft). All gates pass (package, shells FDM + MJF, SolidCraft
 import + views). Print **TEST5** (1 h 12, adaptive layers) first; full halves BODEN6 (2 h 53) / DECKEL7 (2 h 38). TEST4, BODEN5,
 DECKEL6 and older are obsolete.
+
+Live cart check 2026-11-29 (`docs/CART-ORDER.md`, last section, nothing ordered): motors 50.09 (3 pcs, 32 of it express
+shipping), AliExpress 22.21, GHW 21.05, Amazon 31.75: **125 EUR in carts** for 2 pumps; nylon about 20-30 per set (estimate),
+board about 315 (estimate, STM32C011 still stock 0). TEST5 / BODEN6 / DECKEL7 are on the printer card.
 
 ## Cart A v2.2: lock face in the halves, screwed closed (2026-11-28, mechanical)
 Owner print of v2.1: head never seamless / not sitting well, two rear hooks too weak, no tongue and groove; cartridge fits. Owner:
