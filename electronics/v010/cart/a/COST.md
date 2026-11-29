@@ -116,3 +116,18 @@ LCSC numbers, KiCad-convention centroid, DEV gerbers) in case it is needed later
 - PCBWay itself: 5 USD new-member coupon; PCBA shipping up to 29 USD free (1-20 pcs, already in the quote above).
 - Christmas sale: in 2025 it ran 28 Nov - 31 Dec with up to 60 % off and coupons of 5-200 USD (cnx-software, 2025-12-03); the 2026
   page is not live yet (404 on 2026-11-29). The A1 order will fall into that window: check the event page before ordering.
+
+## Cheaper at JLC (2026-11-29)
+JLC Black Friday 2026 (jlcpcb.com/events/black-friday-2026, runs to 2 Dec ET; coupons must be claimed in the owner's account,
+limited quantities, check the expiry date under "My Coupons"):
+| Coupon | Value | Fits this order |
+|---|---|---|
+| BF PCB 6-32L | 40 USD off | yes (6 layers) |
+| BF PCBA | 15 USD off | yes |
+| BF PCBA Parts | 15 USD off | yes |
+| Flash: PCBA 30 USD off 100 (resets daily 10:00 ET) | 30 USD | yes, instead of BF PCBA if available |
+| JLC3DP Black Friday (nylon) | up to 47 USD in coupons | nylon parts |
+Other levers without a new layout: Global Standard Direct Line shipping instead of DHL (about 15 EUR less, slower, <= 1.5 kg);
+fewer part types (1.53 USD per unique part: merging resistor values in A1 saves about 10 EUR).
+With a new layout only: all parts on one side -> Economic PCBA (about 40 EUR less).
+Estimate with coupons + cheaper shipping: **about 200-215 EUR** instead of 304 (5 PCBs, 2 assembled, incl. VAT).
