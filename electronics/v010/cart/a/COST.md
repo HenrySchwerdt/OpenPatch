@@ -97,16 +97,17 @@ about 11 days): pre-order it into the owner's JLC parts library, then place the 
 was 0. The same die in TSSOP-20 (STM32C011F6P6, C5456198) has 6366 in stock but needs a different footprint (re-layout).
 Other thin lines on 2026-11-29: HJ-840 (C50052094) 68, AVX 9175 IDC (C7434809) 94: buy them into the parts library with the pre-order.
 
-## Other board house: PCBWay (instant quotes 2026-11-29, nothing ordered)
-| Item | PCBWay (V) | JLC (from the table above) |
-|---|---|---|
-| PCB 31.4 x 21.4, 6 layers, 0.8 mm, ENIG, 4 / 4 mil, 0.2 mm holes, 5 pcs | **48.82 USD** (3-4 days); via-in-pad filling not in the instant quote (extra, ask) | 77.85 EUR (POFV included) |
-| Assembly, both sides, 2 boards, turnkey (38 unique / 65 SMD / 6 fine-pitch parts) | **88 USD** assembly service; parts at market price after their BOM review (not quoted yet) | 115.63 EUR fees + 40.79 parts |
-| Shipping | DHL about 27-29 USD (US figure); PCBA shipping discount on the quote page | 21.42 EUR |
-Net before VAT: PCBWay about 170-195 EUR (+ via-in-pad + parts markup) against JLC 256 EUR. PCBWay buys parts from distributors
-(DigiKey / Mouser / LCSC), so the JLC stock problem of the STM32C011 would not apply; downsides: manual quote and parts review
-(1-2 days), parts purchasing adds about a week, and the price is only final after their review.
-
+## Other board house: PCBWay (quotes 2026-11-29 in the owner's PCBWay account, nothing ordered)
+**Correction:** the first PCBWay figure (48.82 USD) was a 2-layer price (the 6-layer click had not registered). Real 6-layer quotes,
+31.4 x 21.4, 0.8 mm, ENIG, 4 / 4 mil, 0.2 mm holes, 5 pcs:
+| PCBWay option | PCB price (V) |
+|---|---|
+| tented vias (no fill) | 174.92 USD (5-6 days) |
+| via-in-pad **or** all vias resin filled + capped (needed: HJ-840 ring, USB D-, J2, driver pads) | **570.57 USD** (10-11 days) |
+Assembly 2 boards both sides 88 USD + parts; shipping 28.95 USD offset by the PCBA shipping discount.
+**PCBWay total about 660 USD + parts + VAT (about 750 EUR) against JLC about 304 EUR** (POFV is free on 6 layers at JLC).
+Verdict: order the board at JLC (STM32C011 as a pre-order part). The PCBWay package stays in `pcbway-a6-dev/` (BOM with MPN +
+LCSC numbers, KiCad-convention centroid, DEV gerbers) in case it is needed later.
 
 ### PCBWay coupons (2026-11-29, for the A1 order; none tested, PCBWay checks them only at checkout in the owner's account)
 - Creator codes from YouTube sponsor spots, each **10 USD off orders over 30 USD** (wethrift.com success rate this week):
