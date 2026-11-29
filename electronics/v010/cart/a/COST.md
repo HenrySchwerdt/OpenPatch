@@ -107,3 +107,11 @@ Net before VAT: PCBWay about 170-195 EUR (+ via-in-pad + parts markup) against J
 (DigiKey / Mouser / LCSC), so the JLC stock problem of the STM32C011 would not apply; downsides: manual quote and parts review
 (1-2 days), parts purchasing adds about a week, and the price is only final after their review.
 
+
+### PCBWay coupons (2026-11-29, for the A1 order; none tested, PCBWay checks them only at checkout in the owner's account)
+- Creator codes from YouTube sponsor spots, each **10 USD off orders over 30 USD** (wethrift.com success rate this week):
+  `PCBWAY-PETERSRIPOL-10` (74 %, worked yesterday), `PCBWAY-BPS.SPACE-10` (68 %), `PCBWAY-JAMESBRUTON-10` (62 %),
+  `PCBWAY-THENEXTLAYER-10` (49 %). Usually one coupon per order.
+- PCBWay itself: 5 USD new-member coupon; PCBA shipping up to 29 USD free (1-20 pcs, already in the quote above).
+- Christmas sale: in 2025 it ran 28 Nov - 31 Dec with up to 60 % off and coupons of 5-200 USD (cnx-software, 2025-12-03); the 2026
+  page is not live yet (404 on 2026-11-29). The A1 order will fall into that window: check the event page before ordering.

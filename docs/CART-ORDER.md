@@ -103,6 +103,7 @@ Checked against the v2.3 part list (`mechanical/cart_a_v2/package.py` parts()): 
 Other nylon services: Craftcloud (compares many MJF shops) asks to accept its terms before it quotes: not done without the owner's OK. At about 9 EUR per set incl. shipping JLC3DP is hard to beat.
 
 ### Amazon-only variant (owner 2026-11-29: "everything mechanical from Amazon, then only PCBWay + Amazon")
+**Bought by the owner 2026-11-29** (the 11 items below, 73.85 EUR, in the owner's own Amazon account). Still to buy: the diametric magnet (AliExpress).
 Guest basket in Claude's browser, nothing ordered; replaces the AliExpress + GHW lines except the magnet. **73.85 EUR** (+ 3.49 shipping for the shims).
 | Part | Amazon listing | Price | Delivery (shown) |
 |---|---|---|---|
