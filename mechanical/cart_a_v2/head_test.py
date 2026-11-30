@@ -102,8 +102,15 @@ def outline_kopf13() -> list[tuple[float, float]]:
     y_lo, y_hi, x_hi = base[:, 1].min(), base[:, 1].max(), base[:, 0].max()
     far = ph[ph[:, 0] > FAR_X]
     far = np.c_[np.minimum(far[:, 0], x_hi), np.clip(far[:, 1], y_lo, y_hi)]
-    pts = np.vstack([base[base[:, 0] <= FAR_X], far])
+    x_far = float(far[:, 0].max())
+    c = UNDERSIDE_CORNER                                                # underside far corner: one superellipse arc
+    far = far[far[:, 1] > y_lo + c["b"]]                                # photo kept above it (far edge, +Y round)
+    t = np.radians(np.linspace(0, 90, 61))
+    cx, cy = x_far - c["a"], y_lo + c["b"]
+    arc = np.c_[cx + c["a"] * np.cos(t) ** (2 / c["n"]), cy - c["b"] * np.sin(t) ** (2 / c["n"])]
+    pts = np.vstack([base[base[:, 0] <= FAR_X], far, arc])
     v = pts[ConvexHull(pts).vertices]                                   # counter-clockwise
+    v = bridge_curves(v)                                                # owner: the bridge over the tube notch continues the curve
     b = np.array(BASE_OUTLINE())
     area = 0.5 * np.sum(b[:, 0] * np.roll(b[:, 1], -1) - np.roll(b[:, 0], -1) * b[:, 1])
     if area < 0:
@@ -111,6 +118,31 @@ def outline_kopf13() -> list[tuple[float, float]]:
     return [(float(x), float(y)) for x, y in v]
 
 
+def bridge_curves(v: np.ndarray, min_len: float = 1.0) -> np.ndarray:
+    """Every long straight hull edge at the far end (where the hull bridged a notch of the photo contour, e.g. the tube notch)
+    becomes a cubic Bezier that is tangent to the neighbouring edges on both sides: the curvature carries on, still convex
+    (the control points lie on the two tangent lines, inside the corner they form)."""
+    n = len(v)
+    out = []
+    for i in range(n):
+        p0, p3 = v[i], v[(i + 1) % n]
+        out.append(p0)
+        chord = np.linalg.norm(p3 - p0)
+        if chord < min_len or min(p0[0], p3[0]) < FAR_X + 3.0 or min(abs(p0[1]), abs(p3[1])) > 8.5:
+            continue
+        d0 = p0 - v[i - 1]; d0 /= np.linalg.norm(d0)                    # incoming direction at p0
+        d3 = v[(i + 2) % n] - p3; d3 /= np.linalg.norm(d3)              # outgoing direction at p3
+        p1, p2 = p0 + d0 * chord / 3, p3 - d3 * chord / 3
+        for t in np.linspace(0, 1, 25)[1:-1]:
+            out.append((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3)
+    return np.array(out)
+
+
+# underside (-Y) far corner of KOPF13: the photo's long flat round there is KOPF11's shape, which left a 2-3 mm gap on the real
+# adapter (perspective of the raised parts), and KOPF12's R5 has the wrong angle (owner). One arc, taller than wide: it meets the
+# far edge 6.8 above the underside (where the photo's far edge stops being straight) and passes the photo's slanted part
+# (X 36.6 at Y -7.8), but runs out on the underside only 5.0 from the end (KOPF12: 5.7 / R5, KOPF11: 9.4).
+UNDERSIDE_CORNER = {"a": 5.0, "b": 6.8, "n": 2.2}
 OUTLINES = {"KOPF13": outline_kopf13}
 VARIANT = "KOPF12"
 
