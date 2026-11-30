@@ -89,6 +89,29 @@ def far_kopf12() -> list[tuple[float, float]]:
 
 
 FAR = {"KOPF11": far_trace, "KOPF12": far_kopf12}
+
+
+def outline_kopf13() -> list[tuple[float, float]]:
+    """KOPF13 (owner on KOPF12 2026-11-30: no dent anywhere, every corner rounded outward with its own radius; the underside far
+    corner is not a rounded-rectangle corner, its angle is different): convex hull of the v2.4 / KOPF7 outline up to FAR_X and the
+    rectified photo contour beyond it (`print/A_lock/adapter_outline_photo.json`; the tube notch is bridged). The photo is a
+    close-up: raised parts at the far end may still be up to ~1 mm too big (owner: think the 3D away) -> a flatbed scan decides."""
+    from scipy.spatial import ConvexHull
+    base = dense(BASE_OUTLINE(), 0.05)
+    ph = np.array(json.loads((Path(mf.__file__).parent / "adapter_outline_photo.json").read_text())["points"])
+    y_lo, y_hi, x_hi = base[:, 1].min(), base[:, 1].max(), base[:, 0].max()
+    far = ph[ph[:, 0] > FAR_X]
+    far = np.c_[np.minimum(far[:, 0], x_hi), np.clip(far[:, 1], y_lo, y_hi)]
+    pts = np.vstack([base[base[:, 0] <= FAR_X], far])
+    v = pts[ConvexHull(pts).vertices]                                   # counter-clockwise
+    b = np.array(BASE_OUTLINE())
+    area = 0.5 * np.sum(b[:, 0] * np.roll(b[:, 1], -1) - np.roll(b[:, 0], -1) * b[:, 1])
+    if area < 0:
+        v = v[::-1]
+    return [(float(x), float(y)) for x, y in v]
+
+
+OUTLINES = {"KOPF13": outline_kopf13}
 VARIANT = "KOPF12"
 
 
@@ -122,7 +145,7 @@ def main() -> None:
     mf.FACE_Z = mf.MODULE_DEPTH
     cur = hd.face_part()
     inner_cur = hd.prism_inset(1.0)
-    mf.outline = outline_far_trace
+    mf.outline = OUTLINES.get(VARIANT, outline_far_trace)
     try:
         new = hd.face_part()
         inner_new = hd.prism_inset(1.0)
