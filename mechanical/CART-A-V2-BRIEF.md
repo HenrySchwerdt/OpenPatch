@@ -274,3 +274,59 @@ v2.3:
   - FDM slicing with adaptive layers (0.08-0.24 mm, finer on the rounds).
   G-codes: **TEST5** (1 h 12, lock face zone of both halves: print this first), BODEN6 (2 h 53), DECKEL7 (2 h 38). Nylon volumes:
   bottom 9.20, top 8.57 cm3.
+
+## 14. v2.4: nylon printability fixes (2026-11-30, `cart_a_v2/mjf_printability.py`)
+The printability check against JLC3DP's MJF rules (wall >= 0.8, 1.0 recommended) found four spots that would not print or not hold
+(`cart_a_v2/ORDER-NYLON.md`); the owner's FDM print showed the first one (nut pockets reduced to thin spikes). Owner: normal M2 nut,
+a slightly shorter stroke is fine.
+1. **Top half nut pockets:** the hex (AF 4.15) sat in the bare d4.4 screw column, 0.11 mm wall at the flats, the corners broke
+   out. Every nut pocket now sits in a hex boss, 0.8 round the hex, from the seam to 0.8 above the pocket (`shells.nut_bosses`,
+   the pocket hex grown by 0.8). Room measured per screw (0.8 wall + 0.2 clearance to every part,
+   FULL and EMPTY, 0.8 to the skin and to the lock face zone's voids):
+   - rear near (8.0, 3.8): unchanged;
+   - rear far (8.0, 34.0): hex turned 30 deg, a flat toward the motor rear stop;
+   - front far (63.0, 42.8) -> (63.0, 43.2): away from the board tongue edge;
+   - lock face zone (66.4, 22.0): the board front stop's part above the seam moved from the bottom to the top half (it cut into the
+     boss: halves overlapped 0.6 mm3); it now merges with the boss;
+   - front near (62.6, 3.8): no spot has 0.8 round a nut between the cartridge cone, the zone's bore and the skin (best 0.70 mm,
+     searched x 62-64.4, y 2.6-4.4, every hex rotation; at x 64 the pocket opened into the lock face bore). **No nut there:** the M2
+     screw forms its thread in a d1.7 hole of the top half's column (PA12 / PLA take M2 thread-forming screws well; 2 mm of thread
+     with the M2 x 12, the hole is deep enough for an M2 x 16). The owner had suggested dropping this screw; it is the only one that
+     holds the near side of the lock face closed (zone screw and pins are on the far side of the bore), so it stays, without a nut.
+   The tongue keeps 0.2 off each boss; the bosses fill the groove there.
+2. **Yoke:** the nut pocket was open toward the delivery side (the nut pushed against nothing) with a 0.4 floor behind it. Now the
+   M2 nut (DIN 934, AF 4.0 x 1.6) drops into a 1.7 slot from the top, held between two 0.8 walls (the front one takes the delivery
+   thrust), flats against the slot sides; the screw through it keeps it in. Yoke 3.3 long (was 2.0). Travel: 0.2 off the rear wall
+   at FULL (was 0.4), 0.2 off the rear bulkhead at EMPTY (was 0.3): **stroke 22.66 (was 23.66) = 1.52 ml deliverable (was 1.59)**,
+   -0.07 ml (the owner's -0.05 estimate assumed the yoke could use the whole end gaps). Stem (d2 rod) 26.7 long.
+   **Strength (review 2026-11-30):** the stem is 14.5 mm off the screw axis, so the bar carries a couple thrust x 14.5 (262 N mm at
+   the 18 N design thrust, 478 at the 33 N stall). The v2.3 bar (2.0 deep, 5.5 high, W 3.7 mm3) would have seen up to 71 MPa at
+   18 N, above PA12's ~48 MPa. Now 3.3 deep and 8.0 high (W 14.5 mm3): about 18 MPa at 18 N, 33 MPa at stall.
+3. **Pusher:** the stem press hole stops at the disc back face (1.5 deep): 0.8 floor under the front face (was 0.4).
+4. **Button plunger:** retaining collar 0.8 thick (was 0.6), downward; it travels only the 0.3 button stroke.
+5. **Full thin-wall list (every sample, not only the 25 worst):** tongue 0.7 -> 0.8 (MJF groove 1.2, 0.2 play per side) with square
+   ends at the screws (the cylinders had cut 0.07 feathers) and the groove kept out of the tapped column; rear wall behind the lead
+   screw pocket 0.45 -> 0.8 (pocket from x 0.8, lead screw 31.15 long, rear end at x 0.85); sound slot bars 0.8; board rear stop
+   solid in each half (a free 0.5 post / 0.4 shelf); cell recess from y 24.9 and the cell far wall out to the clamps' face (0.09
+   slivers). Left on purpose: the lock face details identical to KOPF7 (ball lip 0.3, pocket web 0.2-0.3, latch roof 0.37-0.7),
+   the 0.6 motor seat floor in the bulkhead and a few feather edges without load (`cart_a_v2/ORDER-NYLON.md`).
+
+Mechanics review of the parts in the housing (2026-11-30, owner question): thrust path pusher -> stem -> yoke -> nut -> screw ->
+gear -> washer_r -> bulkhead unchanged and consistent; the stem is now pressed 3.3 into the yoke (was 2.0) and 1.5 into the pusher
+(was 1.9; the pusher only has to follow on retract, a drop of superglue if it slips). Fit points for the first nylon assembly:
+- gear axial stack: washer 0.2 + gear 2.0 + washer 0.2 = exactly the 2.4 between bulkhead and rib_f (no nominal play); with
+  MJF +-0.2 the gear can be pinched: if it does not turn freely, leave out the front washer (it only takes the small retract load;
+  the delivery thrust goes through the rear washer), the firmware's lost-motion take-up covers the play on reversal;
+- pinion / gear mesh: centre distance 7.8 = exactly (12 + 40) x 0.3 / 2; the screw has 0.2 radial play in its d2.4 bearings, the
+  tooth force pushes the gear away from the pinion; check by hand that the motor turns the gear without a tight spot;
+- the yoke nut must be at most 1.6 high (DIN 934); measure the brass nuts from the threaded rod set;
+- firmware: no cart preset exists yet; when it is made: ratio 40 / 12, pitch 0.4, bore d9.25 (67.2 mm2), 22.66 mm = 1.52 ml.
+
+**Lock face vs the owner's best-fit print (2026-11-30):** the owner identified the head that fitted best by photo: **KOPF7**
+(`print/cart_A/KOPF7.gcode`, git e46e479: 2 countersunk face screws, lock-ball hole, FACE4 lock features). The FACE4.gcode print
+of 2026-11-26 was an older state. Compared in module coordinates (bore at the origin, 6.6 deep): the lock features of the v2.4
+lock face are identical to KOPF7 and to FACE4 / u8.png (fd227b4) (0 mm3 either way, 1 mm inside the outline); the outline is within
+0.46 mm of KOPF7 (mean 0.04: KOPF7 had two small kinks at the near-end corners where the trace was snapped to the flat faces,
+smoothed here) and within 0.21 mm of FACE4. The real MJF halves (zone x 65.26-71.86 of bottom + top) add no material to FACE4;
+they only remove the intended holes (2 pins, zone screw + nut, lock-ball channel, cell recess behind the face). KOPF8 / KOPF9 (the
+unmirrored re-trace) were up to 3 mm off: the loose ones.

@@ -1,4 +1,4 @@
-# OpenTube A v2.3: black nylon parts order (MJF PA12)
+# OpenTube A v2.4: black nylon parts order (MJF PA12)
 
 > TEST ONLY - NOT FOR HUMAN USE (see ../../DISCLAIMER.md). Bench only, **water only**: never insulin or any other drug, never on a person.
 
@@ -13,8 +13,8 @@ face, outline at the face = the adapter outline, no hole in a lock feature.
 | File | Part | Volume | Qty |
 |---|---|---|---|
 | `OpenTube_A_bottom.stl` | bottom half with the lock face (lower half), tongue, 2 pins, 5 screw holes | 9.20 cm3 | 1 |
-| `OpenTube_A_top.stl` | top half with the lock face (upper half), groove, 5 nut pockets, button + LED holes | 8.57 cm3 | 1 |
-| `OpenTube_A_yoke.stl` | yoke (lead screw nut + stem) | 0.19 cm3 | 1 |
+| `OpenTube_A_top.stl` | top half with the lock face (upper half), groove, 4 nut pockets in bosses + 1 thread-forming hole, button + LED holes | 8.57 cm3 | 1 |
+| `OpenTube_A_yoke.stl` | yoke (lead screw nut in a slot from the top + stem) | 0.19 cm3 | 1 |
 | `OpenTube_A_pusher_tab.stl` | pusher disc **with a breakaway handle** (JLC3DP refuses parts under 2 x 2 x 10 mm; the plain pusher is 8.5 x 8.5 x 2.3): cut the 1.4 x 1.4 handle off the disc back face and file flush (`mjf_pusher_tab.py`, SolidCraft checked) | 0.08 cm3 | 1 |
 | (`OpenTube_A_pusher.stl`) | plain pusher, for services without a minimum size | 0.06 cm3 | - |
 | `OpenTube_A_button_plunger.stl` | button plunger | 0.07 cm3 | 1 |
@@ -33,8 +33,9 @@ A spare pair of halves costs little extra and saves a re-order if a fit needs a 
   out about 0.1 small).
 
 ## Hardware per pump (see docs/CART-ORDER.md)
-5 x M2 x 12 countersunk (DIN 965 / 963), 6 x M2 nut (5 closing + 1 yoke), 1 x 2 mm steel ball (lock ball), M2 brass rod
-(lead screw 31.4 + stem 26.9), pinion / gear / magnet, motor, cell, board.
+5 x M2 x 12 countersunk (DIN 965 / 963), 5 x M2 nut (4 closing + 1 yoke; v2.4: the front near screw forms its own thread in
+the nylon; the yoke nut must be at most 1.6 high, AF 4.0: DIN 934),
+1 x 2 mm steel ball (lock ball), M2 brass rod (lead screw 31.15, v2.4), d2 rod (stem 26.7, v2.4), pinion / gear / magnet, motor, cell, board.
 
 ## Before ordering
 1. Print the FDM test coupon `../print/cart_A/TEST5.gcode` (v2.3: FACE4 lock face in both halves) and check with the real
@@ -43,22 +44,28 @@ A spare pair of halves costs little extra and saves a re-order if a fit needs a 
    afterwards.
 2. The lock switch reading (adapter locked / free) still needs a bench check with the real board: margins 0.17 / 0.20 mm.
 
-## Printability check 2026-11-29 (`mjf_printability.py` -> `../out/cart_a_v2_mjf/print/printability_report.json`): DO NOT ORDER YET
+## Printability check 2026-11-29 (`mjf_printability.py` -> `../out/cart_a_v2_mjf/print/printability_report.json`): fixed in v2.4
 JLC3DP MJF rules: wall >= 0.8 mm (1.0 recommended), holes >= 1.5, assembly clearance 0.2-0.4, details >= 0.5-0.8, escape holes for
 enclosed hollows (none here: every part is one closed shell without inner voids). Wall thickness measured by rays from every B-rep face
-into the material (exact OCCT), checked in SolidCraft sections. Findings:
-1. **Top half, the 5 nut pockets:** hex AF 4.15 (corners d4.79) inside the d4.4 screw columns: about 0.11 mm wall at the flats and
-   the corners break out. Cannot be printed; the nuts would turn when the closing screws are tightened. Fix: local nut boss d6.4
-   (0.8 mm wall at the corners) over the nut height + 0.8.
-2. **Yoke:** the M2 nut pocket is open toward +x, the delivery direction; the nut pushes against nothing when the pump delivers
-   (only friction or glue, and glue holds badly on PA12); the floor behind it (retract side) is 0.4 mm. Fix: capture the nut on both
-   sides (side-insert slot, 0.8 mm walls) -> yoke 3.2 instead of 2.0 long; the yoke budget is 2.4 (free length 26.1 - stroke 23.7),
-   so the stroke drops by 0.8 mm (1.59 -> about 1.54 ml deliverable), or a DIN 439 flat nut (1.2 high) keeps it to -0.4 mm.
-3. **Pusher:** 0.4 mm floor between the stem press hole and the front face. Fix: press hole 0.4 shorter (floor 0.8).
-4. **Button plunger:** the retaining collar is 0.6 thick. Fix: 0.8 (it moves down only by the 0.3 button stroke; free below).
-Harmless (MJF rounds them): the feathered start / end of the tongue (x 7.0-8 and 61-64, near side) and a feather edge where the
-lock face's lowered strip runs out at the far front corner (x 70-71.9, y 48.9): 0.06-0.1 mm tips, no load, no fit surface.
-The same findings 1-4 hold for the FDM files (FDM nut pocket AF 4.1 in d4.4: 0.15 mm).
+into the material (exact OCCT). The 2026-11-29 run only listed the 25 worst samples per part; v2.4 lists every sample below 0.8,
+clustered by place. Findings and what v2.4 (`../CART-A-V2-BRIEF.md` section 14) did:
+1. Top half nut pockets 0.11 mm in the d4.4 columns -> hex bosses with 0.8 wall; front near screw without a nut (thread-forming).
+2. Yoke nut pocket open toward the delivery side, 0.4 floor -> nut captured between two 0.8 walls (stroke 22.66 = 1.52 ml).
+3. Pusher 0.4 floor -> 0.8.   4. Button plunger collar 0.6 -> 0.8.
+5. Tongue 0.7 thick -> 0.8 (groove 1.2 wide, skins 0.9); tongue ends square (the screw cylinders cut it to 0.07 feathers); the groove
+   no longer cuts the tapped column (was 0.6).
+6. Rear wall behind the screw pocket 0.45 -> 0.8 (pocket from x 0.8, lead screw 31.15 long).
+7. Sound slot bars 0.7 -> 0.8.   8. Board rear stop: a free 0.5 post above the seam and a 0.4 shelf below -> solid in each half.
+9. Zone screw boss / cell recess sliver 0.09 (from the new boss) -> recess from y 24.9.   10. Cell far wall / clamp gusset
+   slivers 0.09-0.12 -> wall to the clamps' face.
+Left as they are (reasons):
+- **Lock face details, identical to KOPF7 (the owner's best-fit print) on purpose:** the lock-ball retaining lip 0.3 (the ball has to
+  stand 0.47 proud through an opening 0.05 smaller than the ball, a thicker lip would sink it), a 0.2-0.3 web between the lock pocket
+  and the hollow, the latch groove roof 0.37-0.7. MJF resolves about 0.5: these may come out rounded or merged. They printed on the
+  FDM KOPF7 (G-code checked: extrusion at the web). Check the lock and the switch ball on the first nylon set.
+- Bulkhead motor seat: a 0.6 ring floor (d3.8-6.2) round the gearhead boss, supported all round, no load.
+- Feather edges, no load, no fit surface: the lowered strip run-out at the far front corner of the face (bottom, 0.06), the rim
+  chamfer steps at the joint near the front near screw (top, 0.07 / 0.21).
 
 ## JLC3DP quote 2026-11-29 (owner's order set, prepared in the owner's browser; saving to the cart needs the JLC3DP login)
 MJF PA12-HP, black, dyed black, qty 2 each, customs 'Plastic Enclosure': bottom 7.02, top 6.52, yoke 2.10, button plunger 2.10,

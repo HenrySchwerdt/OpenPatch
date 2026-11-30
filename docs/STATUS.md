@@ -1,7 +1,31 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-11-29 (cart A v2.3: TEST5 on the printer card; live cart prices for 2 pumps)**.
+> It is updated on every push. Last updated: **2026-11-30 (cart A v2.4: nylon printability fixes; stroke 22.66 = 1.52 ml; test head KOPF11)**.
+
+## Cart A v2.4: nylon printability fixes + mechanics review (2026-11-30, mechanical)
+The JLC3DP MJF check (`mechanical/cart_a_v2/mjf_printability.py`) blocked the nylon order with 4 findings; the owner's FDM print
+showed the first one (nut pockets reduced to spikes) and warps too much to fit the adapter or a cartridge: nylon is the way.
+All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a slightly shorter stroke is fine.
+- Top half: every nut pocket in a hex boss with 0.8 wall (was 0.11 in the bare d4.4 column); front far screw +0.4 away from the
+  board tongue, rear far hex turned 30 deg, the board front stop above the seam now in the top half. The front near screw (between
+  cartridge cone, lock face bore and skin: best 0.70 wall for a nut anywhere) has no nut: it forms its thread in a d1.7 hole.
+  Board outline unchanged.
+- Yoke: nut captured on both sides (slot from the top, 0.8 walls), 3.3 long, **stroke 22.66 mm = 1.52 ml** (was 23.66 / 1.59).
+  Review found the v2.3 yoke bar too weak for the thrust couple (stem 14.5 off the screw: up to 71 MPa at 18 N in PA12 ~48):
+  now 8.0 high x 3.3 deep, about 18 MPa. Stem 26.7 (was 26.9); the yoke nut must be at most 1.6 high (DIN 934).
+- Pusher press hole 0.4 shorter (0.8 floor), button plunger collar 0.8.
+- Fit points for the first nylon assembly: gear axial stack has no nominal play (leave the front washer out if the gear pinches),
+  check the pinion / gear mesh turns freely by hand. Firmware: a cart preset must use 22.66 mm = 1.52 ml.
+- Full thin-wall list (every sample): tongue 0.8 with square ends, rear wall behind the lead screw 0.8 (screw 31.15), sound slot
+  bars 0.8, board rear stop solid, two slivers at the cell pocket removed. Left on purpose: the lock face details identical to
+  KOPF7 (ball lip 0.3, pocket web 0.2-0.3, latch roof 0.37-0.7: check the lock on the first nylon set), a 0.6 motor seat floor.
+- **Lock face reference = KOPF7** (owner photo 2026-11-30: the head that fitted best; FACE4.gcode of 2026-11-26 was an old state).
+  v2.4 lock features = KOPF7 = FACE4 (0 mm3), outline within 0.46 mm. Owner: KOPF7's far (tube) end was a rounded rectangle, not
+  the original, the lower edge there runs differently -> **KOPF11** (`cart_a_v2/head_test.py`, `print/cart_A/KOPF11.gcode`, 32 min,
+  on the SD card): the far end follows the adapter photo trace again (big round, the edge set back with a 1.1 mm step where the
+  tube leaves), lock features unchanged. **Nylon order waits** for the owner's KOPF11 test; then the halves get that outline.
+- The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
 Owner on TEST4: the adapter sits loose and slips; FACE4 (`u8.png`, A_lock coupon of 2026-11-26) had the best shape and fit, everything

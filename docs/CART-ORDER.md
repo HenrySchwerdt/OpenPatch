@@ -73,7 +73,7 @@ Design: `mechanical/CART-A-V2-BRIEF.md`. One pump plus spares; no soldering on t
 | **AliExpress** (one Choice order, free shipping above 10 EUR) | Pinion m0.3 z12 brass | listing 1005009996910236, "12 Teeth", bore **1.98 mm**, 4 mm long (10 pcs) | 4.19 EUR / 10; V |
 | | Gear m0.3 z40 brass | listing 1005010114512381, "40T", 2 mm thick, bore 1.98, no hub | 2.15 EUR each; V |
 | | Angle magnet, **diametric** ("radial") | listing 1005010279518166, variant "Radial-D2x1mm" (50 pcs). Axial 2 x 1 magnets (Amazon) do not work for the angle sensor | 8.29 EUR / 50; V |
-| **GHW-Modellbau** | DIN 975 threaded rod M2 brass, 500 mm | screw 31.4 + stem 26.9 cut from it | 2.60 EUR; V |
+| **GHW-Modellbau** | DIN 975 threaded rod M2 brass, 500 mm | screw 31.15 + stem 26.7 (v2.4) cut from it | 2.60 EUR; V |
 | | DIN 934 nut M2 brass (50) | 1 in the yoke + 5 pressed into the top half (v2.2 closing screws) | 3.80 EUR; V |
 | | DIN 963 countersunk M2 x 10, A2 (50) | v2.2: no head screws any more; usable as closing screws (about 1.3 mm thread in the nut) | 7.85 EUR; V |
 | | **v2.2: countersunk M2 x 12** (DIN 963 or 965, A2), 5 per pump | closing screws from the underside into the nuts (full nut engagement) | about 5-8 EUR / 50; E |
@@ -111,7 +111,7 @@ Guest basket in Claude's browser, nothing ordered; replaces the AliExpress + GHW
 | Gear m0.3 z40, d12.6 x 2 mm, 2 mm tight fit, 5 pcs | B0FHPDTWKH | 12.84 | 18 Dec |
 | M2 x 0.4 brass threaded rod 2 x 150 mm + 4 brass nuts (lead screw + yoke nut) | B0FSXHKFCL | 5.59 | 7 Dec |
 | M2 A2 set: 30 x M2 x 12 countersunk (DIN 7991 hex socket, head d4.0 vs d3.8 of DIN 965: sits about 0.1 proud) + 220 nuts | B0DJ96B1G2 | 7.99 | 7 Dec |
-| 2 mm stainless 304 rod, 6 x 100 mm (lock pin 3.1, stem 26.9) | B0D1CD2SMY | 4.15 | 5 Dec |
+| 2 mm stainless 304 rod, 6 x 100 mm (lock pin 3.1, stem 26.7 from v2.4) | B0D1CD2SMY | 4.15 | 5 Dec |
 | DIN 988 shim 3 x 6 x 0.2 A2, 10 pcs (gear thrust washers) | B0DCVQ5PS1 | 1.80 (+3.49) | 4 Dec |
 | Loctite 648, superglue gel, 2 mm balls, 1 mm foam tape, 2 mm acrylic rod | as above | 31.75 | 3-7 Dec |
 One-click link that puts all 11 items into the owner's own Amazon basket (opens a sign-in / confirm page in the owner's browser):

@@ -54,7 +54,12 @@ YC, ZC = mf.ADAPTER_CUP_UV[1], mf.ADAPTER_CUP_UV[0]
 DZ = ZC - 8.74
 SEAM_Z = ZC                # parting line = cartridge axis height
 YS, YM = 25.635, 33.435    # screw lane, motor lane (a = 7.8)
-STROKE = 23.66
+# yoke (owner 2026-11-30, nylon printability): the M2 nut (DIN 934, 1.6 high) is captured between two 0.8 walls in a 1.7 slot, so the
+# yoke is 3.3 long (was 2.0 with the nut open toward the delivery side). It sits 0.2 in front of the rear wall at FULL and stops
+# 0.2 behind the rear bulkhead (x 27.56) at EMPTY: stroke 22.66 (was 23.66) = 1.52 ml deliverable (was 1.59).
+YOKE_X0, YOKE_L = 1.4, 3.3
+YOKE_H = 8.0               # bar height (z): it carries the thrust x 14.5 mm tilting couple (stem off the screw axis)
+STROKE = round(27.56 - 0.2 - (YOKE_X0 + YOKE_L), 2)
 PART_Y = (17.25, 18.85)    # chamber partition (cartridge chamber | drive + electronics)
 BOARD = {"x": (32.6, 61.8 + XS), "y": (19.35, 36.3), "pcb_z": (8.34 + DZ, 9.14 + DZ), "top": 1.45, "bottom": 1.2}   # pcb centre on the seam (USB-C)
 TONGUE = {"x": (58.0 + XS, 62.96 + XS), "y": (34.5, 39.96)}
@@ -62,7 +67,8 @@ TONGUE = {"x": (58.0 + XS, 62.96 + XS), "y": (34.5, 39.96)}
 # under the yellow tape at the lead end, so the pocket runs 2 mm into the back of the lock face zone (CELL_RECESS, top half only);
 # 3.2 high for either thickness (a 1.5 cell gets 2 mm foam under it)
 CELL = {"x": (33.3, 65.3), "y": (24.3, 34.9), "z": (11.1 + DZ, 14.3 + DZ)}
-CELL_RECESS = ((X_JOINT - 0.5, X_JOINT + 2.0), (24.5, 34.9), (10.9 + DZ, 14.6 + DZ))
+CELL_RECESS = ((X_JOINT - 0.5, X_JOINT + 2.0), (24.9, 34.9), (10.9 + DZ, 14.6 + DZ))   # v2.4: from y 24.9 (was 24.5; 0.2 off the
+                                                                                     # cell): it cut a 0.09 sliver off the zone screw's nut boss
 CELL_PART = {"x": (33.3, 65.3), "y": (25.1, 34.1), "z": (11.1 + DZ, 14.1 + DZ)}  # the real cell (32 x 9 x up to 3.0) centred in the pocket
 PINION_X1 = 32.66          # front face of the 4 mm pinion (motor boss face 28.66 + 4.0)
 BOARD_NOTCH = {"x": (32.6, 33.0), "y": (31.0, 36.31)}   # board absent here: clears the pinion end
@@ -293,10 +299,11 @@ def parts(state: str = "full") -> dict[str, tuple[Solid, str, bool]]:
         P["water"] = (cyl_x(c0 + 8.3, c0 + 31.84, YC, ZC, 9.2), "water", True)   # EMPTY: no water left
     P["stopper"] = (cyl_x(c0 + 0.3 + dx, c0 + 8.3 + dx, YC, ZC, 9.25), "rubber", True)
     P["pusher"] = (cyl_x(c0 - 0.5 + dx, c0 + 0.3 + dx, YC, ZC, 8.4), "plastic_dark", True)   # passes the d8.9 stop ring
-    P["stem"] = (cyl_x(3.6 + dx, c0 - 0.5 + dx, YC, ZC, 2.0), "steel", True)                 # 1.0 longer than v1
-    yoke = box((1.6 + dx, 3.6 + dx), (YC - 3.0, YS + 3.0), (ZC - 2.75, ZC + 2.75))
+    yx1 = YOKE_X0 + YOKE_L
+    P["stem"] = (cyl_x(yx1 + dx, c0 - 0.5 + dx, YC, ZC, 2.0), "steel", True)                 # visible part (press fit in yoke + pusher)
+    yoke = box((YOKE_X0 + dx, yx1 + dx), (YC - YOKE_H / 2, YS + 3.1), (ZC - YOKE_H / 2, ZC + YOKE_H / 2))   # envelope of shells.yoke()
     P["yoke"] = (yoke, "plastic_dark", True)
-    P["screw"] = (cyl_x(0.6, 32.0, YS, ZC, 2.0), "steel", False)          # front end inside rib_f (v1: 32.46)
+    P["screw"] = (cyl_x(0.85, 32.0, YS, ZC, 2.0), "steel", False)         # front end inside rib_f (v1: 32.46); v2.4: rear end 0.85 (31.15 long)
     P["gear"] = (cyl_x(28.76, 30.76, YS, ZC, 12.6), "brass", False)
     P["washer_r"] = (cyl_x(28.56, 28.76, YS, ZC, 5.0), "steel", False)
     P["washer_f"] = (cyl_x(30.76, 30.96, YS, ZC, 5.0), "steel", False)
@@ -366,7 +373,7 @@ EXCLUDE = {frozenset(p) for p in [("cartridge_glass", "stopper"), ("cartridge_gl
                                    ("washer_f", "pinion"), ("washer_r", "pinion"), ("magnet", "pinion"), ("shaft", "pinion")]}
 
 
-INTO_WALL = {"screw": 0.6}      # rear end in a pocket of the rear wall (v1 screw_in_wall)
+INTO_WALL = {"screw": 0.85}     # rear end in a pocket of the rear wall (v1 screw_in_wall; v2.4 pocket from x 0.8)
 ON_WALL = {"usb_c"}             # front face sits on the inner wall by design
 
 

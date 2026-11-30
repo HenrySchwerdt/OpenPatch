@@ -16,10 +16,11 @@ front test coupon. Run: ../../.venv/bin/python shells.py
 from __future__ import annotations
 
 import json
+import math
 import time
 from pathlib import Path
 
-from build123d import Face, Pos, Rot, Solid, Vector, Wire, export_stl
+from build123d import Face, Kind, Pos, Rot, Solid, Vector, Wire, export_stl
 
 import package as pk
 
@@ -44,12 +45,22 @@ XF = pk.X_FACE
 # v2.2 closing: M2 countersunk from the underside (head flush) through a column of the bottom half into an M2 nut pressed into the
 # top half's column at the seam. (x, y): rear near / rear far (behind the yoke and the motor), front near (beside the cartridge
 # cone), front far (beside the board tongue), lock face zone (between bore and board)
-SCREWS = ((8.0, 3.8), (8.0, 34.0), (62.6, 3.8), (63.0, 42.8), (66.4, 22.0))   # rear pair at x 8, out of the lofted rear dome (x 6 cut its
+SCREWS = ((8.0, 3.8), (8.0, 34.0), (62.6, 3.8), (63.0, 43.2), (66.4, 22.0))   # rear pair at x 8, out of the lofted rear dome (x 6 cut its
                                     # doubly curved corner faces and the STL mesher left 9863 open edges there)
+# v2.4 (nylon printability 2026-11-30): every nut pocket sits in a boss that keeps 0.8 wall round the hex (the bare d4.4 columns left
+# 0.11 mm at the flats and broke out at the corners). Front far moved +0.4 away from the board tongue (0.8 wall + 0.2 clearance to
+# every part, FULL and EMPTY); NUT_ROT turns a hex flat toward the nearest part. Front near (between the cartridge cone, the lock face
+# zone's bore and the skin) has no spot with 0.8 round a nut (best 0.70, searched x 62-64.4, y 2.6-4.4, every rotation): no nut there,
+# the screw forms its thread in a d1.7 hole of the top half's column (TAPPED; PA12 and PLA take M2 thread-forming well).
+NUT_ROT = (0.0, 30.0, 0.0, 0.0, 0.0)  # deg; 0 = hex corners at 0, 60, .. deg (flats at 30, 90, ..)
+TAPPED = (False, False, True, False, False)
+TAP_D, TAP_Z1 = 1.7, 16.6           # pilot hole (MJF holes come out about 0.1 small); deep enough for an M2 x 16 as well
+NUT_WALL = 0.8                      # MJF minimum wall (JLC3DP)
 COL_D, HOLE_D, CSK_D, NUT_AF, NUT_H, SCREW_L = 4.4, (2.4 if pk.MJF else 2.3), 4.1, (4.15 if pk.MJF else 4.1), 1.8, 12.0
 PINS = ((69.0, 25.2), (68.6, 31.0))  # d2 alignment pins in the lock face zone (bottom half), d2.3 holes in the top half; the only
                                     # solid spots at the seam (mesh scan: x 67.8-69.4, y 21.5-31.5); bore and lock features fill the rest
-TG = {"rim": 3.0, "tongue": (1.15, 1.85) if pk.MJF else (1.1, 1.9), "groove": (0.95, 2.05), "t_h": 1.1, "g_h": 1.3, "x": (7.0, None)}   # cartridge-side wall
+TG = {"rim": 3.0, "tongue": (1.1, 1.9), "groove": (0.9, 2.1) if pk.MJF else (0.95, 2.05), "t_h": 1.1, "g_h": 1.3, "x": (7.0, None)}   # cartridge-side wall
+# (v2.4 MJF: tongue 0.8 thick (was 0.7, under JLC3DP's 0.8 minimum wall), groove 1.2 for 0.2 play per side, groove skins 0.9)
 # (MJF: tongue 0.7 for 0.2 play per side; MJF parts mate within about +-0.2)
 CELL_RECESS = pk.CELL_RECESS        # 32 mm cell (owner measured) + its wires: 2 mm into the back of the lock face zone (top half),
                                     # clear of every lock feature (zone_holes check)
@@ -142,7 +153,8 @@ def common_features() -> tuple[list[Solid], list[Solid]]:
     add.append(B((32.6, pk.BOARD["x"][1]), (PY1 - 0.3, 19.3), (pz0, pz1 + 0.46)))                  # board edge stop at the partition
     for x, y in SCREWS:                                                                             # closing screw columns
         add.append(Z(x, y, -1.0, 25.0, COL_D))
-    cut.append(C(0.45, 1.3, pk.YS, pk.ZC, 2.3))                                                    # screw rear pocket in the rear wall
+    cut.append(C(0.8, 1.3, pk.YS, pk.ZC, 2.3))                                                     # screw rear pocket in the rear wall
+                                    # (v2.4: from x 0.8, was 0.45: 0.8 skin behind it, MJF minimum wall)
     return add, cut
 
 
@@ -151,21 +163,26 @@ def bottom_features() -> list[Solid]:
     f.append(B((31.5, pk.BOARD["x"][1] + 0.2), (PY1 - 0.3, 20.35), (-1.0, pz0)))                  # board ledge along the partition (0.5 into rib_f, no sliver)
     for xr in FAR_LEDGES:                                                                           # board ledge at the far side (not at USB, not at the pinion)
         f.append(B(xr, (35.3, 36.9), (-1.0, pz0)))
-    f.append(B((31.5, 32.5), (PY1 - 0.3, 21.0), (pz0, SEAM)))                                       # board rear stop: below the seam it
-    f.append(B((32.0, 32.5), (PY1, 21.0), (SEAM - 0.3, pz1 + 0.46)))                               # merges into rib_f, above it stays clear of the top half's rib_f / partition
-    f.append(B((pk.BOARD["x"][1] + 0.1, pk.BOARD["x"][1] + 1.2), (PY1 - 0.3, 22.0), (-1.0, SEAM)))   # board front stop, from the floor;
-    f.append(B((pk.BOARD["x"][1] + 0.1, pk.BOARD["x"][1] + 1.2), (PY1, 22.0), (SEAM - 0.3, pz1 + 0.46)))   # above the seam clear of the top partition
+    f.append(B((31.5, 32.5), (PY1 - 0.3, 21.0), (-1.0, SEAM)))                                      # board rear stop below the seam, from the floor (v2.4: was a 0.4 shelf)
+                                    # (v2.4: its part above the seam is in the top half, merged with that half's rib_f; here it was a
+                                    # free 0.5 mm post)
+    f.append(B((pk.BOARD["x"][1] + 0.1, pk.BOARD["x"][1] + 1.2), (PY1 - 0.3, 22.0), (-1.0, SEAM)))   # board front stop, from the floor
+                                    # (v2.4: its part above the seam belongs to the top half, merged with the zone screw's nut boss)
     return f
 
 
 def top_features() -> tuple[list[Solid], list[Solid]]:
     f, cut = [], []
     f += [B((32.6, 62.0), (PY1 - 0.3, 20.1), (pz1, CLAMP_Z)), wedge_x((32.6, 62.0), PY1 - 0.3, 20.1, CLAMP_Z)]   # board clamp, partition side + gusset
+    f.append(B((pk.BOARD["x"][1] + 0.1, pk.BOARD["x"][1] + 1.2), (PY1 - 0.3, 22.0), (SEAM, pz1 + 0.46)))   # board front stop above the seam
+    f.append(B((31.9, 32.5), (PY1 - 0.3, 21.0), (SEAM, pz1 + 0.46)))                                # board rear stop above the seam (on rib_f)
+                                    # (v2.4: in the top half; in the bottom half it cut into the zone screw's nut boss)
     for xr in FAR_CLAMPS:
         f += [B(xr, (35.3, 36.9), (pz1, CLAMP_Z)), wedge_x(xr, 36.9, 35.3, CLAMP_Z)]                    # board clamp, far side + gusset
     cx, cy = pk.CELL["x"], pk.CELL["y"]
     f.append(B((31.96, cx[0] - 0.2), (cy[0] - 0.2, 36.9), (12.0 + DZ, 25.0)))                            # cell pocket: rear wall
-    f.append(B((cx[0] - 0.2, cx[1] - 0.2), (cy[1] + 0.2, cy[1] + 0.2 + T), (11.5 + DZ, 25.0)))           # far wall (down to 11.5: overlaps the
+    f.append(B((cx[0] - 0.2, cx[1] - 0.2), (cy[1] + 0.2, 36.9), (11.5 + DZ, 25.0)))                       # far wall (down to 11.5: overlaps the
+                                    # v2.4: to y 36.9 = the far clamps' face (was 36.7: 0.1-0.2 slivers where the clamp gussets met it)
                                                                                                     # clamp gussets instead of touching them along an edge)
     for xr in ((31.96, 37.4), (49.8, 61.6)):                                                        # near wall, open at LED / button (from the rear
                                                                                                     # wall's back face: overlap, not an edge contact)
@@ -196,25 +213,41 @@ def port_cuts() -> list[Solid]:
 
     w, h, yw = 8.94 + 0.5, 3.26 + 0.5, pk.BODY_L
     usb = Solid.make_loft([stadium_wire(w, h, yw - 2.4), stadium_wire(w, h, yw - 0.5), stadium_wire(w + 3.0, h + 3.0, yw + 1.0)], ruled=True)
-    slots = [B((54.5 + pk.XS, 59.5 + pk.XS), (y - 0.35, y + 0.35), (-1.0, 2.0)) for y in (24.6, 26.0, 27.4)]
+    slots = [B((54.5 + pk.XS, 59.5 + pk.XS), (y - 0.35, y + 0.35), (-1.0, 2.0)) for y in (24.5, 26.0, 27.5)]   # v2.4: 0.8 bars (was 0.7)
     return [usb] + slots
+
+
+YOKE_SLOT = 1.7                     # M2 nut DIN 934 is 1.6 high: 0.1 axial play (MJF slots come out up to 0.1 small)
+
+
+def yoke() -> Solid:
+    """v2.4 (nylon printability 2026-11-30): the M2 nut drops into a slot from the top and is held between two NUT_WALL walls (the
+    front one takes the delivery thrust); flats against the slot sides stop it turning, the screw through it keeps it in. Bar to the
+    stem boss as before; the nut block is square under the slot so no feather edge is left beside the open top.
+    The bar carries the tilting couple thrust x 14.5 mm (stem 14.5 off the screw): 8.0 high (was 5.5) and 3.3 deep in x (was 2.0),
+    section modulus 14.5 mm3 (v2.3: 3.7): about 18 MPa at the 18 N design thrust, 33 MPa at the 33 N stall (PA12 MJF ~48 MPa)."""
+    x0, x1 = pk.YOKE_X0, pk.YOKE_X0 + pk.YOKE_L
+    yc, ys, zc = pk.YC, pk.YS, pk.ZC
+    h = pk.YOKE_H / 2
+    yk = B((x0, x1), (yc, ys + 3.1), (zc - h, zc + h)) + C(x0, x1, yc, zc, 2 * h)
+    rc = NUT_AF / 2 / math.cos(math.radians(30))
+    s0 = x0 + (pk.YOKE_L - YOKE_SLOT) / 2
+    hexp = [Vector(s0, ys + rc * math.cos(math.radians(30 + 60 * i)), zc + rc * math.sin(math.radians(30 + 60 * i))) for i in range(6)]
+    nut = Solid.extrude(Face(Wire.make_polygon(hexp, close=True)), Vector(YOKE_SLOT, 0, 0))     # corners at +-z, flats at +-y
+    slot = B((s0, s0 + YOKE_SLOT), (ys - NUT_AF / 2, ys + NUT_AF / 2), (zc, zc + h + 0.5))
+    return yk - C(x0 - 0.1, x1 + 0.1, yc, zc, PRESS_D) - C(x0 - 0.1, x1 + 0.1, ys, zc, 2.4) - nut - slot
 
 
 def extra_parts() -> dict[str, Solid]:
     """Yoke (screw nut + stem), button plunger, light pipe, in pump coordinates at FULL."""
-    import math
-    yk = B((1.6, 3.6), (pk.YC, pk.YS), (pk.ZC - 2.75, pk.ZC + 2.75)) + C(1.6, 3.6, pk.YC, pk.ZC, 5.5) + C(1.6, 3.6, pk.YS, pk.ZC, 6.6)
-    hexpts = [Vector(3.6 - 1.6, pk.YS + 2.37 * math.cos(math.radians(60 * i + 30)), pk.ZC + 2.37 * math.sin(math.radians(60 * i + 30)))
-              for i in range(6)]
-    nut = Solid.extrude(Face(Wire.make_polygon(hexpts, close=True)), Vector(1.7, 0, 0))
-    yk = yk - C(1.5, 3.7, pk.YC, pk.ZC, PRESS_D) - C(1.5, 3.7, pk.YS, pk.ZC, 2.4) - nut            # stem press hole, screw, M2 nut pocket
+    yk = yoke()
     bx, by = pk.BUTTON_XY
     top = pk.HEAD_W
-    plunger = Z(bx, by, top - 1.32, top - 0.12, 5.0) + Z(bx, by, pz1 + 1.6, top - 1.32, 3.0) + Z(bx, by, 13.6 + DZ, 14.2 + DZ, 4.2)   # collar under the guide
+    plunger = Z(bx, by, top - 1.32, top - 0.12, 5.0) + Z(bx, by, pz1 + 1.6, top - 1.32, 3.0) + Z(bx, by, 13.4 + DZ, 14.2 + DZ, 4.2)   # collar under the guide (0.8, MJF wall)
     lx, ly = pk.LED_XY
     pipe = Z(lx, ly, pz1 + 0.75, top - 0.05, 2.0)
     c0 = 27.56 + pk.XS                                                                              # barrel rear end (on the stop ring)
-    pusher = C(c0 - 0.5, c0 + 0.3, pk.YC, pk.ZC, 8.5) + C(c0 - 2.0, c0 - 0.5, pk.YC, pk.ZC, 4.0) - C(c0 - 2.1, c0 - 0.1, pk.YC, pk.ZC, PRESS_D)
+    pusher = C(c0 - 0.5, c0 + 0.3, pk.YC, pk.ZC, 8.5) + C(c0 - 2.0, c0 - 0.5, pk.YC, pk.ZC, 4.0) - C(c0 - 2.1, c0 - 0.5, pk.YC, pk.ZC, PRESS_D)   # 0.8 floor
     return {"yoke": yk, "button_plunger": plunger, "light_pipe": pipe, "pusher": pusher}   # pusher d8.5 passes the d8.9 stop ring
 
 
@@ -237,17 +270,31 @@ def tongue_groove(cavity: Solid) -> tuple[Solid, Solid, Solid]:
     return rim, tongue, groove
 
 
+def hex_prism(x: float, y: float, rot: float, af: float, z0: float, h: float, grow: float = 0.0) -> Solid:
+    """Upright hex prism (across flats af, corners at rot + 60 k deg) from z0 up by h; grow > 0 rounds it out by that much."""
+    rc = af / 2 / math.cos(math.radians(30))
+    w = Wire.make_polygon([Vector(x + rc * math.cos(math.radians(rot + 60 * i)), y + rc * math.sin(math.radians(rot + 60 * i)), z0)
+                           for i in range(6)], close=True)
+    if grow:
+        w = w.offset_2d(grow, kind=Kind.ARC)
+    return Solid.extrude(Face(w), Vector(0, 0, h))
+
+
+def nut_bosses() -> list[Solid]:
+    """Top half: a hex boss NUT_WALL round each nut pocket (the pocket hex grown by NUT_WALL, plain planar faces: exactly the
+    shape the room search in the v2.4 notes measured), from the seam to NUT_WALL above the pocket."""
+    return [hex_prism(x, y, r, NUT_AF + 2 * NUT_WALL, SEAM, NUT_H + NUT_WALL) for (x, y), r, t in zip(SCREWS, NUT_ROT, TAPPED) if not t]
+
+
 def screw_cuts() -> tuple[list[Solid], list[Solid]]:
     """Bottom: clearance hole + countersink from the underside (head flush with the skin). Top: hex nut pocket at the seam (press fit,
     AF 4.1 for an AF 4.0 nut) + clearance for the screw tip (M2 x 12 from z 0)."""
-    import math
     bot, top = [], []
-    for x, y in SCREWS:
+    for (x, y), r, t in zip(SCREWS, NUT_ROT, TAPPED):
         bot += [Z(x, y, -1.0, SEAM + 0.1, HOLE_D),                                          # 90 deg countersink, d4.1 at z 0
                 Solid.make_cone((CSK_D + 2.0) / 2, (HOLE_D - 0.1) / 2, 1.0 + (CSK_D - HOLE_D) / 2 + 0.05, pk.Plane(origin=(x, y, -1.0)))]
-        rc = NUT_AF / 2 / math.cos(math.radians(30))
-        hexp = [Vector(x + rc * math.cos(math.radians(60 * i)), y + rc * math.sin(math.radians(60 * i)), SEAM - 0.1) for i in range(6)]
-        top += [Solid.extrude(Face(Wire.make_polygon(hexp, close=True)), Vector(0, 0, NUT_H + 0.1)), Z(x, y, SEAM - 0.1, SCREW_L + 0.6, HOLE_D)]
+        top += [Z(x, y, SEAM - 0.1, TAP_Z1, TAP_D)] if t else \
+               [hex_prism(x, y, r, NUT_AF, SEAM - 0.1, NUT_H + 0.1), Z(x, y, SEAM - 0.1, SCREW_L + 0.6, HOLE_D)]
     return bot, top
 
 
@@ -284,9 +331,14 @@ def build() -> dict[str, Solid]:
     tf, tcut = top_features()
     sb, st = screw_cuts()
     pb, pt = pins()
-    tongue = tongue - fuse([Z(x, y, SEAM - 0.02, SEAM + 2.0, COL_D + 0.8) for x, y in SCREWS])   # no tongue in the nut pockets
+    rb = (NUT_AF / 2 + NUT_WALL) / math.cos(math.radians(30)) + 0.2                             # nut boss corner + 0.2
+    gaps = [(x, COL_D / 2 + 0.4 if t else rb) for (x, y), t in zip(SCREWS, TAPPED) if y < 9.0]   # near-side screws (tongue side)
+    # v2.4: tongue gaps with plain square ends (cylinders cut the 0.8 tongue obliquely: 0.07 mm feather tips) and the groove
+    # stops 0.2 inside each gap, so the boss / the tapped column stays whole (the groove had cut the tapped column to 0.6)
+    tongue = tongue - fuse([B((x - g, x + g), (-1.0, 9.0), (SEAM - 0.5, SEAM + 3.0)) for x, g in gaps])
+    groove = groove - fuse([B((x - g + 0.2, x + g - 0.2), (-1.0, 9.0), (SEAM - 0.5, SEAM + 3.0)) for x, g in gaps])
     bottom = (common & below) + (fuse(bottom_features()) & cavity) + tongue + fuse(pb)
-    top = ((common & above) + (fuse(tf) & cavity)) - groove
+    top = ((common & above) + (fuse(tf) & cavity)) - groove + (fuse(nut_bosses()) & cavity)       # bosses fill the groove locally
     pc = port_cuts()
     bottom = drop_dust(bottom - fuse(cut + pc + sb))
     top = drop_dust(top - fuse(cut + pc + tcut + st + pt + [B(*CELL_RECESS)]))
@@ -300,13 +352,14 @@ EXCLUDE = {("bottom", "cartridge_glass"), ("top", "cartridge_glass"), ("bottom",
 
 def screw_solids() -> list[Solid]:
     """M2 x 12 DIN 965 (head d3.8 flush at z 0) + nut, for the clearance check."""
-    import math
     out = []
-    for x, y in SCREWS:
+    for (x, y), r, t in zip(SCREWS, NUT_ROT, TAPPED):
+        if t:                                                     # thread formed in the top half: its core d1.7 is the screw there
+            s_ = Z(x, y, 0.9, SEAM, 2.0) + Z(x, y, SEAM, SCREW_L, TAP_D) + Solid.make_cone(1.9, 1.0, 0.9, pk.Plane(origin=(x, y, 0.0)))
+            out.append(s_)
+            continue
         s_ = Z(x, y, 0.9, SCREW_L, 2.0) + Solid.make_cone(1.9, 1.0, 0.9, pk.Plane(origin=(x, y, 0.0)))
-        rc = 4.0 / 2 / math.cos(math.radians(30))
-        hexp = [Vector(x + rc * math.cos(math.radians(60 * i)), y + rc * math.sin(math.radians(60 * i)), SEAM) for i in range(6)]
-        out.append(s_ + Solid.extrude(Face(Wire.make_polygon(hexp, close=True)), Vector(0, 0, 1.6)))
+        out.append(s_ + hex_prism(x, y, r, 4.0, SEAM, 1.6))
     return out
 
 
@@ -371,6 +424,7 @@ def check(parts: dict[str, Solid]) -> dict:
     pb, pt = pins()
     res["zone_holes"] = []
     for nm, sol in [(f"screw{i}", Z(x, y, -1.0, SCREW_L + 0.6, COL_D - 0.4)) for i, (x, y) in enumerate(SCREWS)] + \
+                   [(f"nut pocket{i}", hex_prism(x, y, r, NUT_AF, SEAM - 0.1, NUT_H + 0.1)) for i, ((x, y), r, t) in enumerate(zip(SCREWS, NUT_ROT, TAPPED)) if not t] + \
                    [(f"pin{i}", Z(x, y, SEAM - 1.0, SEAM + 2.2, 3.3)) for i, (x, y) in enumerate(PINS)] + \
                    [("cell recess", B((CELL_RECESS[0][0], CELL_RECESS[0][1] + 0.6), (CELL_RECESS[1][0] - 0.6, CELL_RECESS[1][1] + 0.6),
                                       (CELL_RECESS[2][0] - 0.6, CELL_RECESS[2][1] + 0.6)))]:

@@ -11,7 +11,7 @@
    ]
   },
   "top": {
-   "volume_cm3": 8.58,
+   "volume_cm3": 8.72,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
@@ -21,13 +21,13 @@
    ]
   },
   "yoke": {
-   "volume_cm3": 0.19,
+   "volume_cm3": 0.49,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
-    6.6,
-    20.52,
-    2.0
+    8.0,
+    21.57,
+    3.3
    ]
   },
   "button_plunger": {
