@@ -143,7 +143,29 @@ def bridge_curves(v: np.ndarray, min_len: float = 1.0) -> np.ndarray:
 # far edge 6.8 above the underside (where the photo's far edge stops being straight) and passes the photo's slanted part
 # (X 36.6 at Y -7.8), but runs out on the underside only 5.0 from the end (KOPF12: 5.7 / R5, KOPF11: 9.4).
 UNDERSIDE_CORNER = {"a": 5.0, "b": 6.8, "n": 2.2}
-OUTLINES = {"KOPF13": outline_kopf13}
+def outline_kopf14() -> list[tuple[float, float]]:
+    """KOPF14 (owner 2026-11-30 took an adapter apart: insert and underside bosses out, the shell lies flat, photographed next to a
+    ruler; the slot is where the tube leaves): the far end from those two photos (`print/A_lock/adapter_outline_shell.json`, no
+    raised parts left to distort it), convex hull with the v2.4 / KOPF7 outline up to X 24 (the slot is bridged). Shows the far
+    edge straight down to about 3.4 above the underside, an R ~3 corner and the underside edge rising slightly over its last 4 mm."""
+    from scipy.spatial import ConvexHull
+    base = dense(BASE_OUTLINE(), 0.05)
+    sh_ = np.array(json.loads((Path(mf.__file__).parent / "adapter_outline_shell.json").read_text())["points"])
+    y_lo, y_hi, x_hi = base[:, 1].min(), base[:, 1].max(), base[:, 0].max()
+    far = np.c_[np.minimum(sh_[:, 0], x_hi), np.clip(sh_[:, 1], y_lo, y_hi)]
+    pts = np.vstack([base[base[:, 0] <= SHELL_X], far[far[:, 0] > SHELL_X]])
+    v = pts[ConvexHull(pts).vertices]
+    for _ in range(2):                                                  # closed corner cutting: rounds the hull's small kinks,
+        w = np.roll(v, -1, axis=0)                                      # stays convex
+        v = np.vstack([np.c_[0.75 * v + 0.25 * w], np.c_[0.25 * v + 0.75 * w]]).reshape(2, -1, 2).transpose(1, 0, 2).reshape(-1, 2)
+    b = np.array(BASE_OUTLINE())
+    if 0.5 * np.sum(b[:, 0] * np.roll(b[:, 1], -1) - np.roll(b[:, 0], -1) * b[:, 1]) < 0:
+        v = v[::-1]
+    return [(float(x), float(y)) for x, y in v]
+
+
+SHELL_X = 24.0
+OUTLINES = {"KOPF13": outline_kopf13, "KOPF14": outline_kopf14}
 VARIANT = "KOPF12"
 
 

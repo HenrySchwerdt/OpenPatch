@@ -29,6 +29,13 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   step at the far edge is a dent the original does not have (it was perspective). **KOPF12** (`print/cart_A/KOPF12.gcode`): +Y far
   round and far edge from the trace, no step, underside far corner = the KOPF7 R5 again. Owner also: a few spots not fully
   seamless (to be named).
+- Owner on KOPF12 (looking at the outline): no dent anywhere (v2.4 had a 0.1 mm concave stretch at the near end), every corner rounded
+  outward with its own radius; the underside far corner is not a rounded-rectangle corner. KOPF13 tried the far end from the
+  close-up underside photo (rectified): wrong, the raised parts distort it (owner). **KOPF14** (`print/cart_A/KOPF14.gcode`): the
+  owner took an adapter apart (insert and underside bosses out) and photographed the flat shell next to a ruler; the far end from
+  both photos (agree within 0.16 mm mean, `print/A_lock/adapter_outline_shell.json`), near end and long edges KOPF7, convex, the
+  tube slot bridged. Far edge straight down to ~3.4 above the underside, an R ~3 corner, the underside edge rising slightly over its
+  last 4 mm.
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
