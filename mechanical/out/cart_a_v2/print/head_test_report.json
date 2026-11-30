@@ -1531,7 +1531,7 @@
    9.1
   ]
  ],
- "variant": "KOPF15",
- "gcode": "mechanical/print/cart_A/KOPF15.gcode",
+ "variant": "KOPF16",
+ "gcode": "mechanical/print/cart_A/KOPF16.gcode",
  "pass": true
 }

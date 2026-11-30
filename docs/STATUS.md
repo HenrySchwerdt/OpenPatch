@@ -49,7 +49,13 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   nur an der Aussenwand"); every inner hollow edge (near wall, hook) is concave instead ("innen muss nach innen gecurved sein,
   ueberall"): a concave quarter round over the full 2.4 depth from KOPF14's face-level edge to KOPF14's floor wall, never more
   material than KOPF14. Every other lock feature identical to v2.4 (0 mm3). SolidCraft: one closed body, 49.63 x 19.0 x 6.6.
-  Owner to test: locks fully, gap closed, tube-end offset gone? Then the outline and hollow edges go into the nylon halves.
+  Printed (SD card): owner "immer noch ne Luecke", and a dent at the underside of the tube end.
+- **KOPF16** (`print/cart_A/KOPF16.gcode`, `head_test.py KOPF16`): KOPF15 with only the underside wall edge moved into that gap.
+  Its convex round ("nach aussen") now starts 2.7 from the edge along the side, 3.6 round the tube-end corner and 4.85 across the
+  tube end (KOPF14/15: 2.0, 1.4 where the pump-photo curve dips, 0.2-1.3 at the corner, 4.24); the adapter's raised part starts at
+  3 / 4 / 5.1 (owner's measure / photo). Wall at the floor as KOPF14 except at least a 0.6 round below the start (moves in up to
+  0.8 at the corner) and 0.5 in at the tube end (7.26 there, adapter 7.7). Lock features elsewhere 0 mm3; SolidCraft one closed
+  body, 49.63 x 19.0 x 6.6. Owner to test: gap and dent at the tube end gone, locks fully?
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)

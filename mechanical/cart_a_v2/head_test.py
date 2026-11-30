@@ -19,7 +19,7 @@ there, and a dent bottom left that the original does not have): the step where t
 all (the owner said so on 2026-11-26) and the long sweep cut the -Y (underside) far corner up to 2.2 mm inside the KOPF7 R5 corner.
 KOPF12 keeps the trace for the +Y far round and the far edge, without the step, and the -Y far corner is the v2.4 / KOPF7 R5 corner.
 
-Run: ../../.venv/bin/python head_test.py [KOPF11|KOPF12|KOPF13|KOPF14|KOPF15]  -> ../out/cart_a_v2/print/<name>.stl, ../print/cart_A/<name>.gcode,
+Run: ../../.venv/bin/python head_test.py [KOPF11|KOPF12|KOPF13|KOPF14|KOPF15|KOPF16]  -> ../out/cart_a_v2/print/<name>.stl, ../print/cart_A/<name>.gcode,
 head_test_report.json
 """
 from __future__ import annotations
@@ -253,7 +253,7 @@ def kopf15_band():
                 offset(amount=r, mode=Mode.REPLACE)
             extrude(amount=h)
         return bp.part
-    return ring(mf.CLEAR + mf.HOLLOW_ROUND + 0.1) - ring(mf.CLEAR - 0.05)
+    return ring(mf.CLEAR + mf.HOLLOW_ROUND + 0.1) - ring(mf.CLEAR - 1.5)   # KOPF16 moves the underside wall up to ~1.4 in
 
 
 def kopf15_face_setup() -> None:
@@ -271,7 +271,120 @@ def kopf15_face_setup() -> None:
     mf.face = face_kopf15
 
 
-OUTLINES = {"KOPF13": outline_kopf13, "KOPF14": outline_kopf14, "KOPF15": outline_kopf15}
+# KOPF16 (owner on KOPF15 with the real adapter, 2026-11-30): still the gap at the tube end on the underside, and a dent there in the
+# silhouette. Both are the underside wall's round: KOPF14/15 start it 2.0 from the edge along the side, 1.4 where the pump-photo
+# curve dips (X 30-34), and run it out through the tube-end corner within 0.2-1.3 of the outline, while the adapter's raised part
+# starts 3 mm from the edge along the side and about 4 mm at that corner (owner, measured) and at 5.1 / 7.7 (face / floor) across
+# the tube end. KOPF16 keeps everything of KOPF15 and moves only that edge: its face-level start F is one smooth curve 2.7 from the
+# edge along the side, 3.6 round the corner and 4.85 across the tube end (0.3 inside the adapter everywhere); from F a convex
+# quarter circle ("nach aussen", as KOPF14) runs down to the wall. The wall stays where KOPF14/15 fitted, except: at least 0.6 of
+# round below F (the wall moves in where the corner needs it), and 0.5 in at the tube end (floor end 7.3 there, adapter 7.7).
+F16_POINTS = [(22.0, -7.2), (28.5, -7.18), (30.0, -7.0), (31.5, -6.55), (33.0, -6.05), (34.5, -5.65), (36.0, -5.36), (37.77, -5.05),
+              (39.5, -4.7), (41.0, -4.4), (43.5, -3.9), (47.0, -3.2)]
+R16_MIN, EXIT16_MOVE = 0.6, 0.5
+
+
+def _ray_hits(p0: np.ndarray, d: np.ndarray, poly: np.ndarray) -> float:
+    """Signed distance along d from p0 to the polyline (nearest hit; nan if none)."""
+    best = np.nan
+    for a, b in zip(poly[:-1], poly[1:]):
+        e = b - a
+        den = d[0] * (-e[1]) + d[1] * e[0]
+        if abs(den) < 1e-12:
+            continue
+        r = a - p0
+        t = (r[0] * (-e[1]) + r[1] * e[0]) / den
+        u = (d[0] * r[1] - d[1] * r[0]) / den
+        if 0.0 <= u <= 1.0 and (np.isnan(best) or abs(t) < abs(best)):
+            best = t
+    return best
+
+
+def kopf16_edge() -> dict:
+    """Underside wall of KOPF16 along the boss curve: KOPF14 wall w, normal n (toward the outline), per point the face-edge offset
+    f, wall offset g (both along n from w) and the round's radius r = f - g."""
+    c = np.array(mf.smooth(mf.FAR_LEFT_CURVE_XY))
+    d = np.gradient(c, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    n = np.c_[d[:, 1], -d[:, 0]]
+    w = c + n * mf.CLEAR
+    k = w[:, 0] >= UNDERSIDE_X0
+    w, n = w[k], n[k]
+    fl = np.array(mf.smooth(F16_POINTS, 12))
+    f = np.array([_ray_hits(wi, ni, fl) for wi, ni in zip(w, n)])
+    x = w[:, 0]
+    t = np.clip((x - 34.5) / 2.5, 0.0, 1.0)
+    exit_g = -EXIT16_MOVE * t * t * (3 - 2 * t)
+    g = np.minimum(np.minimum(0.0, f - R16_MIN), exit_g)
+    return {"W": w, "n": n, "f": f, "g": g, "r": f - g, "F": w + n * f[:, None], "wall": w + n * g[:, None]}
+
+
+def kopf16_tau(e: dict, depth: float) -> np.ndarray:
+    """Material edge at this depth (along n from the KOPF14 wall): convex quarter circle r from F (level with the face) down to the
+    wall (vertical there), then the wall."""
+    r, g = e["r"], e["g"]
+    rv = np.minimum(r, mf.RAISE_DEPTH)
+    q = np.clip((rv - depth) / np.maximum(rv, 1e-6), 0.0, 1.0)
+    return np.where(depth < rv, g + r - r * np.sqrt(1.0 - q * q), g)
+
+
+def kopf16_face_setup() -> None:
+    """KOPF15 (inner hollow edges concave) with the underside wall of kopf16_edge()."""
+    import math as _m
+    from build123d import Align, Box, BuildPart, BuildSketch, Locations, Plane, Polygon, extrude
+    e = kopf16_edge()
+    orig_face, orig_slices = mf.face, mf.hollow_slices
+    D = mf.RAISE_DEPTH
+
+    def prism_band(lo: np.ndarray, hi: np.ndarray, z0: float, z1: float):
+        with BuildPart() as bp:
+            with BuildSketch(Plane.XY.offset(z0)):
+                Polygon(*[tuple(map(float, q)) for q in np.vstack([lo, hi[::-1]])], align=None)
+            extrude(amount=z1 - z0)
+        return bp.part
+
+    def face_kopf16():
+        fz = mf.FACE_Z
+        mf.hollow_slices = lambda: [(0.0, D, 0.0)]
+        try:
+            b_ = orig_face()                                             # sharp hollow edge everywhere
+        finally:
+            mf.hollow_slices = cove_slices
+        try:
+            c_ = orig_face()                                             # concave inner edges (KOPF15)
+        finally:
+            mf.hollow_slices = orig_slices
+        W, n = e["W"], e["n"]
+        gmin = float(e["g"].min())
+        band = prism_band(W + n * (gmin - 0.7), W + n * 3.0, fz - D - 0.01, fz + 0.01)
+        part = c_ + (b_ & band)                                          # underside stretch sharp at the KOPF14 wall, then shape
+        steps = 24
+        dj = [D * (1 - _m.cos(_m.pi / 2 * j / steps)) for j in range(steps + 1)]   # finer at the face (the round)
+        fill = None
+        for j in range(steps):                                           # each slice at its top depth: cut more, add less
+            d0, d1 = dj[j], dj[j + 1]
+            t = kopf16_tau(e, d0)
+            part = part - prism_band(W + n * (gmin - 0.7), W + n * np.maximum(t, 0.0)[:, None], fz - d1,
+                                     fz - d0 + (1.0 if j == 0 else 0.0))
+            idx = np.flatnonzero(t < -0.01)
+            for run in (np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1) if idx.size else []):
+                if run.size < 2:
+                    continue
+                r_ = slice(max(run[0] - 1, 0), min(run[-1] + 2, len(t)))
+                sl = prism_band(W[r_] + n[r_] * np.minimum(t[r_], 0.0)[:, None], W[r_] + n[r_] * 0.05,
+                                fz - d1 - (0.05 if j == steps - 1 else 0.0), fz - d0)
+                fill = sl if fill is None else fill + sl
+        if fill is None:
+            return part
+        with BuildPart() as pk_:                                         # the lock pocket stays open
+            with Locations((sum(mf.LOCK_POCKET_X) / 2, sum(mf.LOCK_POCKET_Y) / 2, fz - mf.LOCK_POCKET_DEPTH)):
+                Box(mf.LOCK_POCKET_X[1] - mf.LOCK_POCKET_X[0], mf.LOCK_POCKET_Y[1] - mf.LOCK_POCKET_Y[0], mf.LOCK_POCKET_DEPTH + 1,
+                    align=(Align.CENTER, Align.CENTER, Align.MIN))
+        return part + ((fill & hd.prism()) - pk_.part)
+    mf.face = face_kopf16
+
+
+OUTLINES = {"KOPF13": outline_kopf13, "KOPF14": outline_kopf14, "KOPF15": outline_kopf15, "KOPF16": outline_kopf15}
 VARIANT = "KOPF12"
 
 
@@ -308,11 +421,13 @@ def main() -> None:
     mf.outline = OUTLINES.get(VARIANT, outline_far_trace)
     if VARIANT == "KOPF15":
         kopf15_face_setup()
+    if VARIANT == "KOPF16":
+        kopf16_face_setup()
     try:
         new = hd.face_part()
         inner_new = hd.prism_inset(1.0)
         new_outline = mf.outline()
-        changed = kopf15_band() if VARIANT == "KOPF15" else None
+        changed = kopf15_band() if VARIANT in ("KOPF15", "KOPF16") else None
     finally:
         mf.outline = BASE_OUTLINE
     region = inner_cur & inner_new                                     # lock features: compared 1 mm inside both outlines
