@@ -44,13 +44,12 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   underside, ~4 mm at the tube-end corner; the outline is mirror-symmetric about its transverse axis (both corners of each long
   edge alike, the slot aside; the shell photo and its mirror image agree within 0.1-0.2 mm median). **KOPF15**
   (`print/cart_A/KOPF15.gcode`, `head_test.py KOPF15`): the KOPF14 far half mirrored onto the near half, 0.7 longer at the cup end
-  (49.63 x 19.0). The underside hollow edge, after four rounds with the owner (a steep concave ellipse, an S, two quarter circles
-  with a step between them; then "die ganze Rundung bis oben wie bei KOPF14", carved the other way): one concave quarter circle
-  R 2.4 (= the hollow depth) from the face edge (vertical there) to the floor (level there), from the lock pocket's far wall
-  (X 27.4) on. Face edge one smooth curve: 2.7 from the edge along the side (adapter 3.0), 3.6 round the corner, 4.65 at the far
-  face (adapter 5.1); floor end 7.1 at the far face (adapter 7.7). Before the pocket and on every other hollow edge KOPF14's face;
-  every other lock feature identical to v2.4 (0 mm3). SolidCraft: one closed body, 49.63 x 19.0 x 6.6. Owner to test: locks fully,
-  gap closed, tube-end offset gone? Then the outline and hollow edge go into the nylon halves.
+  (49.63 x 19.0). Hollow edges, settled with the owner after five drafts ("unten" = the underside, the hollow's outer wall): the
+  underside wall edge stays KOPF14's convex quarter circle, also where it meets the far end face ("90 Grad Kreis nach aussen ...
+  nur an der Aussenwand"); every inner hollow edge (near wall, hook) is concave instead ("innen muss nach innen gecurved sein,
+  ueberall"): a concave quarter round over the full 2.4 depth from KOPF14's face-level edge to KOPF14's floor wall, never more
+  material than KOPF14. Every other lock feature identical to v2.4 (0 mm3). SolidCraft: one closed body, 49.63 x 19.0 x 6.6.
+  Owner to test: locks fully, gap closed, tube-end offset gone? Then the outline and hollow edges go into the nylon halves.
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
