@@ -1,7 +1,25 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-11-30 (cart A v2.4: nylon printability fixes; stroke 22.66 = 1.52 ml; test head KOPF11)**.
+> It is updated on every push. Last updated: **2026-11-30 (cart A v2.5: housing on the KOPF16 face; v2.4 nylon printability fixes)**.
+
+## Cart A v2.5: the housing on the KOPF16 face (2026-11-30, mechanical)
+The owner, on test head KOPF16 (KOPF11-16 fitted one after the other on the real adapter): "Perfekt, anhand dieses Kopfes und der
+Form musst du das Gehaeuse bauen". Both halves now carry the KOPF16 face (`mechanical/CART-A-V2-BRIEF.md` section 15).
+- `mechanical/cart_a_v2/face16.py` holds the face (outline + hollow edges); `package.py` installs it into make_face at import, so the
+  zone, the shell sections and every gate use one geometry.
+- Outline: symmetric (far half traced, mirrored), 49.63 x 19.0, 0.7 longer at the cup end. The body section blends point by point
+  into it over the flare and meets it exactly at the joint.
+- Hollow edges: the inner edges are concave, the underside wall edge convex and moved into the tube-end gap. Bore, bayonet, lock
+  pocket, latch groove and strip are unchanged.
+- In the halves: pin 2 moved to y 30.0 (wall to the concave near wall). The latch roof's knife-edge end at the hook is cut square.
+- Owner: "die Oeffnung in dem Kopf ... war nicht rund". Check: the lock ball stood 0.17 proud and moved 0.07 when locked; the
+  switch needs 0.37. Now a round bore (no slot to the seam) and a conical seat with its d1.7 rim in the floor: 0.473 proud,
+  0.373 travel, margins 0.17 / 0.20 (bench check with the board, tune the pin length).
+- Button: the plunger could not be assembled. It is now a d3 pin with a collar, put in from the inside, in a finger dimple.
+- Gates: package FDM / MJF, shells FDM / MJF, pusher tab and KOPF16 head_test all pass; SolidCraft: one closed body per half.
+- Nylon order files regenerated (`mechanical/out/cart_a_v2_mjf/print/`; `cart_a_v2/ORDER-NYLON.md` v2.5). Still to do before
+  ordering: the owner confirms KOPF16 on the real adapter (`print/cart_A/KOPF16.gcode`) and logs in to JLC3DP themselves.
 
 ## Cart A v2.4: nylon printability fixes + mechanics review (2026-11-30, mechanical)
 The JLC3DP MJF check (`mechanical/cart_a_v2/mjf_printability.py`) blocked the nylon order with 4 findings; the owner's FDM print

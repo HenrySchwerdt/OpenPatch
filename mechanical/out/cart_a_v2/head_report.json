@@ -1,26 +1,27 @@
 {
- "zone_volume_cm3": 4.145,
+ "zone_volume_cm3": 4.128,
  "valid": true,
  "solids": 1,
  "bbox": [
   [
    65.26,
-   0.0,
-   0.0
+   -0.69,
+   -0.0
   ],
   [
    71.86,
-   49.0,
+   48.94,
    19.0
   ]
  ],
  "pin": {
   "module": [
-   26.0,
+   26.29,
    -1.67
   ],
-  "bore_d": 2.1,
+  "bore_d": 2.15,
   "opening_d": 1.7,
-  "shape": "round channel opened up to the seam (bottom half), closed by the top half"
+  "ball_free_top_mm": 0.473,
+  "shape": "round bore in the bottom half, conical seat with the d1.7 rim in the hollow floor"
  }
 }

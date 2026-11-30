@@ -57,8 +57,10 @@ TAPPED = (False, False, True, False, False)
 TAP_D, TAP_Z1 = 1.7, 16.6           # pilot hole (MJF holes come out about 0.1 small); deep enough for an M2 x 16 as well
 NUT_WALL = 0.8                      # MJF minimum wall (JLC3DP)
 COL_D, HOLE_D, CSK_D, NUT_AF, NUT_H, SCREW_L = 4.4, (2.4 if pk.MJF else 2.3), 4.1, (4.15 if pk.MJF else 4.1), 1.8, 12.0
-PINS = ((69.0, 25.2), (68.6, 31.0))  # d2 alignment pins in the lock face zone (bottom half), d2.3 holes in the top half; the only
-                                    # solid spots at the seam (mesh scan: x 67.8-69.4, y 21.5-31.5); bore and lock features fill the rest
+PINS = ((69.0, 25.2), (68.6, 30.0))  # d2 alignment pins in the lock face zone (bottom half), d2.3 holes in the top half; the only
+                                    # solid spots at the seam (mesh scan: x 67.8-69.4, y 21.5-31.5); bore and lock features fill the rest.
+                                    # v2.5: pin 2 from y 31.0 to 30.0: the concave near wall of the hollow (KOPF16) left 0.56 wall to its
+                                    # hole near the floor (0.35 mm3 into the zone_holes keep-out); now >= 1.0 (x stays: the cell recess)
 TG = {"rim": 3.0, "tongue": (1.1, 1.9), "groove": (0.9, 2.1) if pk.MJF else (0.95, 2.05), "t_h": 1.1, "g_h": 1.3, "x": (7.0, None)}   # cartridge-side wall
 # (v2.4 MJF: tongue 0.8 thick (was 0.7, under JLC3DP's 0.8 minimum wall), groove 1.2 for 0.2 play per side, groove skins 0.9)
 # (MJF: tongue 0.7 for 0.2 play per side; MJF parts mate within about +-0.2)
@@ -69,6 +71,7 @@ Z_COMP = 0.0 if pk.MJF else 0.15    # the slicer's Z_ADJUST -0.15 prints every h
 PRESS_D = 2.0 if pk.MJF else 1.95   # stem press holes (MJF holes come out about 0.1 small)
 PIN_HOLE_D = 2.45 if pk.MJF else 2.3
 T = 1.6                             # rib / wall thickness of inner structure
+BUTTON_DIMPLE = 0.5                 # finger dimple d5.6 round the d3 button pin (pin top flush with the top face, 0.5 above the dimple floor)
 WIRE_Y, WIRE_Z = (34.0, 37.5), (1.0, 5.2)   # motor leads run along the floor to the connector under the board (no soldering)
 LEADS: list[Solid] = []             # lead notches through the inner ribs: cut ONLY inside the cavity (owner print 2026-11-28: as plain
                                     # cuts they went through the skin at the far-bottom rounding = 4 rectangular holes)
@@ -191,7 +194,10 @@ def top_features() -> tuple[list[Solid], list[Solid]]:
         f.append(B((x0, x0 + T), (cy[0] - 0.2, cy[1] + 0.2), (pk.CELL["z"][1] + 0.1, 25.0)))
     bx, by = pk.BUTTON_XY
     f.append(Z(bx, by, 14.5 + DZ, 25.0, 7.0))                                                            # plunger guide tube (above the cell), wider than the cap recess so it stays on the roof
-    cut += [Z(bx, by, 12.0 + DZ, 30.0, 3.4), Z(bx, by, ROOF - 0.5, 30.0, 5.6)]
+    # v2.5: the plunger could not be assembled (cap d5.0 above and collar d4.2 below a d3.4 guide). Now a d3 pin with the d4.2
+    # collar under the guide, put in from the inside before the halves are closed (it cannot fall out), and a d5.6 finger dimple
+    # BUTTON_DIMPLE deep in the top face instead of the d5.6 bore for the cap; the pin top is flush with the top face.
+    cut += [Z(bx, by, 12.0 + DZ, 30.0, 3.4), Z(bx, by, pk.HEAD_W - BUTTON_DIMPLE, 30.0, 5.6)]
     lx, ly = pk.LED_XY
     f.append(Z(lx, ly, 13.0 + DZ, 25.0, 4.2))                                                            # light pipe guide
     cut.append(Z(lx, ly, 12.0 + DZ, 30.0, 2.2))
@@ -243,7 +249,7 @@ def extra_parts() -> dict[str, Solid]:
     yk = yoke()
     bx, by = pk.BUTTON_XY
     top = pk.HEAD_W
-    plunger = Z(bx, by, top - 1.32, top - 0.12, 5.0) + Z(bx, by, pz1 + 1.6, top - 1.32, 3.0) + Z(bx, by, 13.4 + DZ, 14.2 + DZ, 4.2)   # collar under the guide (0.8, MJF wall)
+    plunger = Z(bx, by, pz1 + 1.6, top, 3.0) + Z(bx, by, 13.4 + DZ, 14.2 + DZ, 4.2)   # v2.5: d3 pin to the top face + collar under the guide
     lx, ly = pk.LED_XY
     pipe = Z(lx, ly, pz1 + 0.75, top - 0.05, 2.0)
     c0 = 27.56 + pk.XS                                                                              # barrel rear end (on the stop ring)
@@ -478,7 +484,7 @@ def mesh_overlap(pa: Path, pb: Path, x0: float, x1: float, step: float = 0.2, gr
         return r
 
     A, Bm = load(pa), load(pb)
-    gy, gz = np.meshgrid(np.arange(grid / 2, pk.HEAD_L, grid), np.arange(grid / 2, pk.HEAD_W, grid))
+    gy, gz = np.meshgrid(np.arange(pk.HEAD_Y0 + grid / 2, pk.HEAD_Y1, grid), np.arange(grid / 2, pk.HEAD_W, grid))   # v2.5: head from y -0.69
     G = np.c_[gy.ravel(), gz.ravel()]
     tot = 0.0
     for x in np.arange(x0 + step / 2, x1, step):

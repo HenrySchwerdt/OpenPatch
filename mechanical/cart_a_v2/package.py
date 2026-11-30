@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 MECH = HERE.parent
 sys.path.insert(0, str(MECH / "print" / "A_lock"))
 import make_face as mf  # noqa: E402  (head outline = single source of truth)
+import face16  # noqa: E402  (v2.5: the KOPF16 outline and hollow edges, owner 2026-11-30 "anhand dieses Kopfes ... das Gehaeuse")
+face16.install()
 
 # OP_MJF=1: the black nylon (MJF PA12) order set (owner 2026-11-28): no FDM print facets (pure rounds), MJF clearances, no z stretch;
 # outputs in out/cart_a_v2_mjf so the FDM files stay as they are
@@ -40,7 +42,7 @@ XS = 1.0                   # rear stop ring behind the barrel (owner 2026-11-27)
 X_JOINT = 64.26 + XS       # head module back face (head 6.6 deep)
 X_FACE = 70.86 + XS
 GAP = 0.15                 # visible joint line body | head
-HEAD_L, HEAD_W = mf.ADAPTER_L, mf.WIDTH   # head section (width y, height z) = adapter outline (FACE4: 48.97 x 19.0)
+HEAD_L, HEAD_W = mf.ADAPTER_L, mf.WIDTH   # replaced below by the v2.5 outline's extents (49.63 x 19.0)
 BODY_L, BODY_W = 38.0, 19.0  # body section: motor edge 36.4 + wall; flat top = head height (top shell printed face-down, no supports)
 FLARE_X0 = 48.0 + XS       # body flares into the head from here (smoothstep, tangent at both ends); top flat before it
 REAR_R = 5.0               # rear end rounded with this profile radius
@@ -51,6 +53,12 @@ WALL, CLR = 1.2, 0.2
 # 9.90 above the underside and 11.17 from the near side (v2.2: 8.74 / 11.46). The inner layout was drawn for z 8.74: every inner
 # height moves with the bore (DZ), so the board, cell, motor and drive keep their places relative to each other and to the lock face.
 YC, ZC = mf.ADAPTER_CUP_UV[1], mf.ADAPTER_CUP_UV[0]
+# v2.5 head section (pump y, z) = the KOPF16 outline, bore at (YC, ZC) as before: the cup end now reaches y -0.69 (0.7 longer), the
+# far end y 48.94; the body's inner layout is unchanged (it hangs on the bore).
+HEAD_POLY = np.array([(YC + x, ZC + y) for x, y in mf.outline()])
+HEAD_Y0, HEAD_Y1 = float(HEAD_POLY[:, 0].min()), float(HEAD_POLY[:, 0].max())
+HEAD_L, HEAD_W = HEAD_Y1 - HEAD_Y0, float(HEAD_POLY[:, 1].max() - HEAD_POLY[:, 1].min())
+HEAD_CENTRE = (HEAD_POLY.min(0) + HEAD_POLY.max(0)) / 2
 DZ = ZC - 8.74
 SEAM_Z = ZC                # parting line = cartridge axis height
 YS, YM = 25.635, 33.435    # screw lane, motor lane (a = 7.8)
@@ -204,9 +212,37 @@ def facet_at(x: float) -> float:
     return 1.0 - smooth((x - (X_JOINT - FACET_FADE)) / FACET_FADE)
 
 
+_HEAD_INSETS: dict[float, np.ndarray] = {}
+
+
+def head_section(d: float = 0.0) -> np.ndarray:
+    """The v2.5 head outline (pump y, z) inset by d, sampled at the same rays as the outline itself (d = 0: the outline's own
+    points, so the shells meet the lock face zone exactly)."""
+    key = round(d, 4)
+    if key not in _HEAD_INSETS:
+        if key <= 0:
+            _HEAD_INSETS[key] = HEAD_POLY.copy()
+        else:
+            ins = np.array(exact_inset([tuple(map(float, q)) for q in HEAD_POLY], d, 600))
+            _HEAD_INSETS[key] = face16.ray_sample(ins, HEAD_CENTRE)
+    return _HEAD_INSETS[key]
+
+
+def body_section(d: float = 0.0) -> np.ndarray:
+    """The symmetric body section (v2.3 corners) inset by d, sampled at the same rays as the head (point i <-> point i)."""
+    return face16.ray_sample(np.array(section_yz(BODY_L, BODY_W, d, w=0.0, facet=0.0)), np.array([BODY_L / 2, BODY_W / 2]))
+
+
 def section_at(x: float, d: float = 0.0) -> list[tuple[float, float]]:
-    L, W = extents(x)
-    return section_yz(L, W, d, w=morph_w(x), facet=0.0 if (MJF or PURE_ROUNDS) else facet_at(x))
+    """v2.5: the symmetric body behind the flare, the KOPF16 outline at the joint, point by point blended between (same rays)."""
+    s = morph_w(x)
+    if s <= 0.0:
+        pts = body_section(d)
+    elif s >= 1.0:
+        pts = head_section(d)
+    else:
+        pts = (1.0 - s) * body_section(d) + s * head_section(d)
+    return [(float(a), float(b)) for a, b in pts]
 
 
 def inner_poly(x: float, extra: float = 0.0) -> np.ndarray:
@@ -457,7 +493,7 @@ def main() -> None:
         "insight_box_ml": 83.0, "insight_mm": [84, 52, 19],
         "head_bbox": [[round(hb.min.X, 2), round(hb.min.Y, 2), round(hb.min.Z, 2)], [round(hb.max.X, 2), round(hb.max.Y, 2), round(hb.max.Z, 2)]],
     }
-    yz = np.array(section_yz(HEAD_L, HEAD_W))
+    yz = HEAD_POLY
     area = 0.5 * abs(np.dot(yz[:, 0], np.roll(yz[:, 1], -1)) - np.dot(yz[:, 1], np.roll(yz[:, 0], -1)))
     head_env, adapter_env = area * (X_FACE - X_JOINT) / 1000, area * 9.5 / 1000
     report["size"]["head_envelope_ml"] = round(head_env, 2)

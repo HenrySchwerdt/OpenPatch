@@ -330,3 +330,48 @@ lock face are identical to KOPF7 and to FACE4 / u8.png (fd227b4) (0 mm3 either w
 smoothed here) and within 0.21 mm of FACE4. The real MJF halves (zone x 65.26-71.86 of bottom + top) add no material to FACE4;
 they only remove the intended holes (2 pins, zone screw + nut, lock-ball channel, cell recess behind the face). KOPF8 / KOPF9 (the
 unmirrored re-trace) were up to 3 mm off: the loose ones.
+
+## 15. v2.5: the housing on the KOPF16 face (2026-11-30, `cart_a_v2/face16.py`)
+The owner fitted test heads KOPF11 to KOPF16 one after the other on the real adapter and took KOPF16 ("Perfekt, anhand dieses
+Kopfes und der Form musst du das Gehaeuse bauen"). The face of both halves is now KOPF16; `face16.py` holds it and
+`package.py` installs it into make_face at import, so the lock face zone, the shell sections and every gate use one geometry.
+- **Outline:** the far (tube) half is the flattened-shell photo trace (KOPF14). The owner says the outline is mirror-symmetric about
+  its transverse axis (both corners of each long edge alike, the tube slot aside), so that half is mirrored onto the near half;
+  the shell photo and its own mirror image agree within 0.1-0.2 mm (median). It is 0.7 longer at the cup end (owner: the adapter
+  stood ~1 mm over): 49.63 x 19.0, bore 11.86 from the near end. It is sampled at 192 rays from its centre, within 0.024 of the
+  traced outline, so the shell sections can use the identical polygon.
+- **Inner hollow edges (near wall, hook):** a concave quarter round over the full 2.4 depth ("innen muss nach innen gecurved sein"),
+  from v2.4's face-level edge to v2.4's floor wall. It never adds material.
+- **Underside wall edge ("Aussenwand"):** stays a convex quarter round as on KOPF14, moved into the gap the owner found at the tube
+  end. Its face-level start is one smooth curve 2.7 / 3.6 / 4.85 from the edge (side / tube-end corner / across the tube end); the
+  adapter's raised part starts at 3 / 4 / 5.1. There is at least a 0.6 round below it, the wall moves in up to 0.8 at the corner
+  and 0.5 at the tube end (7.26 there; the adapter is at 7.7).
+- Bore position, bayonet, windows, lock pocket, latch groove and strip are v2.4 / KOPF7 unchanged (head_test gate: 0 mm3 outside
+  the hollow-edge zone).
+- **Body:** behind the flare it is the symmetric v2.3 body. Over the flare (x 49 -> joint), `package.section_at` now blends point by
+  point (both sections sampled at the same rays) into the KOPF16 outline, which it meets exactly at the joint (seamless gate 0).
+  The cup end of the head reaches y -0.69 (was 0), the far end y 48.94; the inner layout hangs on the bore and is unchanged.
+- **Consequences in the halves:**
+  - Pin 2 moved from y 31.0 to 30.0. The concave near wall left 0.56 between its hole and the hollow near the floor; now >= 1.0.
+    x stays: the cell recess is behind it.
+  - The latch groove's 0.7 roof used to end against the hook's convex round. The concave round cut it to a knife edge (0.08 at the
+    MJF check). It now ends square at the hollow's face-level edge: full 0.7 up to there, as far as the hollow let it on the
+    KOPF15 / KOPF16 prints.
+  - The underside round is built in 48 slices evaluated at mid-slice; slice-top values had notched the wall below the round's end
+    (0.06 slivers).
+- **Gates:** package FDM / MJF pass (fit, no collisions), shells FDM / MJF pass (seamless joint, zone holes, skin, screws, one
+  closed body each), pusher tab pass, KOPF16 head_test pass (0 mm3 outside the hollow-edge zone), SolidCraft one closed body per
+  half. Bottom half 9.24 cm3, top 8.64 cm3.
+- **Lock ball (owner: "die Oeffnung ... war nicht rund"; and the travel check):**
+  - Before: the channel was a round bore plus a slot up to the seam (so the FDM halves print without a roof), so the ball could
+    wander toward the seam. The d1.7 opening was a 0.3 ring below the floor, so the ball stood only 0.17 over the floor. The
+    locked adapter (0.1 over the floor) pushed it 0.07, while the lock switch needs 0.37 (pin tip 64.85 free -> 64.48 locked, ON at
+    64.68).
+  - Now: a plain round bore (wholly in the bottom half, 0.62 under the seam; d2.35 in MJF, 2.15 FDM) and a conical seat whose
+    d1.7 rim is the floor surface. The ball stands 0.473 proud, so 0.373 travel: margins 0.17 free / 0.20 locked, checked against
+    the adapter model (`head.ball_free_top`, report `head_report.json`).
+- **Button:** the plunger could not be assembled (cap d5.0 above and collar d4.2 below a d3.4 guide). It is now a d3 pin with the
+  d4.2 collar under the guide, put in from the inside before the halves are closed (it cannot fall out). Its top is flush with
+  the top face in a d5.6 x 0.5 finger dimple; pressed it goes 0.35 down (0.1 air + switch travel), still 0.15 above the dimple
+  floor.
+- **Light pipe:** a d2 rod in a d2.2 hole through the top face: a drop of glue holds it.

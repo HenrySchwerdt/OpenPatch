@@ -5,7 +5,7 @@
    19.0
   ],
   "head_section_mm": [
-   48.97,
+   49.62876349470726,
    19.0
   ],
   "flare_from_x": 49.0,
@@ -15,17 +15,17 @@
  "size": {
   "body_with_head_mm": [
    71.86,
-   48.97,
+   49.63,
    19.0
   ],
   "with_adapter_mm": [
    81.36,
-   56.97,
+   57.66,
    19.0
   ],
-  "body_volume_ml": 46.87,
-  "head_volume_ml": 4.07,
-  "adapter_box_ml": 15.59,
+  "body_volume_ml": 8.0,
+  "head_volume_ml": 4.05,
+  "adapter_box_ml": 15.77,
   "insight_box_ml": 83.0,
   "insight_mm": [
    84,
@@ -35,19 +35,19 @@
   "head_bbox": [
    [
     65.26,
-    -0.0,
-    0.0
+    -0.69,
+    -0.0
    ],
    [
     71.86,
-    48.97,
+    48.94,
     19.0
    ]
   ],
-  "head_envelope_ml": 5.95,
-  "adapter_envelope_ml": 8.57,
-  "total_envelope_ml": 61.4,
-  "vs_insight_box": "-26%"
+  "head_envelope_ml": 5.9,
+  "adapter_envelope_ml": 8.49,
+  "total_envelope_ml": 22.4,
+  "vs_insight_box": "-73%"
  },
  "check": {
   "fit": [],

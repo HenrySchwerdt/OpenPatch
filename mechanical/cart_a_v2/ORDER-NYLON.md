@@ -1,4 +1,4 @@
-# OpenTube A v2.4: black nylon parts order (MJF PA12)
+# OpenTube A v2.5: black nylon parts order (MJF PA12)
 
 > TEST ONLY - NOT FOR HUMAN USE (see ../../DISCLAIMER.md). Bench only, **water only**: never insulin or any other drug, never on a person.
 
@@ -12,12 +12,12 @@ face, outline at the face = the adapter outline, no hole in a lock feature.
 ## What to order
 | File | Part | Volume | Qty |
 |---|---|---|---|
-| `OpenTube_A_bottom.stl` | bottom half with the lock face (lower half), tongue, 2 pins, 5 screw holes | 9.20 cm3 | 1 |
-| `OpenTube_A_top.stl` | top half with the lock face (upper half), groove, 4 nut pockets in bosses + 1 thread-forming hole, button + LED holes | 8.57 cm3 | 1 |
+| `OpenTube_A_bottom.stl` | bottom half with the lock face (lower half), tongue, 2 pins, 5 screw holes | 9.24 cm3 | 1 |
+| `OpenTube_A_top.stl` | top half with the lock face (upper half), groove, 4 nut pockets in bosses + 1 thread-forming hole, button + LED holes | 8.64 cm3 | 1 |
 | `OpenTube_A_yoke.stl` | yoke (lead screw nut in a slot from the top + stem) | 0.19 cm3 | 1 |
 | `OpenTube_A_pusher_tab.stl` | pusher disc **with a breakaway handle** (JLC3DP refuses parts under 2 x 2 x 10 mm; the plain pusher is 8.5 x 8.5 x 2.3): cut the 1.4 x 1.4 handle off the disc back face and file flush (`mjf_pusher_tab.py`, SolidCraft checked) | 0.08 cm3 | 1 |
 | (`OpenTube_A_pusher.stl`) | plain pusher, for services without a minimum size | 0.06 cm3 | - |
-| `OpenTube_A_button_plunger.stl` | button plunger | 0.07 cm3 | 1 |
+| `OpenTube_A_button_plunger.stl` | button pin d3 with collar d4.2 (v2.5: goes in from the inside before closing) | 0.06 cm3 | 1 |
 
 Material / process: **MJF (HP Multi Jet Fusion) PA12, dyed black**, standard finish (bead-blasted). SLS PA12 black also works.
 A spare pair of halves costs little extra and saves a re-order if a fit needs a touch.
@@ -38,11 +38,12 @@ the nylon; the yoke nut must be at most 1.6 high, AF 4.0: DIN 934),
 1 x 2 mm steel ball (lock ball), M2 brass rod (lead screw 31.15, v2.4), d2 rod (stem 26.7, v2.4), pinion / gear / magnet, motor, cell, board.
 
 ## Before ordering
-1. Print the FDM test coupon `../print/cart_A/TEST5.gcode` (v2.3: FACE4 lock face in both halves) and check with the real
-   Accu-Chek adapter: it must sit and lock as on FACE4 (flush all round, no play, does not slip). TEST4 had the 2026-11-27
-   outline, 1.16 mm off the bore (loose). Fix `../print/A_lock/make_face.py` first if not - the nylon parts cannot be adjusted
-   afterwards.
-2. The lock switch reading (adapter locked / free) still needs a bench check with the real board: margins 0.17 / 0.20 mm.
+1. v2.5 (2026-11-30): the face of both halves is the test head **KOPF16** (`../print/cart_A/KOPF16.gcode`, one piece, printed like
+   KOPF7), the owner's pick after KOPF11-16 on the real adapter ("Perfekt"): symmetric outline 49.63 x 19.0 (0.7 longer at the cup
+   end), concave inner hollow edges, the underside wall edge moved into the tube-end gap (`../CART-A-V2-BRIEF.md` section 15,
+   `face16.py`). The halves cannot be adjusted afterwards: if KOPF16 is not yet confirmed on the real adapter, print it first.
+2. Lock switch: v2.5 fixed the ball seat (the ball stood 0.17 proud and moved 0.07; now 0.473 and 0.373, the 0.37 the board is
+   laid out for: margins 0.17 free / 0.20 locked). Bench check with the real board; tune by the pin length (3.08, cut from the d2 rod).
 
 ## Printability check 2026-11-29 (`mjf_printability.py` -> `../out/cart_a_v2_mjf/print/printability_report.json`): fixed in v2.4
 JLC3DP MJF rules: wall >= 0.8 mm (1.0 recommended), holes >= 1.5, assembly clearance 0.2-0.4, details >= 0.5-0.8, escape holes for
@@ -66,6 +67,15 @@ Left as they are (reasons):
 - Bulkhead motor seat: a 0.6 ring floor (d3.8-6.2) round the gearhead boss, supported all round, no load.
 - Feather edges, no load, no fit surface: the lowered strip run-out at the far front corner of the face (bottom, 0.06), the rim
   chamfer steps at the joint near the front near screw (top, 0.07 / 0.21).
+
+## Printability check v2.5 (2026-11-30, same script, all samples)
+Bottom 198 samples under 0.8 (v2.4 289), top 70 (v2.4 60). No hole under 1.5 mm; every part is one closed shell. What is left:
+- **Top half:** the rim chamfer feathers by the front near screw (x 56-65, y 2-3, z 12-13; also in v2.4, no load); 3-4 samples
+  0.11-0.26 where the concave hook round's 0.1-0.2 slice steps meet the latch groove's wall (below MJF resolution, no load).
+- **Bottom half:**
+  - the strip run-out feathers at the far front corner (y 48-49, 0.06-0.08, as in v2.4);
+  - readings of 0.07 at the ball seat's cone/bore edge: the ray method across a concave edge, no wall there.
+- The latch groove roof is 0.7 thick as in KOPF7 (lock face detail, left on purpose).
 
 ## JLC3DP quote 2026-11-29 (owner's order set, prepared in the owner's browser; saving to the cart needs the JLC3DP login)
 MJF PA12-HP, black, dyed black, qty 2 each, customs 'Plastic Enclosure': bottom 7.02, top 6.52, yoke 2.10, button plunger 2.10,
