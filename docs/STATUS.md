@@ -25,6 +25,10 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   the original, the lower edge there runs differently -> **KOPF11** (`cart_a_v2/head_test.py`, `print/cart_A/KOPF11.gcode`, 32 min,
   on the SD card): the far end follows the adapter photo trace again (big round, the edge set back with a 1.1 mm step where the
   tube leaves), lock features unchanged. **Nylon order waits** for the owner's KOPF11 test; then the halves get that outline.
+- Owner on KOPF11 with the real adapter: "fast perfekt"; the round at the underside far corner is 2-3 mm short (a gap) and the
+  step at the far edge is a dent the original does not have (it was perspective). **KOPF12** (`print/cart_A/KOPF12.gcode`): +Y far
+  round and far edge from the trace, no step, underside far corner = the KOPF7 R5 again. Owner also: a few spots not fully
+  seamless (to be named).
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)

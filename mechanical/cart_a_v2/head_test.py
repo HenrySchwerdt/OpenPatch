@@ -14,7 +14,13 @@ narrower there), smoothed (owner: no trace dents). Near end and long edges uncha
 like KOPF7 (Z_ADJUST -0.15, 0.16 layers, no supports). The nylon halves keep the current outline until the owner has tried
 KOPF11 on the real adapter (memory rule: a print-verified fit changes only through a test print next to it).
 
-Run: ../../.venv/bin/python head_test.py  -> ../out/cart_a_v2/print/KOPF11.stl, ../print/cart_A/KOPF11.gcode, head_test_report.json
+KOPF12 (owner on KOPF11 2026-11-30, real adapter on it: "fast perfekt"; the rounding at the bottom is 2-3 mm too short, a gap
+there, and a dent bottom left that the original does not have): the step where the trace set the edge back was perspective after
+all (the owner said so on 2026-11-26) and the long sweep cut the -Y (underside) far corner up to 2.2 mm inside the KOPF7 R5 corner.
+KOPF12 keeps the trace for the +Y far round and the far edge, without the step, and the -Y far corner is the v2.4 / KOPF7 R5 corner.
+
+Run: ../../.venv/bin/python head_test.py [KOPF11|KOPF12]  -> ../out/cart_a_v2/print/<name>.stl, ../print/cart_A/<name>.gcode,
+head_test_report.json
 """
 from __future__ import annotations
 
@@ -31,7 +37,7 @@ import head as hd
 mf = hd.mf
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out" / "cart_a_v2" / "print"
-GCODE = HERE.parent / "print" / "cart_A" / "KOPF11.gcode"
+STEP_Y = -3.4              # KOPF12: trace above this (+Y round, far edge), the v2.4 R5 corner below it (no step)
 FAR_X = 28.4               # splice: the trace's far end starts curving here on both long edges
 CHAIKIN = 2                # smoothing passes (removes the trace dents, keeps the step where the tube leaves)
 BASE_OUTLINE = mf.outline  # the current (v2.4) outline: FACE4 superellipse fit, far end two R5 corners
@@ -71,13 +77,28 @@ def far_trace() -> list[tuple[float, float]]:
     return chaikin(run, CHAIKIN)
 
 
+def far_kopf12() -> list[tuple[float, float]]:
+    """+Y round and far edge from the trace (no step), then the v2.4 -Y far corner (R5), +Y first."""
+    tr = far_trace()
+    upper = [q for q in tr if q[1] >= STEP_Y]
+    base = BASE_OUTLINE()
+    corner = sorted([q for q in base if q[0] > FAR_X and q[1] < STEP_Y - 1.0], key=lambda q: -q[1])   # far edge -> -Y edge
+    y_lo = min(y for _, y in base)
+    run = upper + corner + [(FAR_X, y_lo)]
+    return chaikin(run, 1)
+
+
+FAR = {"KOPF11": far_trace, "KOPF12": far_kopf12}
+VARIANT = "KOPF12"
+
+
 def outline_far_trace() -> list[tuple[float, float]]:
     base = BASE_OUTLINE()
     n = len(base)
     keep = [x <= FAR_X for x, _ in base]
     first_far = next(i for i in range(n) if not keep[i] and keep[i - 1])
     last_far = next(i for i in range(n) if not keep[i] and keep[(i + 1) % n])
-    far = far_trace()
+    far = FAR[VARIANT]()
     if base[first_far][1] < base[last_far][1]:            # the base runs -Y -> +Y over the far end: match it
         far = far[::-1]
     out, i = [], (last_far + 1) % n
@@ -117,7 +138,8 @@ def main() -> None:
     dev = np.sqrt(((on[:, None] - oc[None]) ** 2).sum(-1)).min(1)
     bb = new.bounding_box()
     part = Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * new   # centred like KOPF7, face up
-    stl = OUT / "KOPF11.stl"
+    stl = OUT / f"{VARIANT}.stl"
+    gcode = HERE.parent / "print" / "cart_A" / f"{VARIANT}.gcode"
     export_stl(part, str(stl), tolerance=0.01, angular_tolerance=0.1)
     pb = part.bounding_box()
     rep = {"solids": len(part.solids()), "valid": part.is_valid, "bbox_mm": [round(pb.max.X - pb.min.X, 2), round(pb.max.Y - pb.min.Y, 2),
@@ -127,12 +149,16 @@ def main() -> None:
            "far_x": FAR_X, "chaikin": CHAIKIN, "outline_new": [[round(x, 3), round(y, 3)] for x, y in new_outline]}
     env = dict(os.environ, Z_ADJUST="-0.15", EXTRA_JSON=json.dumps({"layer_height": 0.16, "adaptive_layer_height_enabled": False,
                                                                      "support_enable": False}))
-    subprocess.run(["bash", str(HERE.parent / "print" / "slice_sv01pro.sh"), str(stl), str(GCODE)], check=True, env=env)
-    rep["gcode"] = str(GCODE.relative_to(HERE.parent.parent))
+    subprocess.run(["bash", str(HERE.parent / "print" / "slice_sv01pro.sh"), str(stl), str(gcode)], check=True, env=env)
+    rep["variant"] = VARIANT
+    rep["gcode"] = str(gcode.relative_to(HERE.parent.parent))
     rep["pass"] = rep["solids"] == 1 and rep["valid"] and v1 < 0.01 and v2 < 0.01
     (OUT / "head_test_report.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps({k: v for k, v in rep.items() if k != "outline_new"}, indent=1))
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:
+        VARIANT = sys.argv[1]
     main()
