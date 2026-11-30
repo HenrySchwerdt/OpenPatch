@@ -147,7 +147,8 @@ def outline_kopf14() -> list[tuple[float, float]]:
     """KOPF14 (owner 2026-11-30 took an adapter apart: insert and underside bosses out, the shell lies flat, photographed next to a
     ruler; the slot is where the tube leaves): the far end from those two photos (`print/A_lock/adapter_outline_shell.json`, no
     raised parts left to distort it), convex hull with the v2.4 / KOPF7 outline up to X 24 (the slot is bridged). Shows the far
-    edge straight down to about 3.4 above the underside, an R ~3 corner and the underside edge rising slightly over its last 4 mm."""
+    edge straight down to about 3 above the underside, a round corner and the underside edge rising slightly over its last 4 mm
+    (data: the free-lying shell photo + the slot-end-free photo; the first build used a photo where that corner lay at the ruler)."""
     from scipy.spatial import ConvexHull
     base = dense(BASE_OUTLINE(), 0.05)
     sh_ = np.array(json.loads((Path(mf.__file__).parent / "adapter_outline_shell.json").read_text())["points"])

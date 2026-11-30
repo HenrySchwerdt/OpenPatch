@@ -35,7 +35,9 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   owner took an adapter apart (insert and underside bosses out) and photographed the flat shell next to a ruler; the far end from
   both photos (agree within 0.16 mm mean, `print/A_lock/adapter_outline_shell.json`), near end and long edges KOPF7, convex, the
   tube slot bridged. Far edge straight down to ~3.4 above the underside, an R ~3 corner, the underside edge rising slightly over its
-  last 4 mm.
+  last 4 mm. Rebuilt the same day from the owner's photo of the shell lying free (+ the slot-end-free photo; the first photo had
+  that corner at the ruler, too square): near end matches KOPF7 within 0.16 mm mean, the two photos agree within 0.3 mm, the far
+  end moved 0.16 mm mean / 0.47 max. Not printed yet.
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
