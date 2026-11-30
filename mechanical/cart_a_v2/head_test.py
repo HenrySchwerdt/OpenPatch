@@ -19,7 +19,7 @@ there, and a dent bottom left that the original does not have): the step where t
 all (the owner said so on 2026-11-26) and the long sweep cut the -Y (underside) far corner up to 2.2 mm inside the KOPF7 R5 corner.
 KOPF12 keeps the trace for the +Y far round and the far edge, without the step, and the -Y far corner is the v2.4 / KOPF7 R5 corner.
 
-Run: ../../.venv/bin/python head_test.py [KOPF11|KOPF12]  -> ../out/cart_a_v2/print/<name>.stl, ../print/cart_A/<name>.gcode,
+Run: ../../.venv/bin/python head_test.py [KOPF11|KOPF12|KOPF13|KOPF14|KOPF15]  -> ../out/cart_a_v2/print/<name>.stl, ../print/cart_A/<name>.gcode,
 head_test_report.json
 """
 from __future__ import annotations
@@ -166,7 +166,138 @@ def outline_kopf14() -> list[tuple[float, float]]:
 
 
 SHELL_X = 24.0
-OUTLINES = {"KOPF13": outline_kopf13, "KOPF14": outline_kopf14}
+
+# KOPF15 (owner on KOPF14 2026-11-30, real adapter on it): (1) at the cup end the adapter stands about 1 mm over -> the near end
+# 0.7 longer (cup centre 11.9 from the end: owner's ruler 11-11.5, photo 11.9; FACE4 had 11.17); (2) the hollow edge on the
+# underside side: see kopf15_edge(); (3) the owner, on the flat shell photo: the outline is mirror-symmetric about its transverse
+# axis ("beide Ecken links gleich und beide Ecken rechts gleich", except where the tube leaves): the two corners of the underside (-Y)
+# edge are the same, the two of the strip side (+Y) edge are the same; the underside corners are the tighter ones (more area on
+# that side). The far half (traced from the shell, the end that fits) is mirrored onto the near half; the shell photo contour and its
+# own mirror image agree within 0.1-0.2 mm (median; 90 % within 0.5-0.7), the slot aside.
+NEAR_EXT = 0.7
+
+
+def mirror_far_half(poly: list[tuple[float, float]], x_mid: float) -> list[tuple[float, float]]:
+    """The chain of `poly` with x >= x_mid (both crossings of x = x_mid interpolated) plus its mirror image about x = x_mid, in
+    the same winding as `poly`."""
+    p = np.array(poly)
+    n = len(p)
+    inside = p[:, 0] >= x_mid
+    start = next(i for i in range(n) if inside[i] and not inside[i - 1])          # first far point after a crossing
+    chain, i = [], start
+    while inside[i]:
+        chain.append(p[i])
+        i = (i + 1) % n
+    def cross(a, b):
+        t = (x_mid - a[0]) / (b[0] - a[0])
+        return np.array([x_mid, a[1] + t * (b[1] - a[1])])
+    c0, c1 = cross(p[start - 1], p[start]), cross(p[i - 1], p[i])
+    half = np.vstack([c0, chain, c1])
+    mirrored = np.c_[2 * x_mid - half[::-1, 0], half[::-1, 1]]
+    return [(float(x), float(y)) for x, y in np.vstack([half, mirrored[1:-1]])]
+
+
+def outline_kopf15() -> list[tuple[float, float]]:
+    k = outline_kopf14()
+    xs = [x for x, _ in k]
+    x_mid = (max(xs) + min(xs) - NEAR_EXT) / 2
+    return mirror_far_half(k, x_mid)
+
+
+# KOPF15 hollow edge on the underside (-Y) side, in the owner's numbers (adapter, 2026-11-30): its raised, rounded part starts 3 mm
+# from the edge along the underside and about 4 mm at the tube-end corner; seen from the tube end it starts 5.1 from the underside
+# edge at the face and reaches 7.7 at the hollow floor (owner's photo, scaled by the part's 19.0 width), and our edge into the
+# hollow must curve the other way (concave) so it nests on the adapter's convex round. So: the face-level edge F sits 0.3 outside
+# the adapter's start (2.7 along the side, 3.7 at the corner, 4.7 at the far face), the hollow wall W at the floor stays where
+# KOPF14 fitted (it moves toward the middle only where F needs it, and 0.4 along its normal at the far face: floor edge 7.1
+# there, 0.6 clear of the adapter's 7.7; face edge 4.7, 0.4 clear of its 5.1), and between them a concave quarter ellipse over the
+# full hollow depth (scoop centre at W on the face plane). Below the very top (0.2 mm) KOPF15 is more open than KOPF14 everywhere:
+# KOPF14's convex bull-nose stood up to 0.6 into the adapter's round at the tube end, which may be why it did not lock fully.
+RIM_SIDE, RIM_CORNER = 2.7, 3.7
+EXIT_MOVE, EXIT_SCOOP = 0.4, 1.5
+
+
+def _smoothstep(x0: float, x1: float, x: np.ndarray) -> np.ndarray:
+    t = np.clip((x - x0) / (x1 - x0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def kopf15_edge() -> dict:
+    """The underside hollow edge of KOPF15 along the boss curve: wall W (floor level), face edge F, unit normal n (toward the
+    outline), the moved boss curve C (W minus the clearance)."""
+    c = np.array(mf.smooth(mf.FAR_LEFT_CURVE_XY))
+    d = np.gradient(c, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    n = np.c_[d[:, 1], -d[:, 0]]                                         # away from the boss, toward the underside edge
+    w = c + n * mf.CLEAR
+    od = dense(mf.outline(), 0.05)
+    dist = np.sqrt(((w[:, None] - od[None]) ** 2).sum(-1)).min(1)
+    x = w[:, 0]
+    rim = RIM_SIDE + (RIM_CORNER - RIM_SIDE) * _smoothstep(30.0, 34.0, x)
+    side = 1.0 - _smoothstep(33.5, 35.0, x)                              # nearest outline is the underside edge / corner
+    move = side * np.maximum(0.0, rim - dist) + EXIT_MOVE * _smoothstep(35.0, 37.8, x)
+    w2 = w - n * move[:, None]
+    dist2 = dist - side * move
+    scoop = np.maximum(side * (dist2 - rim), EXIT_SCOOP * _smoothstep(33.5, 37.0, x))
+    return {"W": w2, "F": w2 + n * scoop[:, None], "n": n, "C": w2 - n * mf.CLEAR, "scoop": scoop, "move": move}
+
+
+def kopf15_band():
+    """The volume KOPF15 reshapes (underside hollow edge, hollow depth): excluded from the lock-feature identity check."""
+    from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
+    e = kopf15_edge()
+    W, n = e["W"], e["n"]
+    lo, hi = W - n * 1.0, W + n * 3.5
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XY.offset(mf.FACE_Z - mf.RAISE_DEPTH - 0.05)):
+            Polygon(*[tuple(map(float, q)) for q in np.vstack([lo, hi[::-1]])], align=None)
+        extrude(amount=mf.RAISE_DEPTH + 1.0)
+    return bp.part
+
+
+def kopf15_face_setup() -> None:
+    """Patch make_face for KOPF15: the boss curve moved where the wall moves, the bull-nose on the underside curve replaced by a
+    concave scoop (the bull-nose stays on every other hollow edge: near wall, hook)."""
+    import math as _m
+    from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
+    e = kopf15_edge()
+    mf._curve_uv = [(x + 11.5, 9.5 - y) for x, y in e["C"]]
+    hu = mf.HOLLOW_UP
+    mf.BOSS_UV = ([(35.1 - hu, 6.5), (33.9 - hu, 5.5), (34.3 - hu, 2.6), (36.0 - hu, 1.2), (36.0 - hu, -2.0), (55.0, -2.0), (55.0, 8.0)]
+                  + mf._curve_uv[::-1] + [(35.1 - hu, 15.1)])
+    orig_face, orig_slices = mf.face, mf.hollow_slices
+    D = mf.RAISE_DEPTH
+
+    def prism_band(lo: np.ndarray, hi: np.ndarray, z0: float, z1: float):
+        with BuildPart() as bp:
+            with BuildSketch(Plane.XY.offset(z0)):
+                Polygon(*[tuple(map(float, q)) for q in np.vstack([lo, hi[::-1]])], align=None)
+            extrude(amount=z1 - z0)
+        return bp.part
+
+    def face_kopf15():
+        fz = mf.FACE_Z
+        a_ = orig_face()                                                 # bull-nose everywhere (moved curve)
+        mf.hollow_slices = lambda: [(0.0, D, 0.0)]
+        try:
+            b_ = orig_face()                                             # sharp hollow edge everywhere
+        finally:
+            mf.hollow_slices = orig_slices
+        W, n, sc = e["W"], e["n"], e["scoop"]
+        band = prism_band(W - n * 0.05, W + n * 3.0, fz - D - 0.01, fz + 0.01)
+        part = a_ + ((b_ - a_) & band)                                   # bull-nose material back on the underside curve only
+        steps = 16
+        for j in range(steps):
+            d0, d1 = D * j / steps, D * (j + 1) / steps
+            f = _m.sqrt(max(0.0, 1.0 - ((d0 + d1) / 2 / D) ** 2))
+            lo = W - n * 0.6                                             # into the (empty) hollow
+            hi = W + n * (sc * f)[:, None]
+            part = part - prism_band(lo, hi, fz - d1, fz - d0 + (1.0 if j == 0 else 0.0))
+        return part
+    mf.face = face_kopf15
+
+
+OUTLINES = {"KOPF13": outline_kopf13, "KOPF14": outline_kopf14, "KOPF15": outline_kopf15}
 VARIANT = "KOPF12"
 
 
@@ -201,13 +332,18 @@ def main() -> None:
     cur = hd.face_part()
     inner_cur = hd.prism_inset(1.0)
     mf.outline = OUTLINES.get(VARIANT, outline_far_trace)
+    if VARIANT == "KOPF15":
+        kopf15_face_setup()
     try:
         new = hd.face_part()
         inner_new = hd.prism_inset(1.0)
         new_outline = mf.outline()
+        changed = kopf15_band() if VARIANT == "KOPF15" else None
     finally:
         mf.outline = BASE_OUTLINE
     region = inner_cur & inner_new                                     # lock features: compared 1 mm inside both outlines
+    if changed is not None:
+        region = region - changed                                      # KOPF15: everything but the reshaped underside hollow edge
     a, b = new & region, cur & region
     d1, d2 = a - b, b - a
     v1 = sum(s.volume for s in d1.solids()) if d1 is not None else 0.0

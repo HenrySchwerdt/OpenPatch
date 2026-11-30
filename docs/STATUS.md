@@ -37,7 +37,17 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   tube slot bridged. Far edge straight down to ~3.4 above the underside, an R ~3 corner, the underside edge rising slightly over its
   last 4 mm. Rebuilt the same day from the owner's photo of the shell lying free (+ the slot-end-free photo; the first photo had
   that corner at the ruler, too square): near end matches KOPF7 within 0.16 mm mean, the two photos agree within 0.3 mm, the far
-  end moved 0.16 mm mean / 0.47 max. Not printed yet.
+  end moved 0.16 mm mean / 0.47 max. Printed: owner "fast perfekt".
+- Owner on KOPF14 with the real adapter: the cup end stands ~1 mm short; seen from the tube end a 1.5-2 mm gap between our convex
+  edge into the hollow and the adapter's convex round ("unseres muesste nach innen gehen"); at the tube end ours stands ~1 mm over on
+  one side and short on the other (maybe not fully locked); on the adapter the raised round part starts 3 mm from the edge along the
+  underside, ~4 mm at the tube-end corner; the outline is mirror-symmetric about its transverse axis (both corners of each long
+  edge alike, the slot aside; the shell photo and its mirror image agree within 0.1-0.2 mm median). **KOPF15**
+  (`print/cart_A/KOPF15.gcode`, `head_test.py KOPF15`): the KOPF14 far half mirrored onto the near half, 0.7 longer at the cup end
+  (49.63 x 19.0); the underside hollow edge a concave scoop instead of the bull-nose, face edge 2.7 from the edge (3.7 at the
+  corner, 4.7 at the far face), wall at the floor as KOPF14 (0.4 in at the far face); every other lock feature identical to v2.4
+  (0 mm3); more open than KOPF14 everywhere below 0.2 mm. SolidCraft: one closed body. Owner to test: locks fully, gap closed,
+  tube-end offset gone? Then the outline and hollow edge go into the nylon halves.
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)
