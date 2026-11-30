@@ -44,10 +44,11 @@ All fixed (`mechanical/CART-A-V2-BRIEF.md` section 14). Owner: normal M2 nut, a 
   underside, ~4 mm at the tube-end corner; the outline is mirror-symmetric about its transverse axis (both corners of each long
   edge alike, the slot aside; the shell photo and its mirror image agree within 0.1-0.2 mm median). **KOPF15**
   (`print/cart_A/KOPF15.gcode`, `head_test.py KOPF15`): the KOPF14 far half mirrored onto the near half, 0.7 longer at the cup end
-  (49.63 x 19.0); the underside hollow edge a concave scoop instead of the bull-nose, face edge 2.7 from the edge (3.7 at the
-  corner, 4.7 at the far face), wall at the floor as KOPF14 (0.4 in at the far face); every other lock feature identical to v2.4
-  (0 mm3); more open than KOPF14 everywhere below 0.2 mm. SolidCraft: one closed body. Owner to test: locks fully, gap closed,
-  tube-end offset gone? Then the outline and hollow edge go into the nylon halves.
+  (49.63 x 19.0); the underside hollow edge an S instead of the bull-nose (owner on the first, all-concave version: "unten an der
+  Kante ... wieder nach aussen, aber innen nach innen"): it rolls over outward at the face edge and curves inward into the floor;
+  face edge 2.7 from the edge (3.7 at the corner, 4.7 at the far face), wall at the floor as KOPF14 (0.4 in at the far face); every
+  other lock feature identical to v2.4 (0 mm3); more open than KOPF14 except the top 0.1-0.2 mm. SolidCraft: one closed body. Owner
+  to test: locks fully, gap closed, tube-end offset gone? Then the outline and hollow edge go into the nylon halves.
 - The FDM G-codes TEST5 / BODEN6 / DECKEL7 are v2.3 (old screw places / pockets); the lock face zone itself is unchanged.
 
 ## Cart A v2.3: back to FACE4 (2026-11-28, mechanical)

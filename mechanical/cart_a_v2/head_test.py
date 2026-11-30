@@ -210,9 +210,12 @@ def outline_kopf15() -> list[tuple[float, float]]:
 # hollow must curve the other way (concave) so it nests on the adapter's convex round. So: the face-level edge F sits 0.3 outside
 # the adapter's start (2.7 along the side, 3.7 at the corner, 4.7 at the far face), the hollow wall W at the floor stays where
 # KOPF14 fitted (it moves toward the middle only where F needs it, and 0.4 along its normal at the far face: floor edge 7.1
-# there, 0.6 clear of the adapter's 7.7; face edge 4.7, 0.4 clear of its 5.1), and between them a concave quarter ellipse over the
-# full hollow depth (scoop centre at W on the face plane). Below the very top (0.2 mm) KOPF15 is more open than KOPF14 everywhere:
-# KOPF14's convex bull-nose stood up to 0.6 into the adapter's round at the tube end, which may be why it did not lock fully.
+# there, 0.6 clear of the adapter's 7.7; face edge 4.7, 0.4 clear of its 5.1), and between them an S over the full hollow depth.
+# Owner on the first KOPF15 section (concave quarter ellipse, sharp top edge): "unten an der Kante muss die Woelbung wieder nach
+# aussen, aber innen nach innen": at the edge it rolls over outward (convex, as KOPF14's bull-nose), further in it curves inward
+# (concave) into the floor. Depth d(s) = D (1 - cos(pi u)) / 2 with u = 0 at F and 1 at W: level with the face at F, level with the
+# floor at W, the turn half way. KOPF15 is more open than KOPF14 everywhere except the top 0.1-0.2 mm, where its edge moves out to
+# the adapter's measured start (minus 0.3-0.4).
 RIM_SIDE, RIM_CORNER = 2.7, 3.7
 EXIT_MOVE, EXIT_SCOOP = 0.4, 1.5
 
@@ -256,8 +259,8 @@ def kopf15_band():
 
 
 def kopf15_face_setup() -> None:
-    """Patch make_face for KOPF15: the boss curve moved where the wall moves, the bull-nose on the underside curve replaced by a
-    concave scoop (the bull-nose stays on every other hollow edge: near wall, hook)."""
+    """Patch make_face for KOPF15: the boss curve moved where the wall moves, the bull-nose on the underside curve replaced by the
+    S profile (the bull-nose stays on every other hollow edge: near wall, hook)."""
     import math as _m
     from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
     e = kopf15_edge()
@@ -286,10 +289,11 @@ def kopf15_face_setup() -> None:
         W, n, sc = e["W"], e["n"], e["scoop"]
         band = prism_band(W - n * 0.05, W + n * 3.0, fz - D - 0.01, fz + 0.01)
         part = a_ + ((b_ - a_) & band)                                   # bull-nose material back on the underside curve only
-        steps = 16
+        steps = 24
+        dj = [D * (1 - _m.cos(_m.pi * j / steps)) / 2 for j in range(steps + 1)]   # finer at the face and at the floor
         for j in range(steps):
-            d0, d1 = D * j / steps, D * (j + 1) / steps
-            f = _m.sqrt(max(0.0, 1.0 - ((d0 + d1) / 2 / D) ** 2))
+            d0, d1 = dj[j], dj[j + 1]
+            f = 1.0 - _m.acos(max(-1.0, min(1.0, 1.0 - 2.0 * d0 / D))) / _m.pi    # S profile at the slice top: steps stay inside it
             lo = W - n * 0.6                                             # into the (empty) hollow
             hi = W + n * (sc * f)[:, None]
             part = part - prism_band(lo, hi, fz - d1, fz - d0 + (1.0 if j == 0 else 0.0))
