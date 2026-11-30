@@ -204,57 +204,48 @@ def outline_kopf15() -> list[tuple[float, float]]:
     return mirror_far_half(k, x_mid)
 
 
-# KOPF15 hollow edge on the underside (-Y) side, in the owner's numbers (adapter, 2026-11-30): its raised, rounded part starts 3 mm
-# from the edge along the underside and about 4 mm at the tube-end corner; seen from the tube end it starts 5.1 from the underside
-# edge at the face and reaches 7.7 at the hollow floor (owner's photo, scaled by the part's 19.0 width). Owner on the profile:
-# KOPF14's edge (convex, like the adapter's) left a gap -> "unseres muesste nach innen gehen"; on an all-concave scoop: "unten an der
-# Kante ... wieder nach aussen, aber innen nach innen"; on a steep S: "eher so 90 Grad von einem Kreis, nicht so steil". So the edge
-# is two true quarter circles: a convex one R1 from the face edge F down to the wall W (the wall where KOPF14 fitted), and a
-# concave one R2 from the wall into the floor (the fillet the adapter's rounded top sits in). F sits 0.3-0.4 outside the adapter's
-# start: 2.7 along the side, 3.7 at the corner (the wall moves in there, F = W), 4.7 at the far face; R1 = W - F, R2 = 1.0 (0.5 at
-# the tube end, floor edge 0.4 clear of the adapter's 7.7), R1 + R2 <= the 2.4 hollow depth. Where the curve starts next to the
-# hollow's near wall the profile blends in from KOPF14's R2.0 bull-nose (that wall keeps it), so no step is left at the junction.
-RIM_SIDE, RIM_CORNER = 2.7, 3.7
-EXIT_R1, R2_MAX = 1.15, 1.0
-BLEND_X = (22.1, 23.2)        # curve start .. lock pocket
-
-
-def _smoothstep(x0: float, x1: float, x: np.ndarray) -> np.ndarray:
-    t = np.clip((x - x0) / (x1 - x0), 0.0, 1.0)
-    return t * t * (3 - 2 * t)
+# KOPF15 hollow edge on the underside (-Y) side, in the owner's numbers (adapter, 2026-11-30): its raised part is rounded over its
+# full height, starting 3 mm from the edge along the underside and about 4 mm at the tube-end corner; seen from the tube end it
+# starts 5.1 from the underside edge at the face and reaches 7.7 at the hollow floor (owner's photo, scaled by the part's 19.0
+# width). KOPF14's edge into the hollow was a convex R2 quarter circle, the same way round as the adapter's, so the two could not
+# nest (gap, and very likely why it did not lock fully). Owner after three tries (concave ellipse, S, two quarter circles): "die
+# ganze Rundung bis oben wie bei KOPF14", carved the other way. So one concave quarter circle from the face edge F (vertical
+# there) to the hollow floor (level there), the full 2.4 hollow depth, nothing in between: F 2.7 from the edge along the side
+# (adapter 3.0 - 0.3), 3.6 round the corner, 4.65 at the far face (0.45 clear); radius 2.4 (floor end 7.1 at the far face,
+# 0.6 clear of the adapter's 7.7). It starts at the lock pocket's far wall (X 27.4: the pocket cuts the edge before it, so the change
+# of shape sits in the pocket wall); up to the pocket and on every other hollow edge the face is KOPF14's.
+# Face edge F as one smooth curve (module X, Y) through: 2.7 from the underside edge along the side, 3.6 from the edges round
+# the tube-end corner, crossing the far face 4.65 from the underside edge (0.45 inside the adapter's 5.1); beyond the far face it
+# only has to run on. The cove: a quarter circle R = COVE_R from F (vertical at the face) to the floor (level there), centre on the
+# face plane COVE_R in from F; at the far face the floor end is 7.1 from the underside edge (adapter 7.7).
+F_POINTS = [(27.0, -7.2), (28.5, -7.18), (30.0, -7.0), (31.5, -6.55), (33.0, -6.05), (34.5, -5.7), (36.0, -5.47), (37.77, -5.25),
+            (39.5, -4.95), (41.0, -4.7)]   # tightest bend R 5.6; 2.7 at the side, 3.6 at the corner, 4.65 / floor 7.1 at the far face
+COVE_R = 2.4                  # = the hollow depth: the circle meets the floor level
+COVE_X0 = 27.4                # starts at the lock pocket's far wall (the pocket cuts the edge before it)
 
 
 def kopf15_edge() -> dict:
-    """The underside hollow edge of KOPF15 along the boss curve: wall W, face edge F = W + n R1, unit normal n (toward the
-    outline), convex radius R1 and floor fillet radius R2 per point, the moved boss curve C (W minus the clearance)."""
-    c = np.array(mf.smooth(mf.FAR_LEFT_CURVE_XY))
-    d = np.gradient(c, axis=0)
+    """Face edge F (dense, from X COVE_X0 on), unit normal m toward the boss, floor end F + m R."""
+    f = np.array(mf.smooth(F_POINTS, 12))
+    f = f[f[:, 0] >= COVE_X0 - 0.1]
+    d = np.gradient(f, axis=0)
     d /= np.linalg.norm(d, axis=1)[:, None]
-    n = np.c_[d[:, 1], -d[:, 0]]                                         # away from the boss, toward the underside edge
-    w = c + n * mf.CLEAR
-    od = dense(mf.outline(), 0.05)
-    dist = np.sqrt(((w[:, None] - od[None]) ** 2).sum(-1)).min(1)
-    x = w[:, 0]
+    m = np.c_[-d[:, 1], d[:, 0]]                                         # left of the run toward +X: toward the boss (+Y)
+    return {"F": f, "m": m, "floor": f + m * COVE_R}
+
+
+def kopf15_edge_at(e: dict, depth: float) -> np.ndarray:
+    """Material edge at this depth below the face: on the concave quarter circle from F to the floor end."""
     D = mf.RAISE_DEPTH
-    rim = RIM_SIDE + (RIM_CORNER - RIM_SIDE) * _smoothstep(30.0, 34.0, x)
-    side = 1.0 - _smoothstep(33.5, 35.0, x)                              # nearest outline is the underside edge / corner
-    move = side * np.maximum(0.0, rim - dist)
-    w2 = w - n * move[:, None]
-    r1 = np.maximum(side * (dist - move - rim), EXIT_R1 * _smoothstep(33.5, 37.0, x))
-    r1 = np.clip(r1, 0.0, D - 0.4)
-    r2 = np.minimum(R2_MAX * (1.0 - 0.5 * _smoothstep(35.0, 37.8, x)), D - r1)
-    beta = _smoothstep(BLEND_X[0], BLEND_X[1], x)
-    r1 = mf.HOLLOW_ROUND * (1.0 - beta) + r1 * beta
-    r2 = r2 * beta
-    return {"W": w2, "F": w2 + n * r1[:, None], "n": n, "C": w2 - n * mf.CLEAR, "R1": r1, "R2": r2, "move": move}
+    t = COVE_R * (1.0 - np.sqrt(max(0.0, 1.0 - (depth / D) ** 2)))
+    return e["F"] + e["m"] * t
 
 
 def kopf15_band():
-    """The volume KOPF15 reshapes (underside hollow edge, hollow depth): excluded from the lock-feature identity check."""
+    """The volume KOPF15 reshapes (underside hollow edge from the lock pocket on): excluded from the lock-feature identity check."""
     from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
     e = kopf15_edge()
-    W, n = e["W"], e["n"]
-    lo, hi = W - n * 1.5, W + n * 3.5
+    lo, hi = e["F"] - e["m"] * 4.5, e["F"] + e["m"] * (COVE_R + 0.2)    # the boss-side offset stays under F's bend radius
     with BuildPart() as bp:
         with BuildSketch(Plane.XY.offset(mf.FACE_Z - mf.RAISE_DEPTH - 0.05)):
             Polygon(*[tuple(map(float, q)) for q in np.vstack([lo, hi[::-1]])], align=None)
@@ -263,16 +254,12 @@ def kopf15_band():
 
 
 def kopf15_face_setup() -> None:
-    """Patch make_face for KOPF15: the boss curve moved where the wall moves; on the underside curve the bull-nose is replaced by
-    the two quarter circles (the bull-nose stays on every other hollow edge: near wall, hook)."""
+    """Patch make_face for KOPF15: on the underside curve from the lock pocket on, KOPF14's convex round becomes one concave
+    quarter circle (every other hollow edge, the boss outline and the sweep stay KOPF14's)."""
     import math as _m
     from build123d import Align, Box, BuildPart, BuildSketch, Locations, Plane, Polygon, extrude
     e = kopf15_edge()
-    mf._curve_uv = [(x + 11.5, 9.5 - y) for x, y in e["C"]]
-    hu = mf.HOLLOW_UP
-    mf.BOSS_UV = ([(35.1 - hu, 6.5), (33.9 - hu, 5.5), (34.3 - hu, 2.6), (36.0 - hu, 1.2), (36.0 - hu, -2.0), (55.0, -2.0), (55.0, 8.0)]
-                  + mf._curve_uv[::-1] + [(35.1 - hu, 15.1)])
-    orig_face, orig_slices = mf.face, mf.hollow_slices
+    orig_face = mf.face
     D = mf.RAISE_DEPTH
 
     def prism_band(lo: np.ndarray, hi: np.ndarray, z0: float, z1: float):
@@ -284,30 +271,16 @@ def kopf15_face_setup() -> None:
 
     def face_kopf15():
         fz = mf.FACE_Z
-        a_ = orig_face()                                                 # bull-nose everywhere (moved curve)
-        mf.hollow_slices = lambda: [(0.0, D, 0.0)]
-        try:
-            b_ = orig_face()                                             # sharp hollow edge everywhere
-        finally:
-            mf.hollow_slices = orig_slices
-        W, n, r1, r2 = e["W"], e["n"], e["R1"], e["R2"]
-        band = prism_band(W - n * 0.05, W + n * 3.0, fz - D - 0.01, fz + 0.01)
-        part = a_ + ((b_ - a_) & band)                                   # sharp edge on the underside curve, then shape it
-        steps = 20
-        top = float(r1.max())
-        dj = [top * (1 - _m.cos(_m.pi / 2 * j / steps)) for j in range(steps + 1)]      # finer at the face
-        for j in range(steps):                                           # convex quarter circle R1, cut at each slice top
-            d0, d1 = dj[j], dj[j + 1]
-            t = np.where(d0 < r1, r1 - np.sqrt(np.maximum(0.0, r1 ** 2 - (r1 - d0) ** 2)), 0.0)
-            part = part - prism_band(W - n * 0.6, W + n * t[:, None], fz - d1, fz - d0 + (1.0 if j == 0 else 0.0))
-        bot = float(r2.max())
+        part = orig_face()                                               # KOPF14
+        m = e["m"]
+        steps = 24
+        dj = [D * _m.sin(_m.pi / 2 * j / steps) for j in range(steps + 1)]   # finer toward the floor
         fill = None
-        dk = [D - bot + bot * _m.sin(_m.pi / 2 * k / steps) for k in range(steps + 1)]  # finer at the floor
-        for k in range(steps):                                           # concave quarter circle R2 into the floor, added
-            d0, d1 = dk[k], dk[k + 1]
-            c0 = D - r2
-            t = np.where((d0 > c0) & (r2 > 0), -r2 + np.sqrt(np.maximum(0.0, r2 ** 2 - (d0 - c0) ** 2)), 0.0)
-            sl = prism_band(W + n * t[:, None], W + n * 0.05, fz - d1 - (0.05 if k == steps - 1 else 0.0), fz - d0)
+        for j in range(steps):                                           # each slice at its top depth: cut more, add less
+            d0, d1 = dj[j], dj[j + 1]
+            edge = kopf15_edge_at(e, d0)
+            part = part - prism_band(edge, edge + m * 2.0, fz - d1, fz - d0 + (1.0 if j == 0 else 0.0))   # hollow side (KOPF14 wall <= 1.7 in)
+            sl = prism_band(edge - m * 4.5, edge, fz - d1 - (0.05 if j == steps - 1 else 0.0), fz - d0)  # material side
             fill = sl if fill is None else fill + sl
         with BuildPart() as pk_:                                         # the lock pocket stays open
             with Locations((sum(mf.LOCK_POCKET_X) / 2, sum(mf.LOCK_POCKET_Y) / 2, fz - mf.LOCK_POCKET_DEPTH)):
