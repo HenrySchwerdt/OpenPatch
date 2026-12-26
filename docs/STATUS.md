@@ -21,6 +21,13 @@ Nothing is ordered, nothing is built. All strength numbers are calculated estima
   warning text on the housing (R14 says none, the owner decides).
 - Correction: the older 6-layer board (HJ-840, STM32C011F4U6) is not blocked for good, a JLC pre-order for the supervisor was prepared on
   2026-11-29. The slim board needs no pre-order.
+- **FDM fit check (2026-12-26, owner request):** G-codes `mechanical/print/cart_A/BODEN7.gcode` (bottom half, 4 h 00, 11 g) and
+  `DECKEL8.gcode` (top half, 3 h 37, 10 g) from `mechanical/cart_a_v2/slice_halves.py`. No brim, no raft, no supports (a skirt loop
+  beside the part only): the downward faces are bridges of at most 5.7 mm or 0.3 mm steps. Layers 0.08 on the outer rounds, up to
+  0.16 on upright walls, outer wall 20 mm/s. Fit only: the printed halves are for checking parts by hand. Obsolete: BODEN6, DECKEL7.
+- **Cell search:** no 10 mm wide cell with a verified 1 A rating found. Nearest: E-flite EFLB0701S, 70 mAh, 14C (about 1 A), listed 33 x 11.7 x
+  2.54 mm: about 1.1 wider and 1 longer than the pocket, and hobby packs normally have no protection circuit. Not chosen; the 301030
+  stays for the fit check. The motor still must not run from the 301030 (see the cell overload note).
 
 ## Cart A: drive review, HOLD on the nylon order (2026-12-26)
 Details: `mechanical/CART-A-DRIVE-REVIEW.md`. Proposal only, the owner decides.
