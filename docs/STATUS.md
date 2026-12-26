@@ -9,6 +9,7 @@ Details: `mechanical/CART-A-DRIVE-REVIEW.md`. Proposal only, the owner decides.
 - Proposal: M2.5 stainless screw, brass 10 x 3 bar as yoke, d4 push rod, screw bore 2.9. Thrust margin 1.49, just below the 1.5 gate.
 - Firmware: the volume per step rises by 1.125 with the M2.5 pitch. Change the constant before any dosing test.
 - TubeD two-layer board: DRC clean, no safety part removed. Open: thin 3V3 / VBUS traces, split ground, new pin map, lock margin.
+- Safety check, open: pouch cell 0.69 mm beside the turning pinion without a wall (fire risk), no warning text on the housing, no fuse.
 - The released 6-layer board cannot be ordered at JLC (radio 1, supervisor 0 in stock on 2026-12-26).
 
 ## Cart A v2.5: the housing on the KOPF16 face (2026-11-30, mechanical)

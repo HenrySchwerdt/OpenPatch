@@ -53,5 +53,17 @@ Checked independently with KiCad 10: 31.56 x 32.35 mm, 2 layers, **0 DRC errors,
 - Stock at JLC on 2026-12-26: HJ-840 **1**, STM32C011F4U6 **0** (the released 6-layer board cannot be ordered); E73 141, F6P6 578,
   **DRV8838 15** (10 boards need 20).
 
-## 4. Before ordering
-Do not send `cart_a_v2/ORDER-NYLON.md` with the v2.5 drive. The owner decides on section 2, then the shells are rebuilt and gated.
+## 4. Safety check of the model (2026-12-26): flagged, nothing changed yet
+This check can miss things. Someone qualified must check the design before it is built or used.
+1. **Cell next to the pinion (fire risk):** 0.69 mm between the pouch cell and the turning brass pinion, no wall between them at the
+   pinion's height. The real cell (1.5 mm thick, on soft foam) can slide over the teeth. Proposal: a stiff insulating tray (0.3 mm FR4
+   or polyimide) under the cell, folded up at the pinion side, plus an end stop.
+2. **No warning on the housing:** it takes a standard cartridge and an infusion adapter, but nothing on it says that it is a test rig.
+   Proposal: engraved "TEST ONLY - WATER ONLY - NEVER CONNECT TO A PERSON" on both halves. This changes requirement R14 (no text or
+   logo), so the owner decides.
+3. **Cell short circuit:** no fuse on the board, and the cell's own protection is unverified. Test the cut-off or add a small
+   resettable fuse at the cell connector.
+4. **Lock switch:** margins of 0.17 / 0.20 mm for a switch the motor interlock relies on. Check both states on every unit.
+
+## 5. Before ordering
+Do not send `cart_a_v2/ORDER-NYLON.md` with the v2.5 drive. The owner decides on sections 2 and 4, then the shells are rebuilt and gated.
