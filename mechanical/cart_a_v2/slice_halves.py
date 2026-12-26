@@ -59,6 +59,7 @@ def main() -> None:
     for half, name in zip(("bottom", "top"), sys.argv[1:3]):
         out = PRINT / "cart_A" / f"{name}.gcode"
         subprocess.run(["bash", str(PRINT / "slice_sv01pro.sh"), str(pk.OUT / "print" / f"v2_{half}.stl"), str(out)], check=True, env=env)
+        out.write_text(re.sub(r"^;MESH:.*/", ";MESH:", out.read_text(), flags=re.M))   # public repo: no local paths
         r = check(out)
         if set(r["types"]) & {"SUPPORT", "SUPPORT-INTERFACE", "BRIM", "RAFT"} or r["x"][0] < 5 or r["x"][1] > 275 or r["y"][0] < 5 or r["y"][1] > 235:
             raise SystemExit(f"{name}: unwanted feature or outside the bed: {r}")
