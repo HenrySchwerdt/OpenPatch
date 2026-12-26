@@ -1,7 +1,7 @@
 {
  "form": {
   "body_section_mm": [
-   38.0,
+   41.13701349470726,
    19.0
   ],
   "head_section_mm": [
@@ -23,7 +23,7 @@
    57.66,
    19.0
   ],
-  "body_volume_ml": 8.0,
+  "body_volume_ml": 9.63,
   "head_volume_ml": 4.05,
   "adapter_box_ml": 15.77,
   "insight_box_ml": 83.0,
@@ -46,8 +46,8 @@
   ],
   "head_envelope_ml": 5.9,
   "adapter_envelope_ml": 8.49,
-  "total_envelope_ml": 22.4,
-  "vs_insight_box": "-73%"
+  "total_envelope_ml": 24.0,
+  "vs_insight_box": "-71%"
  },
  "check": {
   "fit": [],

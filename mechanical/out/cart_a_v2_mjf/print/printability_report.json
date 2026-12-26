@@ -1,20 +1,10 @@
 {
  "bottom": {
-  "faces": 1755,
-  "samples": 6229,
-  "thin_below_0.8": 198,
-  "below_1.0": 154,
+  "faces": 1986,
+  "samples": 6735,
+  "thin_below_0.8": 238,
+  "below_1.0": 169,
   "worst_thin": [
-   {
-    "t": 0.065,
-    "at": [
-     70.96,
-     48.9,
-     6.29
-    ],
-    "face": 1020,
-    "type": "GeomType.PLANE"
-   },
    {
     "t": 0.065,
     "at": [
@@ -22,7 +12,17 @@
      38.64,
      3.74
     ],
-    "face": 1105,
+    "face": 1181,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.065,
+    "at": [
+     70.96,
+     48.9,
+     6.29
+    ],
+    "face": 1663,
     "type": "GeomType.PLANE"
    },
    {
@@ -32,7 +32,7 @@
      37.05,
      7.43
     ],
-    "face": 1276,
+    "face": 1444,
     "type": "GeomType.CONE"
    },
    {
@@ -42,7 +42,7 @@
      38.31,
      7.92
     ],
-    "face": 1276,
+    "face": 1444,
     "type": "GeomType.CONE"
    },
    {
@@ -52,7 +52,7 @@
      48.82,
      6.92
     ],
-    "face": 1322,
+    "face": 1690,
     "type": "GeomType.PLANE"
    },
    {
@@ -62,17 +62,7 @@
      48.83,
      6.79
     ],
-    "face": 1349,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.076,
-    "at": [
-     70.06,
-     48.82,
-     6.95
-    ],
-    "face": 1324,
+    "face": 1825,
     "type": "GeomType.PLANE"
    },
    {
@@ -82,7 +72,17 @@
      48.9,
      5.73
     ],
-    "face": 1378,
+    "face": 1618,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.076,
+    "at": [
+     70.06,
+     48.82,
+     6.95
+    ],
+    "face": 1692,
     "type": "GeomType.PLANE"
    },
    {
@@ -92,7 +92,7 @@
      48.85,
      6.31
     ],
-    "face": 1359,
+    "face": 1811,
     "type": "GeomType.PLANE"
    },
    {
@@ -102,7 +102,7 @@
      48.81,
      6.98
     ],
-    "face": 1326,
+    "face": 1694,
     "type": "GeomType.PLANE"
    },
    {
@@ -112,7 +112,7 @@
      48.93,
      5.25
     ],
-    "face": 453,
+    "face": 419,
     "type": "GeomType.PLANE"
    },
    {
@@ -122,7 +122,7 @@
      48.85,
      6.43
     ],
-    "face": 1361,
+    "face": 1813,
     "type": "GeomType.PLANE"
    },
    {
@@ -132,7 +132,7 @@
      48.8,
      7.0
     ],
-    "face": 1328,
+    "face": 1696,
     "type": "GeomType.PLANE"
    },
    {
@@ -142,7 +142,7 @@
      38.57,
      3.67
     ],
-    "face": 428,
+    "face": 394,
     "type": "GeomType.PLANE"
    },
    {
@@ -152,7 +152,7 @@
      48.9,
      6.45
     ],
-    "face": 1020,
+    "face": 1663,
     "type": "GeomType.PLANE"
    },
    {
@@ -162,7 +162,7 @@
      48.85,
      6.3
     ],
-    "face": 1357,
+    "face": 1809,
     "type": "GeomType.PLANE"
    },
    {
@@ -172,7 +172,7 @@
      48.8,
      7.02
     ],
-    "face": 1330,
+    "face": 1698,
     "type": "GeomType.PLANE"
    },
    {
@@ -182,7 +182,7 @@
      48.81,
      6.82
     ],
-    "face": 1318,
+    "face": 1686,
     "type": "GeomType.PLANE"
    },
    {
@@ -192,7 +192,7 @@
      48.79,
      7.03
     ],
-    "face": 1332,
+    "face": 1700,
     "type": "GeomType.PLANE"
    },
    {
@@ -202,7 +202,17 @@
      48.79,
      7.04
     ],
-    "face": 1334,
+    "face": 1702,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.1,
+    "at": [
+     64.76,
+     2.7,
+     9.89
+    ],
+    "face": 109,
     "type": "GeomType.PLANE"
    },
    {
@@ -212,7 +222,7 @@
      48.79,
      7.05
     ],
-    "face": 1243,
+    "face": 1411,
     "type": "GeomType.PLANE"
    },
    {
@@ -222,7 +232,7 @@
      48.79,
      7.05
     ],
-    "face": 1336,
+    "face": 1704,
     "type": "GeomType.PLANE"
    },
    {
@@ -232,28 +242,18 @@
      48.83,
      6.47
     ],
-    "face": 1363,
+    "face": 1815,
     "type": "GeomType.PLANE"
    },
    {
-    "t": 0.109,
+    "t": 0.106,
     "at": [
-     71.69,
-     48.93,
-     5.49
+     40.17,
+     1.71,
+     10.99
     ],
-    "face": 1022,
+    "face": 1019,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.109,
-    "at": [
-     70.94,
-     48.82,
-     6.28
-    ],
-    "face": 1629,
-    "type": "GeomType.CYLINDER"
    }
   ],
   "worst_below_1.0": [
@@ -261,120 +261,190 @@
     "t": 0.8,
     "at": [
      0.8,
-     26.6,
-     9.31
+     26.12,
+     8.94
     ],
-    "face": 191,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      0.8,
-     24.73,
-     9.34
+     25.96,
+     8.5
     ],
-    "face": 191,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      0.8,
-     25.4,
-     9.6
+     25.52,
+     9.15
     ],
-    "face": 191,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      0.8,
-     26.59,
-     9.51
+     26.33,
+     8.97
     ],
-    "face": 191,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      0.8,
-     25.94,
-     8.81
+     25.83,
+     8.98
     ],
-    "face": 191,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      0.8,
-     25.06,
-     8.91
+     24.74,
+     8.77
     ],
-    "face": 191,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     36.51,
-     1.9,
-     10.15
-    ],
-    "face": 214,
+    "face": 153,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      24.01,
-     1.9,
-     10.43
+     0.8,
+     10.04
     ],
-    "face": 214,
+    "face": 174,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     56.33,
+     0.8,
+     10.04
+    ],
+    "face": 174,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     24.01,
+     1.6,
+     10.02
+    ],
+    "face": 177,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     40.17,
+     1.6,
+     9.96
+    ],
+    "face": 177,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     56.33,
+     1.6,
+     10.02
+    ],
+    "face": 177,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     56.33,
+     0.83,
+     10.31
+    ],
+    "face": 1015,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     24.01,
+     0.83,
+     10.31
+    ],
+    "face": 1015,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     56.33,
+     1.63,
+     10.28
+    ],
+    "face": 1021,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      36.51,
-     1.9,
-     9.91
+     1.63,
+     10.28
     ],
-    "face": 214,
+    "face": 1021,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     36.51,
-     1.9,
-     10.67
+     38.17,
+     28.4,
+     0.83
     ],
-    "face": 214,
+    "face": 1252,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     36.51,
-     1.9,
-     10.95
+     39.83,
+     28.4,
+     0.43
     ],
-    "face": 214,
+    "face": 1252,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     36.51,
-     1.9,
-     10.0
+     38.17,
+     26.9,
+     0.82
     ],
-    "face": 214,
+    "face": 1258,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     39.83,
+     26.9,
+     0.41
+    ],
+    "face": 1258,
     "type": "GeomType.PLANE"
    },
    {
@@ -384,28 +454,8 @@
      48.47,
      6.41
     ],
-    "face": 1612,
+    "face": 1855,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.803,
-    "at": [
-     64.75,
-     2.69,
-     9.82
-    ],
-    "face": 145,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.804,
-    "at": [
-     57.97,
-     0.99,
-     10.98
-    ],
-    "face": 944,
-    "type": "GeomType.BSPLINE"
    },
    {
     "t": 0.806,
@@ -414,18 +464,8 @@
      48.42,
      6.46
     ],
-    "face": 1579,
+    "face": 1835,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.807,
-    "at": [
-     50.63,
-     1.09,
-     10.86
-    ],
-    "face": 944,
-    "type": "GeomType.BSPLINE"
    },
    {
     "t": 0.807,
@@ -434,18 +474,8 @@
      48.45,
      6.43
     ],
-    "face": 1573,
+    "face": 1829,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.808,
-    "at": [
-     50.63,
-     1.09,
-     10.97
-    ],
-    "face": 945,
-    "type": "GeomType.BSPLINE"
    },
    {
     "t": 0.809,
@@ -454,7 +484,7 @@
      38.66,
      3.73
     ],
-    "face": 1109,
+    "face": 1185,
     "type": "GeomType.PLANE"
    },
    {
@@ -464,7 +494,7 @@
      48.43,
      6.44
     ],
-    "face": 1576,
+    "face": 1832,
     "type": "GeomType.PLANE"
    },
    {
@@ -474,38 +504,8 @@
      48.68,
      5.73
     ],
-    "face": 1680,
+    "face": 1779,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.813,
-    "at": [
-     71.67,
-     48.73,
-     5.46
-    ],
-    "face": 1382,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.816,
-    "at": [
-     56.33,
-     0.99,
-     10.67
-    ],
-    "face": 943,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.817,
-    "at": [
-     54.3,
-     1.04,
-     10.87
-    ],
-    "face": 944,
-    "type": "GeomType.BSPLINE"
    }
   ],
   "holes_under_3mm": [
@@ -514,33 +514,173 @@
   ],
   "holes_below_1.5": [],
   "shells": 1,
-  "seconds": 1379.6
+  "seconds": 2365.8
  },
  "top": {
-  "faces": 1190,
-  "samples": 4918,
-  "thin_below_0.8": 70,
-  "below_1.0": 218,
+  "faces": 1669,
+  "samples": 5974,
+  "thin_below_0.8": 116,
+  "below_1.0": 231,
   "worst_thin": [
    {
-    "t": 0.096,
+    "t": 0.061,
     "at": [
-     58.3,
-     2.17,
+     60.13,
+     2.15,
      12.79
     ],
-    "face": 236,
-    "type": "GeomType.BSPLINE"
+    "face": 369,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.061,
+    "at": [
+     6.52,
+     2.15,
+     12.79
+    ],
+    "face": 1602,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.069,
+    "at": [
+     64.74,
+     2.66,
+     12.19
+    ],
+    "face": 413,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.071,
+    "at": [
+     64.46,
+     2.15,
+     12.79
+    ],
+    "face": 419,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.071,
+    "at": [
+     15.49,
+     2.15,
+     12.79
+    ],
+    "face": 571,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.081,
+    "at": [
+     33.85,
+     2.15,
+     12.78
+    ],
+    "face": 845,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.081,
+    "at": [
+     43.7,
+     2.15,
+     12.78
+    ],
+    "face": 897,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.081,
+    "at": [
+     48.4,
+     2.15,
+     12.78
+    ],
+    "face": 948,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.081,
+    "at": [
+     54.0,
+     2.15,
+     12.78
+    ],
+    "face": 948,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.091,
+    "at": [
+     60.13,
+     2.15,
+     12.78
+    ],
+    "face": 369,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.091,
+    "at": [
+     6.53,
+     2.15,
+     12.78
+    ],
+    "face": 1602,
+    "type": "GeomType.PLANE"
    },
    {
     "t": 0.1,
+    "at": [
+     64.83,
+     2.92,
+     11.89
+    ],
+    "face": 410,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.101,
     "at": [
      64.46,
      2.15,
      12.78
     ],
-    "face": 288,
-    "type": "GeomType.BSPLINE"
+    "face": 419,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.101,
+    "at": [
+     15.49,
+     2.15,
+     12.78
+    ],
+    "face": 571,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.111,
+    "at": [
+     60.13,
+     2.15,
+     12.78
+    ],
+    "face": 369,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.111,
+    "at": [
+     6.53,
+     2.15,
+     12.78
+    ],
+    "face": 1602,
+    "type": "GeomType.PLANE"
    },
    {
     "t": 0.112,
@@ -549,8 +689,28 @@
      30.16,
      15.9
     ],
-    "face": 855,
+    "face": 1202,
     "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.117,
+    "at": [
+     6.76,
+     1.9,
+     13.08
+    ],
+    "face": 1599,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.147,
+    "at": [
+     59.03,
+     2.4,
+     12.47
+    ],
+    "face": 366,
+    "type": "GeomType.BSPLINE"
    },
    {
     "t": 0.147,
@@ -559,218 +719,58 @@
      2.4,
      12.47
     ],
-    "face": 285,
+    "face": 416,
     "type": "GeomType.BSPLINE"
    },
    {
-    "t": 0.148,
+    "t": 0.147,
     "at": [
-     71.63,
-     30.27,
-     17.46
-    ],
-    "face": 355,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.166,
-    "at": [
-     71.16,
-     30.07,
-     15.9
-    ],
-    "face": 855,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.183,
-    "at": [
-     55.54,
-     1.62,
-     13.38
-    ],
-    "face": 669,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.188,
-    "at": [
-     58.5,
-     2.43,
+     21.88,
+     2.4,
      12.47
     ],
-    "face": 233,
+    "face": 568,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.147,
+    "at": [
+     31.21,
+     2.4,
+     12.47
+    ],
+    "face": 842,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.147,
+    "at": [
+     40.9,
+     2.4,
+     12.47
+    ],
+    "face": 894,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.147,
+    "at": [
+     48.4,
+     2.4,
+     12.47
+    ],
+    "face": 945,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.147,
+    "at": [
+     51.5,
+     2.4,
+     12.47
+    ],
+    "face": 987,
     "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.229,
-    "at": [
-     60.37,
-     2.13,
-     12.8
-    ],
-    "face": 237,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.246,
-    "at": [
-     60.39,
-     2.39,
-     12.5
-    ],
-    "face": 234,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.26,
-    "at": [
-     69.84,
-     30.89,
-     15.9
-    ],
-    "face": 855,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.271,
-    "at": [
-     58.67,
-     2.69,
-     12.17
-    ],
-    "face": 230,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.277,
-    "at": [
-     65.0,
-     2.65,
-     12.16
-    ],
-    "face": 282,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.296,
-    "at": [
-     60.43,
-     2.65,
-     12.2
-    ],
-    "face": 231,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.3,
-    "at": [
-     64.86,
-     2.15,
-     12.79
-    ],
-    "face": 288,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.316,
-    "at": [
-     71.39,
-     30.25,
-     17.42
-    ],
-    "face": 355,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.335,
-    "at": [
-     60.46,
-     2.92,
-     11.9
-    ],
-    "face": 228,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.587,
-    "at": [
-     65.11,
-     1.8,
-     9.96
-    ],
-    "face": 189,
-    "type": "GeomType.BSPLINE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     28.56,
-     35.73,
-     10.36
-    ],
-    "face": 123,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     34.5,
-     11.93
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     30.82,
-     10.55
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     31.57,
-     11.84
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     31.14,
-     9.99
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     35.18,
-     11.39
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.6,
-    "at": [
-     27.96,
-     36.07,
-     10.45
-    ],
-    "face": 125,
-    "type": "GeomType.PLANE"
    }
   ],
   "worst_below_1.0": [
@@ -781,7 +781,7 @@
      31.52,
      10.4
     ],
-    "face": 139,
+    "face": 223,
     "type": "GeomType.PLANE"
    },
    {
@@ -791,7 +791,7 @@
      31.79,
      10.77
     ],
-    "face": 140,
+    "face": 224,
     "type": "GeomType.PLANE"
    },
    {
@@ -801,7 +801,7 @@
      33.45,
      11.63
     ],
-    "face": 141,
+    "face": 225,
     "type": "GeomType.PLANE"
    },
    {
@@ -811,97 +811,147 @@
      34.55,
      10.77
     ],
-    "face": 141,
+    "face": 225,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     6.08,
+     36.21,
+     11.63
+    ],
+    "face": 226,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     9.24,
+     36.6,
+     10.77
+    ],
+    "face": 227,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     26.13,
+     11.18
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     27.06,
+     10.11
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     25.33,
+     10.94
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     26.87,
+     10.5
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     26.41,
+     11.1
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     0.8,
+     24.45,
+     10.71
+    ],
+    "face": 234,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     5.76,
+     1.93,
+     10.54
+    ],
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
      5.78,
-     36.04,
-     11.63
+     1.89,
+     10.19
     ],
-    "face": 142,
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     6.44,
-     36.42,
-     10.77
+     5.79,
+     1.88,
+     10.02
     ],
-    "face": 142,
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     0.8,
-     26.21,
-     10.89
+     5.77,
+     1.9,
+     10.34
     ],
-    "face": 149,
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     0.8,
-     25.55,
-     10.99
+     5.75,
+     1.95,
+     10.74
     ],
-    "face": 149,
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
     "t": 0.8,
     "at": [
-     0.8,
-     25.71,
-     10.68
+     5.21,
+     2.88,
+     11.24
     ],
-    "face": 149,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     0.8,
-     26.3,
-     10.82
-    ],
-    "face": 149,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     0.8,
-     25.18,
-     10.73
-    ],
-    "face": 149,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     0.8,
-     25.26,
-     9.96
-    ],
-    "face": 149,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     5.68,
-     2.07,
-     11.63
-    ],
-    "face": 154,
+    "face": 240,
     "type": "GeomType.PLANE"
    },
    {
@@ -911,7 +961,7 @@
      5.72,
      10.77
     ],
-    "face": 155,
+    "face": 241,
     "type": "GeomType.PLANE"
    },
    {
@@ -921,17 +971,7 @@
      5.72,
      11.63
     ],
-    "face": 157,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     11.01,
-     3.27,
-     10.57
-    ],
-    "face": 158,
+    "face": 243,
     "type": "GeomType.PLANE"
    },
    {
@@ -941,7 +981,7 @@
      5.88,
      11.1
     ],
-    "face": 174,
+    "face": 259,
     "type": "GeomType.PLANE"
    },
    {
@@ -951,7 +991,7 @@
      4.49,
      11.1
     ],
-    "face": 175,
+    "face": 260,
     "type": "GeomType.PLANE"
    },
    {
@@ -961,7 +1001,7 @@
      5.18,
      10.5
     ],
-    "face": 175,
+    "face": 260,
     "type": "GeomType.PLANE"
    },
    {
@@ -971,7 +1011,7 @@
      32.0,
      11.1
     ],
-    "face": 193,
+    "face": 276,
     "type": "GeomType.PLANE"
    },
    {
@@ -981,47 +1021,7 @@
      32.4,
      10.5
     ],
-    "face": 193,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     8.69,
-     36.0,
-     11.1
-    ],
-    "face": 196,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     9.38,
-     35.6,
-     10.5
-    ],
-    "face": 196,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     9.22,
-     36.62,
-     11.63
-    ],
-    "face": 198,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     9.54,
-     36.43,
-     10.77
-    ],
-    "face": 198,
+    "face": 276,
     "type": "GeomType.PLANE"
    }
   ],
@@ -1030,13 +1030,13 @@
   ],
   "holes_below_1.5": [],
   "shells": 1,
-  "seconds": 948.8
+  "seconds": 1705.6
  },
  "pusher_tab": {
   "faces": 12,
-  "samples": 52,
+  "samples": 56,
   "thin_below_0.8": 0,
-  "below_1.0": 23,
+  "below_1.0": 18,
   "worst_thin": [],
   "worst_below_1.0": [
    {
@@ -1092,41 +1092,11 @@
    {
     "t": 0.8,
     "at": [
-     28.06,
-     13.87,
-     12.12
+     28.86,
+     11.62,
+     11.64
     ],
-    "face": 2,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     28.06,
-     8.76,
-     12.42
-    ],
-    "face": 2,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     28.06,
-     9.54,
-     7.69
-    ],
-    "face": 2,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     28.06,
-     9.7,
-     6.73
-    ],
-    "face": 2,
+    "face": 1,
     "type": "GeomType.PLANE"
    },
    {
@@ -1143,8 +1113,8 @@
     "t": 0.8,
     "at": [
      28.06,
-     9.61,
-     13.02
+     10.99,
+     6.29
     ],
     "face": 2,
     "type": "GeomType.PLANE"
@@ -1153,8 +1123,48 @@
     "t": 0.8,
     "at": [
      28.06,
-     10.8,
-     9.88
+     14.25,
+     12.33
+    ],
+    "face": 2,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     28.06,
+     9.52,
+     6.34
+    ],
+    "face": 2,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     28.06,
+     8.26,
+     7.76
+    ],
+    "face": 2,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     28.06,
+     14.18,
+     11.9
+    ],
+    "face": 2,
+    "type": "GeomType.PLANE"
+   },
+   {
+    "t": 0.8,
+    "at": [
+     28.06,
+     13.11,
+     9.61
     ],
     "face": 11,
     "type": "GeomType.PLANE"
@@ -1163,8 +1173,8 @@
     "t": 0.8,
     "at": [
      28.06,
-     11.84,
-     9.21
+     9.26,
+     9.8
     ],
     "face": 11,
     "type": "GeomType.PLANE"
@@ -1173,8 +1183,8 @@
     "t": 0.8,
     "at": [
      28.06,
-     12.06,
-     10.33
+     12.61,
+     8.57
     ],
     "face": 11,
     "type": "GeomType.PLANE"
@@ -1183,8 +1193,8 @@
     "t": 0.8,
     "at": [
      28.06,
-     10.28,
-     10.33
+     9.23,
+     10.0
     ],
     "face": 11,
     "type": "GeomType.PLANE"
@@ -1193,8 +1203,8 @@
     "t": 0.8,
     "at": [
      28.06,
-     11.37,
-     10.76
+     10.61,
+     10.03
     ],
     "face": 11,
     "type": "GeomType.PLANE"
@@ -1203,213 +1213,32 @@
     "t": 0.8,
     "at": [
      28.06,
-     11.51,
-     9.47
+     12.15,
+     11.6
     ],
     "face": 11,
     "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.56,
-     12.08,
-     8.12
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.56,
-     11.22,
-     11.89
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.56,
-     13.1,
-     9.41
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.56,
-     12.56,
-     11.33
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.06,
-     13.01,
-     10.68
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
-   },
-   {
-    "t": 0.995,
-    "at": [
-     27.56,
-     10.63,
-     7.98
-    ],
-    "face": 3,
-    "type": "GeomType.CYLINDER"
    }
   ],
   "holes_under_3mm": [],
   "holes_below_1.5": [],
   "shells": 1,
-  "seconds": 0.1
+  "seconds": 0.2
  },
  "yoke": {
-  "faces": 15,
-  "samples": 66,
-  "thin_below_0.8": 12,
+  "faces": 14,
+  "samples": 68,
+  "thin_below_0.8": 0,
   "below_1.0": 0,
-  "worst_thin": [
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     26.95,
-     11.73
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     24.25,
-     11.63
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     23.87,
-     10.95
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     24.82,
-     12.02
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     25.98,
-     8.38
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     3.9,
-     26.45,
-     12.02
-    ],
-    "face": 4,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     26.95,
-     11.73
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     24.25,
-     11.63
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     23.87,
-     10.95
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     24.82,
-     12.02
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     25.98,
-     8.38
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   },
-   {
-    "t": 0.8,
-    "at": [
-     2.2,
-     26.45,
-     12.02
-    ],
-    "face": 6,
-    "type": "GeomType.PLANE"
-   }
-  ],
+  "worst_thin": [],
   "worst_below_1.0": [],
   "holes_under_3mm": [
-   2.0,
-   2.4
+   2.5,
+   2.9
   ],
   "holes_below_1.5": [],
   "shells": 1,
-  "seconds": 0.2
+  "seconds": 0.3
  },
  "button_plunger": {
   "faces": 7,
