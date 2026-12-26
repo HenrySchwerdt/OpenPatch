@@ -2,6 +2,8 @@
 
 > TEST ONLY - NOT FOR HUMAN USE (see ../../DISCLAIMER.md). Bench only, **water only**: never insulin or any other drug, never on a person.
 
+**HOLD (2026-12-26): do not order.** The v2.5 drive bends its screw and push rod, see `../CART-A-DRIVE-REVIEW.md`.
+
 Files: `../out/cart_a_v2_mjf/print/OpenTube_A_bottom.step` / `_top.step` (exact geometry, preferred: the service meshes it) and
 `OpenTube_A_*.stl` (mm, pump coordinates; orientation does not matter for MJF). Every file is gated: STL without holes, STEP imports
 into SolidCraft, the outer skin has only the wanted openings.
