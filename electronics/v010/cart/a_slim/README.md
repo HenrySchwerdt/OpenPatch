@@ -19,6 +19,9 @@ in stock and stays narrow: **main area 30.2 x 19.25 mm**, 6 layers, 0.8 mm.
 - JLC package `jlc/`: 39 BOM lines, 66 placements, CPL check 66 / 66 OK. Cost estimate for 5 boards about 396 EUR (`COST.md`).
 - Pads and nets were checked against the data sheets by script. Nobody has built this board yet.
 
+**Fire risk: do not run the motor from the pouch cell yet.** The boost peak (about 0.7 A) is 8 to 11 C for the Ampul 301030, which has no stated
+discharge rating. The PTC does not protect against that, nor does it cover the cell leads. Use a current-limited bench supply.
+
 ## Changes against `../a` (`netlist_cart_a.py` makes them, nothing else changes)
 | Part | Was | Now | Note |
 |---|---|---|---|

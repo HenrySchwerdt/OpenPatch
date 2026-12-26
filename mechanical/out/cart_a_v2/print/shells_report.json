@@ -1,7 +1,7 @@
 {
  "parts": {
   "bottom": {
-   "volume_cm3": 9.26,
+   "volume_cm3": 9.66,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
@@ -11,7 +11,7 @@
    ]
   },
   "top": {
-   "volume_cm3": 8.67,
+   "volume_cm3": 8.58,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
@@ -21,13 +21,13 @@
    ]
   },
   "yoke": {
-   "volume_cm3": 0.49,
+   "volume_cm3": 0.59,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
-    8.0,
-    21.57,
-    3.3
+    10.0,
+    21.9,
+    3.0
    ]
   },
   "button_plunger": {
@@ -51,7 +51,7 @@
    ]
   },
   "pusher": {
-   "volume_cm3": 0.06,
+   "volume_cm3": 0.08,
    "valid": true,
    "solids": 1,
    "print_bbox_mm": [
@@ -79,21 +79,21 @@
  },
  "overhang_outer_mm2": {
   "bottom": {
-   "near": 242.32,
-   "far": 237.36
+   "near": 343.21,
+   "far": 337.65
   },
   "top": {
-   "near": 163.79,
-   "far": 160.77
+   "near": 360.07,
+   "far": 354.4
   }
  },
  "z_comp_mm": 0.15,
  "mesh": {
   "placed_bottom": {
    "open_edges": 0,
-   "tolerance": 0.005,
-   "angular": 0.05,
-   "sliver_edges": 8
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 3715
   },
   "v2_bottom_solidcraft": {
    "open_edges": 0,
@@ -103,7 +103,7 @@
    "open_edges": 0,
    "tolerance": 0.01,
    "angular": 0.1,
-   "sliver_edges": 1761
+   "sliver_edges": 3249
   },
   "v2_top_solidcraft": {
    "open_edges": 0,
@@ -135,15 +135,15 @@
   },
   "v2_bottom": {
    "open_edges": 0,
-   "tolerance": 0.005,
-   "angular": 0.05,
-   "sliver_edges": 6
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 4013
   },
   "v2_top": {
    "open_edges": 0,
    "tolerance": 0.01,
    "angular": 0.1,
-   "sliver_edges": 1686
+   "sliver_edges": 3177
   },
   "v2_yoke": {
    "open_edges": 0,
@@ -173,7 +173,7 @@
    "open_edges": 0,
    "tolerance": 0.01,
    "angular": 0.1,
-   "sliver_edges": 6
+   "sliver_edges": 8
   },
   "v2_coupon_top": {
    "open_edges": 0,

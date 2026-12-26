@@ -2,8 +2,7 @@
 
 > TEST ONLY - NOT FOR HUMAN USE (see ../DISCLAIMER.md). Bench only, **water only**: never insulin or any other drug, never on a person.
 
-State: **proposal, waiting for the owner.** Nothing here is built, and no released file was changed. All numbers are estimates from
-calculation, not measurements.
+State: **in the CAD since v2.6 (2026-12-26), not built, not ordered.** All numbers are estimates from calculation, not measurements.
 
 ## 1. Finding: the released yoke drive (v2.5) bends its screw and push rod
 The push rod sits 14.47 mm beside the lead screw. The earlier reviews sized only the yoke for the tilting couple. The same couple also
@@ -39,10 +38,9 @@ turns), pusher to glass 0.37, yoke to gear at EMPTY 1.6.
   force first, the 8 N seal force is itself an estimate. The gate was not changed.
 - The delivered volume per motor step rises by 0.45 / 0.40 = **1.125**. The firmware must get the new pitch before any dosing test.
   With the old constant the pump would deliver 12.5 % too much.
-- The shell source of the 53.3 mm wide TubeD housing is not in the repo (only STEP / STL), so the bore was changed in the model only.
-  `cart_a_v2/shells.py` still builds the old drive.
+- v2.6: `cart_a_v2/package.py` and `shells.py` now build this drive in the narrow housing. The TubeD housing (53.3 mm) is dropped.
 
-## 3. TubeD two-layer board (untracked `electronics/v010/cart/a/TubeD-2L-Review`, 2026-12-24)
+## 3. TubeD two-layer board, replaced by `electronics/v010/cart/a_slim` (untracked `electronics/v010/cart/a/TubeD-2L-Review`, 2026-12-24)
 Checked independently with KiCad 10: 31.56 x 32.35 mm, 2 layers, **0 DRC errors, 0 warnings, 0 unconnected**. Netlist against the
 6-layer board: same circuit, no safety part removed. Changed: radio HJ-840 -> E73-2G4M08S1C (C356849), supervisor STM32C011F4U6 -> F6P6
 (C7021404), RDK 100k -> 47k, RLK 10k -> 4.7k.
@@ -64,6 +62,16 @@ This check can miss things. Someone qualified must check the design before it is
 3. **Cell short circuit:** no fuse on the board, and the cell's own protection is unverified. Test the cut-off or add a small
    resettable fuse at the cell connector.
 4. **Lock switch:** margins of 0.17 / 0.20 mm for a switch the motor interlock relies on. Check both states on every unit.
+
+### Second safety check, v2.6 (2026-12-26)
+1. **No warning on the housing: still open**, worst point. The owner decides (R14). Text: "TEST ONLY - WATER ONLY - NEVER CONNECT TO A PERSON".
+2. **Cell over bare metal:** the pouch could rest on the edge of the steel USB shell. Changed: `cell_tray` (0.3 mm polyimide / FR4) is now a
+   part of the package, 0.38 above the USB shell. The foam must fill the remaining height without squeezing the cell (a 1.5 mm cell needs
+   about 2 mm). Measure the gap at assembly.
+3. **Cell overload: open.** About 0.7 A at the boost peak is 8 to 11 C for this cell. No run from the cell until a rated cell is chosen;
+   use a current-limited bench supply. Insulate each bare lead separately and never cut both together.
+4. Lock switch margins 0.17 / 0.20: check both states on every unit.
+5. The end stop between cell and pinion works only while the cell sits at its drawn height, so the foam and the tray are required.
 
 ## 5. Before ordering
 Do not send `cart_a_v2/ORDER-NYLON.md` with the v2.5 drive. The owner decides on sections 2 and 4, then the shells are rebuilt and gated.

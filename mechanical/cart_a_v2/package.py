@@ -43,7 +43,8 @@ X_JOINT = 64.26 + XS       # head module back face (head 6.6 deep)
 X_FACE = 70.86 + XS
 GAP = 0.15                 # visible joint line body | head
 HEAD_L, HEAD_W = mf.ADAPTER_L, mf.WIDTH   # replaced below by the v2.5 outline's extents (49.63 x 19.0)
-BODY_L, BODY_W = 38.0, 19.0  # body section: motor edge 36.4 + wall; flat top = head height (top shell printed face-down, no supports)
+BODY_FAR = 40.45           # v2.6: far (USB) side of the body, y (the side leans in 8 deg like the head: 0.2 to the board edge at z 10.3); the near side is the head's own near side (HEAD_Y0), height = head height
+FAR_SHIFT = 2.3            # v2.6: far board edge, USB-C and far wall against v2.5 (slim board with parts in stock, cart/a_slim)
 FLARE_X0 = 48.0 + XS       # body flares into the head from here (smoothstep, tangent at both ends); top flat before it
 REAR_R = 5.0               # rear end rounded with this profile radius
 WALL, CLR = 1.2, 0.2
@@ -58,6 +59,11 @@ YC, ZC = mf.ADAPTER_CUP_UV[1], mf.ADAPTER_CUP_UV[0]
 HEAD_POLY = np.array([(YC + x, ZC + y) for x, y in mf.outline()])
 HEAD_Y0, HEAD_Y1 = float(HEAD_POLY[:, 0].min()), float(HEAD_POLY[:, 0].max())
 HEAD_L, HEAD_W = HEAD_Y1 - HEAD_Y0, float(HEAD_POLY[:, 1].max() - HEAD_POLY[:, 1].min())
+# v2.6 (owner 2026-12-26: "groesser als der Kopf und nicht die Form des Kopfes weiterfuehrt"): the body section IS the head outline, with
+# its flat middle shortened by HEAD_Y1 - BODY_FAR. Same corners, same near side, so the head's form runs through to the rear and the body
+# is nowhere larger than the head.
+BODY_CUT_Y = 20.0          # the outline is flat (top 19.0, bottom 0.0) from y 20 to 29: the shortened part
+BODY_L, BODY_W = BODY_FAR - HEAD_Y0, HEAD_W
 HEAD_CENTRE = (HEAD_POLY.min(0) + HEAD_POLY.max(0)) / 2
 DZ = ZC - 8.74
 SEAM_Z = ZC                # parting line = cartridge axis height
@@ -65,25 +71,28 @@ YS, YM = 25.635, 33.435    # screw lane, motor lane (a = 7.8)
 # yoke (owner 2026-11-30, nylon printability): the M2 nut (DIN 934, 1.6 high) is captured between two 0.8 walls in a 1.7 slot, so the
 # yoke is 3.3 long (was 2.0 with the nut open toward the delivery side). It sits 0.2 in front of the rear wall at FULL and stops
 # 0.2 behind the rear bulkhead (x 27.56) at EMPTY: stroke 22.66 (was 23.66) = 1.52 ml deliverable (was 1.59).
-YOKE_X0, YOKE_L = 1.4, 3.3
-YOKE_H = 8.0               # bar height (z): it carries the thrust x 14.5 mm tilting couple (stem off the screw axis)
-STROKE = round(27.56 - 0.2 - (YOKE_X0 + YOKE_L), 2)
+YOKE_X0, YOKE_L = 1.6, 3.0        # v2.6: brass bar 10 x 3 with its own M2.5 thread (CART-A-DRIVE-REVIEW.md section 2)
+SCREW_D, ROD_D, SCREW_BORE = 2.5, 4.0, 2.9
+YOKE_H = 10.0              # bar height (z): it carries the thrust x 14.5 mm tilting couple (stem off the screw axis)
+STROKE = 22.66             # as v2.5
 PART_Y = (17.25, 18.85)    # chamber partition (cartridge chamber | drive + electronics)
-BOARD = {"x": (32.6, 61.8 + XS), "y": (19.35, 36.3), "pcb_z": (8.34 + DZ, 9.14 + DZ), "top": 1.45, "bottom": 1.2}   # pcb centre on the seam (USB-C)
+BOARD = {"x": (32.6, 61.8 + XS), "y": (19.35, 36.3 + FAR_SHIFT), "pcb_z": (8.34 + DZ, 9.14 + DZ), "top": 1.45, "bottom": 1.2}   # pcb centre on the seam (USB-C)
 TONGUE = {"x": (58.0 + XS, 62.96 + XS), "y": (34.5, 39.96)}
 # cell above the board; owner measured his cell 2026-11-28: 32 x 9 x 1.5 (listed 30 x 10 x 3.0), 32 long incl. the protection board
 # under the yellow tape at the lead end, so the pocket runs 2 mm into the back of the lock face zone (CELL_RECESS, top half only);
 # 3.2 high for either thickness (a 1.5 cell gets 2 mm foam under it)
-CELL = {"x": (33.3, 65.3), "y": (24.3, 34.9), "z": (11.1 + DZ, 14.3 + DZ)}
+CELL = {"x": (33.86, 65.86), "y": (24.3, 34.9), "z": (11.1 + DZ, 14.3 + DZ)}
 CELL_RECESS = ((X_JOINT - 0.5, X_JOINT + 2.0), (24.9, 34.9), (10.9 + DZ, 14.6 + DZ))   # v2.4: from y 24.9 (was 24.5; 0.2 off the
                                                                                      # cell): it cut a 0.09 sliver off the zone screw's nut boss
-CELL_PART = {"x": (33.3, 65.3), "y": (25.1, 34.1), "z": (11.1 + DZ, 14.1 + DZ)}  # the real cell (32 x 9 x up to 3.0) centred in the pocket
+CELL_PART = {"x": (33.86, 65.86), "y": (25.1, 34.1), "z": (11.1 + DZ, 14.1 + DZ)}  # the real cell (32 x 9 x up to 3.0) centred in the pocket
 PINION_X1 = 32.66          # front face of the 4 mm pinion (motor boss face 28.66 + 4.0)
-BOARD_NOTCH = {"x": (32.6, 33.0), "y": (31.0, 36.31)}   # board absent here: clears the pinion end
+BOARD_NOTCH = {"x": (32.6, 33.0), "y": (31.0, 36.31 + FAR_SHIFT)}   # board absent here: clears the pinion end
 TMAG_X = (33.67, 35.27)    # TMAG5273 body on the routed board (U10 at 34.47 / 33.38), beside the magnet in the pinion front bore
+USB_Y = 36.8 + FAR_SHIFT      # front face of the USB-C receptacle = inner face of the far wall
 USB_X, USB_Z = 42.0, SEAM_Z   # mid-mount, centred ON the seam; x 42.0 on the routed board (40.0 left no room for the TMAG5273)
 # lock ball + pin: the board's lock switch lever runs on y 37.46 (cart_a6.kicad_pcb), the pin axis 1.27 under the pcb underside
 LOCK_PIN_Y, LOCK_PIN_Z = 37.46, BOARD["pcb_z"][0] - 1.27
+J2_XY, SOUNDER_XY = (41.5, 23.0), (39.0, 28.05)     # underside of the slim board (cart/a_slim/place_table.json)
 BUTTON_XY, LED_XY = (46.5, 22.05), (39.0, 22.05)   # beside the cell, clear of the board clamp strip; 3.6 mm wall between the holes
 HEAD_SCREWS: list[tuple[float, float]] = []      # v2.2: no separate head any more (lock face zone is part of the halves); was KOPF10 [10,-4.5] / [10,4.5];
                                                 # KOPF9's lower screw (z 3.24) ran 0.01 past the joint ring (owner print 2026-11-27)
@@ -95,8 +104,9 @@ def smooth(t: float) -> float:
 
 
 def extents(x: float) -> tuple[float, float]:
+    """(y of the far side, height) of the outer skin at x"""
     s = smooth((x - FLARE_X0) / (X_JOINT - FLARE_X0))
-    return BODY_L + (HEAD_L - BODY_L) * s, BODY_W + (HEAD_W - BODY_W) * s
+    return BODY_FAR + (HEAD_Y1 - BODY_FAR) * s, HEAD_W
 
 
 def dome_stations(e: float = 0.0, n: int = 6) -> list[tuple[float, float]]:
@@ -229,8 +239,14 @@ def head_section(d: float = 0.0) -> np.ndarray:
 
 
 def body_section(d: float = 0.0) -> np.ndarray:
-    """The symmetric body section (v2.3 corners) inset by d, sampled at the same rays as the head (point i <-> point i)."""
-    return face16.ray_sample(np.array(section_yz(BODY_L, BODY_W, d, w=0.0, facet=0.0)), np.array([BODY_L / 2, BODY_W / 2]))
+    """v2.6 body section: the head outline inset by d with BODY_CUT_Y .. + (HEAD_Y1 - BODY_FAR) taken out of its flat middle, point i
+    <-> point i of the head (points inside the cut are squeezed onto the flat, so top and bottom stay straight lines)."""
+    h = head_section(d)
+    cut, y = HEAD_Y1 - BODY_FAR, h[:, 0]
+    span = (BODY_CUT_Y - 8.0, BODY_CUT_Y + 8.0 + cut)               # the squeeze is spread over this flat stretch
+    f = (span[1] - span[0] - cut) / (span[1] - span[0])
+    ny = np.where(y <= span[0], y, np.where(y >= span[1], y - cut, span[0] + (y - span[0]) * f))
+    return np.c_[ny, h[:, 1]]
 
 
 def section_at(x: float, d: float = 0.0) -> list[tuple[float, float]]:
@@ -321,6 +337,15 @@ def box(x: tuple, y: tuple, z: tuple) -> Solid:
     return Solid.make_box(x[1] - x[0], y[1] - y[0], z[1] - z[0], Plane(origin=(x[0], y[0], z[0])))
 
 
+def cell_tray():
+    """0.3 mm polyimide or FR4 sheet folded to a U under the cell: it keeps the pouch off the steel USB shell, the board parts and the
+    pinion side. Held between the foam on the board and the cell; it ends before the recess in the lock face zone."""
+    t, z0 = 0.3, CELL_PART["z"][0] - 0.05
+    x, y = (CELL_PART["x"][0] + 0.05, X_JOINT - 0.76), (CELL_PART["y"][0] - 0.05, CELL_PART["y"][1] + 0.05)
+    base = box(x, (y[0] - t, y[1] + t), (z0 - t, z0))
+    return base + box(x, (y[0] - t, y[0]), (z0 - t, z0 + 2.0)) + box(x, (y[1], y[1] + t), (z0 - t, z0 + 2.0))
+
+
 def parts(state: str = "full") -> dict[str, tuple[Solid, str, bool]]:
     """name -> (solid, material, moves_with_the_stopper). state 'empty' shifts the moving parts by the stroke."""
     dx = STROKE if state == "empty" else 0.0
@@ -336,10 +361,10 @@ def parts(state: str = "full") -> dict[str, tuple[Solid, str, bool]]:
     P["stopper"] = (cyl_x(c0 + 0.3 + dx, c0 + 8.3 + dx, YC, ZC, 9.25), "rubber", True)
     P["pusher"] = (cyl_x(c0 - 0.5 + dx, c0 + 0.3 + dx, YC, ZC, 8.4), "plastic_dark", True)   # passes the d8.9 stop ring
     yx1 = YOKE_X0 + YOKE_L
-    P["stem"] = (cyl_x(yx1 + dx, c0 - 0.5 + dx, YC, ZC, 2.0), "steel", True)                 # visible part (press fit in yoke + pusher)
-    yoke = box((YOKE_X0 + dx, yx1 + dx), (YC - YOKE_H / 2, YS + 3.1), (ZC - YOKE_H / 2, ZC + YOKE_H / 2))   # envelope of shells.yoke()
+    P["stem"] = (cyl_x(yx1 + dx, c0 - 0.5 + dx, YC, ZC, ROD_D), "steel", True)               # visible part (fixed in yoke + pusher)
+    yoke = box((YOKE_X0 + dx, yx1 + dx), (6.95, 28.85), (ZC - YOKE_H / 2, ZC + YOKE_H / 2))   # envelope of shells.yoke()
     P["yoke"] = (yoke, "plastic_dark", True)
-    P["screw"] = (cyl_x(0.85, 32.0, YS, ZC, 2.0), "steel", False)         # front end inside rib_f (v1: 32.46); v2.4: rear end 0.85 (31.15 long)
+    P["screw"] = (cyl_x(0.85, 32.0, YS, ZC, SCREW_D), "steel", False)         # front end inside rib_f (v1: 32.46); v2.4: rear end 0.85 (31.15 long)
     P["gear"] = (cyl_x(28.76, 30.76, YS, ZC, 12.6), "brass", False)
     P["washer_r"] = (cyl_x(28.56, 28.76, YS, ZC, 5.0), "steel", False)
     P["washer_f"] = (cyl_x(30.76, 30.96, YS, ZC, 5.0), "steel", False)
@@ -354,23 +379,27 @@ def parts(state: str = "full") -> dict[str, tuple[Solid, str, bool]]:
     ol = json.loads((HERE / "board_outline_a.json").read_text())["outline_xy"]                 # routed board (notches, tongue, wing)
     P["board"] = (Solid.extrude(Face(Wire.make_polygon([Vector(x, y, pz0) for x, y in ol], close=True)), Vector(0, 0, pz1 - pz0)), "pcb", False)
     notch = box((BOARD["x"][0] - 0.1, BOARD_NOTCH["x"][1]), BOARD_NOTCH["y"], (pz0 - 3.0, pz1 + 3.0))
-    P["ko_board_top"] = (box((BOARD["x"][0], BOARD["x"][1]), BOARD["y"], (pz1, pz1 + BOARD["top"])) - notch, "ko", False)
+    P["ko_board_top"] = (box((BOARD["x"][0], BOARD["x"][1]), (BOARD["y"][0], BOARD["y"][1] - 0.2), (pz1, pz1 + BOARD["top"])) - notch, "ko", False)
     P["ko_board_bottom"] = (box((BOARD["x"][0], 60.5), BOARD["y"], (pz0 - BOARD["bottom"], pz0)) - notch, "ko", False)
-    P["usb_c"] = (box((USB_X - 4.47, USB_X + 4.47), (36.8 - 7.35, 36.8), (USB_Z - 1.63, USB_Z + 1.63)), "steel", False)
+    r_, h_ = 1.63, 4.47 - 1.63                                   # receptacle shell = stadium; its front stands in the wall opening
+    ring = [Vector(USB_X + sg * h_ + r_ * math.cos(a), USB_Y - 7.35, USB_Z + r_ * math.sin(a))
+            for sg, a0 in ((1, -math.pi / 2), (-1, math.pi / 2)) for a in np.linspace(a0, a0 + math.pi, 13)]
+    P["usb_c"] = (Solid.extrude(Face(Wire.make_polygon(ring, close=True)), Vector(0, 7.35, 0)), "steel", False)
     # routed board (cart_a6.kicad_pcb): Alps SPVS410100 lock switch on the tongue underside, lever toward +x on y 37.46 (free 65.72,
     # ON 64.68, end 64.18); the pin preloads it: tip 64.85 with the ball free, 64.48 locked (board README, bench-tune)
     P["lock_switch"] = (box((60.64, 63.94), (35.58, 39.08), (pz0 - 1.0, pz0)), "black", False)
     P["lock_pin"] = (cyl_x(64.48, 66.56 + XS, LOCK_PIN_Y, LOCK_PIN_Z, 2.0), "steel", False)
-    P["hj840"] = (box((54.2, 60.4), (31.76, 38.76), (pz1, pz1 + 1.45)), "black", False)                 # radio module, antenna end toward +y
-    P["j2_motor"] = (box((48.2, 54.4), (20.4, 31.4), (pz0 - 3.4, pz0)), "black", False)                # PicoBlade 4 pin, opening toward -x
-    P["j2_plug"] = (box((41.6, 48.2), (22.6, 29.2), (pz0 - 3.4, pz0 - 0.1)), "black", False)           # the motor plug lies under the board
+    P["radio"] = (box((48.3, 58.5), (BOARD["y"][1] - 15.0, BOARD["y"][1]), (pz0 - 1.9, pz0)), "black", False)     # BMD-340, underside, antenna end at the far edge
+    jx, jy = J2_XY
+    P["j2_motor"] = (box((jx - 5.55, jx + 5.55), (jy - 2.6, jy + 2.6), (pz0 - 6.5, pz0)), "black", False)   # vertical PicoBlade + plug (height estimate)
     P["j3_cell"] = (box((59.46, 62.54), (25.6, 31.4), (pz0 - 4.6, pz0)), "black", False)               # AVX 9175 IDC + cap (height estimate)
     P["tmag"] = (box(TMAG_X, (YM - 1.0, YM + 1.0), (pz1, pz1 + 0.75)), "black", False)
     P["sw1"] = (box((BUTTON_XY[0] - 1.75, BUTTON_XY[0] + 1.75), (BUTTON_XY[1] - 1.75, BUTTON_XY[1] + 1.75), (pz1, pz1 + 1.5)), "black", False)
     P["led"] = (box((LED_XY[0] - 0.8, LED_XY[0] + 0.8), (LED_XY[1] - 0.8, LED_XY[1] + 0.8), (pz1, pz1 + 0.6)), "led", False)
-    P["sounder"] = (box((55.0, 59.0), (24.0, 28.0), (pz0 - 2.5, pz0)), "black", False)            # FUET-4020 (BZ1 at 57.0 / 26.0)
+    P["sounder"] = (box((SOUNDER_XY[0] - 2.0, SOUNDER_XY[0] + 2.0), (SOUNDER_XY[1] - 2.0, SOUNDER_XY[1] + 2.0), (pz0 - 2.5, pz0)), "black", False)   # FUET-4020
     P["cell"] = (box(CELL_PART["x"], CELL_PART["y"], CELL_PART["z"]), "cell", False)
-    P["cell_leads"] = (box((CELL["x"][1], CELL["x"][1] + 1.5), (26.0, 31.0), (CELL["z"][0], CELL["z"][0] + 1.5)), "black", False)   # wires leave the front end
+    P["cell_tray"] = (cell_tray(), "insulator", False)      # v2.6 safety: required part, rigid insulation between the pouch cell and the board / USB shell
+    P["cell_leads"] = (box((CELL["x"][1], CELL["x"][1] + 1.2), (26.0, 31.0), (CELL["z"][0], CELL["z"][0] + 1.5)), "black", False)   # wires leave the front end
     return P
 
 
@@ -396,13 +425,13 @@ def housing_features() -> dict[str, tuple[Solid, str]]:
     return H
 
 
-EXCLUDE = {frozenset(p) for p in [("cartridge_glass", "stopper"), ("cartridge_glass", "water"), ("stopper", "water"), ("stopper", "pusher"), ("cell", "cell_leads"),
+EXCLUDE = {frozenset(p) for p in [("cartridge_glass", "stopper"), ("cartridge_glass", "water"), ("stopper", "water"), ("stopper", "pusher"), ("cell", "cell_leads"), ("cell", "cell_tray"),
                                    ("pusher", "stem"), ("stem", "yoke"), ("yoke", "screw"), ("screw", "gear"), ("screw", "washer_r"),
                                    ("screw", "washer_f"), ("gear", "washer_r"), ("gear", "washer_f"), ("gear", "pinion"), ("motor", "gearhead"),
                                    ("motor", "motor_rear"), ("gearhead", "shaft"), ("shaft", "pinion"), ("pinion", "magnet"),
                                    ("cartridge_glass", "cartridge_cap"), ("cartridge_glass", "pusher"), ("cartridge_glass", "rear_stop"),
                                    ("board", "ko_board_top"), ("board", "ko_board_bottom"), ("board", "usb_c"), ("board", "lock_switch"),
-                                   ("board", "tmag"), ("board", "sw1"), ("board", "hj840"), ("board", "j2_motor"), ("board", "j3_cell"), ("ko_board_top", "hj840"), ("ko_board_bottom", "j2_motor"), ("ko_board_bottom", "j3_cell"), ("j2_motor", "j2_plug"), ("ko_board_bottom", "j2_plug"), ("board", "led"), ("board", "sounder"), ("ko_board_top", "usb_c"),
+                                   ("board", "tmag"), ("board", "sw1"), ("board", "radio"), ("board", "j2_motor"), ("board", "j3_cell"), ("ko_board_bottom", "radio"), ("ko_board_bottom", "j2_motor"), ("ko_board_bottom", "j3_cell"), ("j2_motor", "j2_plug"), ("ko_board_bottom", "j2_plug"), ("board", "led"), ("board", "sounder"), ("ko_board_top", "usb_c"),
                                    ("ko_board_bottom", "usb_c"), ("ko_board_top", "lock_switch"), ("ko_board_top", "tmag"), ("ko_board_top", "sw1"),
                                    ("ko_board_top", "led"), ("ko_board_bottom", "sounder"), ("lock_switch", "lock_pin"), ("ko_board_bottom", "lock_switch"), ("sw1", "button_plunger"),
                                    ("led", "light_pipe"), ("ko_board_top", "button_plunger"), ("ko_board_top", "light_pipe"),
@@ -410,7 +439,7 @@ EXCLUDE = {frozenset(p) for p in [("cartridge_glass", "stopper"), ("cartridge_gl
 
 
 INTO_WALL = {"screw": 0.85}     # rear end in a pocket of the rear wall (v1 screw_in_wall; v2.4 pocket from x 0.8)
-ON_WALL = {"usb_c"}             # front face sits on the inner wall by design
+IN_PORT = {"usb_c": 0.6}        # its front reaches this far into the wall, inside the USB opening (0.25 play round it, checked in shells.py)
 
 
 def fit_check(name: str, solid: Solid) -> dict:
@@ -430,7 +459,7 @@ def fit_check(name: str, solid: Solid) -> dict:
             continue
         if x < WALL:
             continue
-        if not inside(inner_poly(x, -0.02 if name in ON_WALL else CLR), y, z):
+        if not inside(inner_poly(x, -IN_PORT[name] if name in IN_PORT else CLR), y, z):
             bad += 1
             worst = (round(x, 2), round(y, 2), round(z, 2))
     return {"part": name, "outside_points": bad, "example": worst}

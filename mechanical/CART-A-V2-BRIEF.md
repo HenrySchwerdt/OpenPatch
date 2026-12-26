@@ -375,3 +375,15 @@ Kopfes und der Form musst du das Gehaeuse bauen"). The face of both halves is no
   the top face in a d5.6 x 0.5 finger dimple; pressed it goes 0.35 down (0.1 air + switch travel), still 0.15 above the dimple
   floor.
 - **Light pipe:** a d2 rod in a d2.2 hole through the top face: a drop of glue holds it.
+
+## 16. v2.6: narrow body that continues the head (2026-12-26)
+Owner: the housing was bigger than the head and did not continue its shape. It must be nowhere bigger than the head.
+- **Section:** the body is the KOPF16 outline itself with its flat middle shortened from y 20 on. Roundings, height (19.0) and the near side
+  (y -0.69) are the head's. Body 41.14 wide, head 49.63, total length 71.86. Only the USB side steps in, over x 49 to 65.
+- The transition cannot start earlier, because the USB plug sits at x 42.
+- **Why narrow again:** the slim board (`electronics/v010/cart/a_slim`) is 19.25 mm deep instead of TubeD's 32.4.
+- **Drive** of `CART-A-DRIVE-REVIEW.md`: screw M2.5, bore 2.9, brass bar yoke 10 x 3, push rod d4, pusher hub d6.6.
+- **End stop** in the top half between the cell and the pinion, so the cell cannot slide onto the teeth. `cell_tray`, a 0.3 mm polyimide
+  or FR4 sheet folded to a U under the cell, is a required part.
+- **Unchanged:** lock face, bore, bayonet, lock pocket, ball seat.
+- **Gates (FDM):** package pass (fit, no collisions FULL / EMPTY), shells pass (one closed body per half, no unwanted skin opening).

@@ -1,7 +1,26 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-12-26 (cart A: drive review, HOLD on the nylon order; TubeD board checked)**.
+> It is updated on every push. Last updated: **2026-12-26 (cart A v2.6: slim board routed, narrow housing that continues the head)**.
+
+## Cart A v2.6: slim board, narrow housing, new drive (2026-12-26)
+Nothing is ordered, nothing is built. All strength numbers are calculated estimates.
+- **Board** `electronics/v010/cart/a_slim/` (README, COST, PINMAP-A): main part 30.2 x 19.25 mm (TubeD: 31.6 x 32.4), 6 layers. DRC 0 errors,
+  0 unconnected, netlist check OK, CPL 66 / 66. Radio BMD-340, supervisor STM32C011F6P6, drivers DRV8837, a PTC at the cell connector. All 39 BOM
+  lines were in stock at JLC on 2026-12-26 (lowest: J3 94, BMD-340 223). Estimate for 5 boards: about 396 EUR.
+- **Housing** (`mechanical/cart_a_v2`, brief section 16): body 41.1 mm wide instead of 53.3 (TubeD), nowhere larger than the 49.6 x 19 head.
+  The body uses the head outline with a shorter flat middle, near side flush. The KOPF16 lock face is unchanged.
+- **Drive** in the shells and the package: M2.5 stainless screw, brass bar yoke, d4 push rod, bore 2.9 (`mechanical/CART-A-DRIVE-REVIEW.md`).
+- **Cell protection:** an end stop in the top half between the pouch cell and the pinion, and a new required part `cell_tray` (0.3 mm polyimide
+  or FR4, folded to a U) between the cell and the steel USB shell / board.
+- **Do not run the motor from the pouch cell yet (fire risk).** The boost draws up to about 0.7 A, that is about 8 C on 90 mAh and 11 C on
+  the realistic 60 mAh. The cell has no stated discharge rating, its protection chip is unverified, and the PTC does not trip there. Use a
+  current-limited bench supply until a cell with a data sheet (at least 1 A continuous, stated short-circuit cut-off) is chosen.
+- **Open:** thrust margin 1.49 against the 1.5 gate (gate not changed); firmware needs the new pin map, the DRV8837 drive scheme and the volume
+  per step x 1.125 before it may drive this board; antenna range and VBAT rise time on the bench; lock switch margins 0.17 / 0.20;
+  warning text on the housing (R14 says none, the owner decides).
+- Correction: the older 6-layer board (HJ-840, STM32C011F4U6) is not blocked for good, a JLC pre-order for the supervisor was prepared on
+  2026-11-29. The slim board needs no pre-order.
 
 ## Cart A: drive review, HOLD on the nylon order (2026-12-26)
 Details: `mechanical/CART-A-DRIVE-REVIEW.md`. Proposal only, the owner decides.

@@ -2,7 +2,9 @@
 
 > TEST ONLY - NOT FOR HUMAN USE (see ../../DISCLAIMER.md). Bench only, **water only**: never insulin or any other drug, never on a person.
 
-**HOLD (2026-12-26): do not order.** The v2.5 drive bends its screw and push rod, see `../CART-A-DRIVE-REVIEW.md`.
+**HOLD (2026-12-26): do not order yet.** The v2.5 drive bends its screw and push rod (`../CART-A-DRIVE-REVIEW.md`). The print files are now
+v2.6: narrow housing for the slim board, screw bore 2.9, new pusher. **The yoke is a brass bar in v2.6, not a nylon part.** The table and
+hardware list below are still v2.5 and must be updated before an order (volumes, M2.5 stainless screw, d4 push rod, 0.3 mm insulating cell tray).
 
 Files: `../out/cart_a_v2_mjf/print/OpenTube_A_bottom.step` / `_top.step` (exact geometry, preferred: the service meshes it) and
 `OpenTube_A_*.stl` (mm, pump coordinates; orientation does not matter for MJF). Every file is gated: STL without holes, STEP imports

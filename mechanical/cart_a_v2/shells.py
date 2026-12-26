@@ -31,10 +31,12 @@ ROOF = pk.HEAD_W - pk.WALL          # inner roof 17.8 (flat top)
 PY0, PY1 = pk.PART_Y
 pz0, pz1 = pk.BOARD["pcb_z"]
 DZ = pk.DZ                          # v2.3: inner heights drawn for the bore at z 8.74 move with the bore (FACE4: 9.90)
+CELL_STOP_Z = pk.CELL["z"][0] - 0.4  # v2.6: lower edge of the wall between cell and pinion, 0.4 below the cell (above the TMAG5273)
 CLAMP_Z = pz1 + 1.46                # top of the board clamps (v2.2: 10.6)
 # far board edge on the routed board (cart_a6): USB-C at x 42 (its tab slot needs x 47.0-48.2 free), HJ-840 crosses the strip on top
 # over x 54.2-59.0 (top clamp stops at 53.9); the bottom ledge may run under the module
-FAR_LEDGES = ((33.0, 35.0), (48.2, 58.0))
+FE = pk.BOARD["y"][1]                # far board edge. v2.6: the radio is under the board there, so the second far ledge carries the tongue
+FAR_LEDGES = (((33.0, 35.0), (FE - 1.0, 60.0)), ((59.0, 60.3), (37.0, 60.0)))
 # v2.3 (owner 2026-11-28: 'die Rille bei den Haelften sieht nicht seamless aus'): no groove on the seam any more (v2.1-v2.2: a
 # 0.3 x 0.5 shadow groove, MJF 0.4 x 0.6); the halves butt flush, held in line by the 2 pins, the tongue + groove and the 5 screws
 SEAM_BAND = 0.05                    # skin check: half height of the band at the seam (the two seam faces touch there)
@@ -135,12 +137,12 @@ def common_features() -> tuple[list[Solid], list[Solid]]:
     add, cut = [], []
     # rear bulkhead = cartridge stop ring + chamber rear wall + screw thrust rib (washer_r bears on it) + motor front seat
     add.append(B((27.56, 28.56), BIG, UP))
-    cut += [C(27.4, 28.7, pk.YC, pk.ZC, 8.9), C(27.4, 28.7, pk.YS, pk.ZC, 2.4), C(27.4, 27.96, pk.YM, pk.ZC, 6.2),
+    cut += [C(27.4, 28.7, pk.YC, pk.ZC, 8.9), C(27.4, 28.7, pk.YS, pk.ZC, pk.SCREW_BORE), C(27.4, 27.96, pk.YM, pk.ZC, 6.2),
             C(27.4, 28.7, pk.YM, pk.ZC, 3.8)]                                                       # front boss d3.5
     LEADS.append(B((27.4, 28.7), WIRE_Y, WIRE_Z))                                                   # motor lead notch
     add.append(B((28.56, XJ), pk.PART_Y, UP))                                                       # chamber partition
     add.append(B((30.96, 31.96), (PY1 - 0.3, 60.0), UP))                                            # rib_f: screw front, magnet window
-    cut += [C(30.8, 32.1, pk.YS, pk.ZC, 2.4), C(30.8, 32.1, pk.YM, pk.ZC, 4.8)]                    # 4 mm pinion passes
+    cut += [C(30.8, 32.1, pk.YS, pk.ZC, pk.SCREW_BORE), C(30.8, 32.1, pk.YM, pk.ZC, 4.8)]                    # 4 mm pinion passes
     LEADS.append(B((30.8, 32.1), WIRE_Y, WIRE_Z))
     for x0 in SADDLES_CART:                                                                         # cartridge half-saddles
         add.append(B((x0, x0 + T), (-1.0, PY0 + 0.3), UP))
@@ -156,7 +158,7 @@ def common_features() -> tuple[list[Solid], list[Solid]]:
     add.append(B((32.6, pk.BOARD["x"][1]), (PY1 - 0.3, 19.3), (pz0, pz1 + 0.46)))                  # board edge stop at the partition
     for x, y in SCREWS:                                                                             # closing screw columns
         add.append(Z(x, y, -1.0, 25.0, COL_D))
-    cut.append(C(0.8, 1.3, pk.YS, pk.ZC, 2.3))                                                     # screw rear pocket in the rear wall
+    cut.append(C(0.8, 1.3, pk.YS, pk.ZC, pk.SCREW_BORE))                                                     # screw rear pocket in the rear wall
                                     # (v2.4: from x 0.8, was 0.45: 0.8 skin behind it, MJF minimum wall)
     return add, cut
 
@@ -165,7 +167,7 @@ def bottom_features() -> list[Solid]:
     f = []
     f.append(B((31.5, pk.BOARD["x"][1] + 0.2), (PY1 - 0.3, 20.35), (-1.0, pz0)))                  # board ledge along the partition (0.5 into rib_f, no sliver)
     for xr in FAR_LEDGES:                                                                           # board ledge at the far side (not at USB, not at the pinion)
-        f.append(B(xr, (35.3, 36.9), (-1.0, pz0)))
+        f.append(B(xr[0], xr[1], (-1.0, pz0)))
     f.append(B((31.5, 32.5), (PY1 - 0.3, 21.0), (-1.0, SEAM)))                                      # board rear stop below the seam, from the floor (v2.4: was a 0.4 shelf)
                                     # (v2.4: its part above the seam is in the top half, merged with that half's rib_f; here it was a
                                     # free 0.5 mm post)
@@ -181,9 +183,10 @@ def top_features() -> tuple[list[Solid], list[Solid]]:
     f.append(B((31.9, 32.5), (PY1 - 0.3, 21.0), (SEAM, pz1 + 0.46)))                                # board rear stop above the seam (on rib_f)
                                     # (v2.4: in the top half; in the bottom half it cut into the zone screw's nut boss)
     for xr in FAR_CLAMPS:
-        f += [B(xr, (35.3, 36.9), (pz1, CLAMP_Z)), wedge_x(xr, 36.9, 35.3, CLAMP_Z)]                    # board clamp, far side + gusset
+        f += [B(xr, (FE - 1.0, 60.0), (pz1, CLAMP_Z)), wedge_x(xr, FE + 0.6, FE - 1.0, CLAMP_Z), B(xr, (FE + 0.6, 60.0), (CLAMP_Z, CLAMP_Z + 1.6))]                    # board clamp, far side + gusset
     cx, cy = pk.CELL["x"], pk.CELL["y"]
-    f.append(B((31.96, cx[0] - 0.2), (cy[0] - 0.2, 36.9), (12.0 + DZ, 25.0)))                            # cell pocket: rear wall
+    f.append(B((31.96, cx[0] - 0.2), (cy[0] - 0.2, 36.9), (12.0 + DZ, 25.0)))
+    f.append(B((pk.PINION_X1 + 0.2, cx[0] - 0.2), (cy[0] - 0.2, 36.9), (CELL_STOP_Z, 12.0 + DZ + 0.2)))   # v2.6 safety: end stop between the cell and the turning pinion                            # cell pocket: rear wall
     f.append(B((cx[0] - 0.2, cx[1] - 0.2), (cy[1] + 0.2, 36.9), (11.5 + DZ, 25.0)))                       # far wall (down to 11.5: overlaps the
                                     # v2.4: to y 36.9 = the far clamps' face (was 36.7: 0.1-0.2 slivers where the clamp gussets met it)
                                                                                                     # clamp gussets instead of touching them along an edge)
@@ -217,31 +220,24 @@ def port_cuts() -> list[Solid]:
             pts.append(Vector(pk.USB_X - half + r * math.cos(a), y, pk.USB_Z + r * math.sin(a)))
         return Wire.make_polygon(pts, close=True)
 
-    w, h, yw = 8.94 + 0.5, 3.26 + 0.5, pk.BODY_L
+    w, h, yw = 8.94 + 0.5, 3.26 + 0.5, pk.BODY_FAR
     usb = Solid.make_loft([stadium_wire(w, h, yw - 2.4), stadium_wire(w, h, yw - 0.5), stadium_wire(w + 3.0, h + 3.0, yw + 1.0)], ruled=True)
-    slots = [B((54.5 + pk.XS, 59.5 + pk.XS), (y - 0.35, y + 0.35), (-1.0, 2.0)) for y in (24.5, 26.0, 27.5)]   # v2.4: 0.8 bars (was 0.7)
+    sx, sy = pk.SOUNDER_XY
+    slots = [B((sx - 2.5, sx + 2.5), (y - 0.35, y + 0.35), (-1.0, 2.0)) for y in (sy - 1.5, sy, sy + 1.5)]   # v2.4: 0.8 bars (was 0.7)
     return [usb] + slots
 
 
-YOKE_SLOT = 1.7                     # M2 nut DIN 934 is 1.6 high: 0.1 axial play (MJF slots come out up to 0.1 small)
+YOKE_Y, THREAD_L = (6.95, 28.85), 1.8   # bar ends; length of the M2.5 thread (the rest is relieved so the bar can tilt a little)
 
 
 def yoke() -> Solid:
-    """v2.4 (nylon printability 2026-11-30): the M2 nut drops into a slot from the top and is held between two NUT_WALL walls (the
-    front one takes the delivery thrust); flats against the slot sides stop it turning, the screw through it keeps it in. Bar to the
-    stem boss as before; the nut block is square under the slot so no feather edge is left beside the open top.
-    The bar carries the tilting couple thrust x 14.5 mm (stem 14.5 off the screw): 8.0 high (was 5.5) and 3.3 deep in x (was 2.0),
-    section modulus 14.5 mm3 (v2.3: 3.7): about 18 MPa at the 18 N design thrust, 33 MPa at the 33 N stall (PA12 MJF ~48 MPa)."""
-    x0, x1 = pk.YOKE_X0, pk.YOKE_X0 + pk.YOKE_L
-    yc, ys, zc = pk.YC, pk.YS, pk.ZC
-    h = pk.YOKE_H / 2
-    yk = B((x0, x1), (yc, ys + 3.1), (zc - h, zc + h)) + C(x0, x1, yc, zc, 2 * h)
-    rc = NUT_AF / 2 / math.cos(math.radians(30))
-    s0 = x0 + (pk.YOKE_L - YOKE_SLOT) / 2
-    hexp = [Vector(s0, ys + rc * math.cos(math.radians(30 + 60 * i)), zc + rc * math.sin(math.radians(30 + 60 * i))) for i in range(6)]
-    nut = Solid.extrude(Face(Wire.make_polygon(hexp, close=True)), Vector(YOKE_SLOT, 0, 0))     # corners at +-z, flats at +-y
-    slot = B((s0, s0 + YOKE_SLOT), (ys - NUT_AF / 2, ys + NUT_AF / 2), (zc, zc + h + 0.5))
-    return yk - C(x0 - 0.1, x1 + 0.1, yc, zc, PRESS_D) - C(x0 - 0.1, x1 + 0.1, ys, zc, 2.4) - nut - slot
+    """v2.6: brass flat bar 10 x 3, corners R2.5, reamed d4 for the push rod, tapped M2.5 for the lead screw (drawn as d2.5). The nylon
+    yoke with a captive nut of v2.4 fails under the tilting couple thrust x 14.5 mm (CART-A-DRIVE-REVIEW.md section 1)."""
+    x0, x1, h = pk.YOKE_X0, pk.YOKE_X0 + pk.YOKE_L, pk.YOKE_H / 2
+    bar = B((x0, x1), YOKE_Y, (pk.ZC - h, pk.ZC + h))
+    bar = bar.fillet(2.5, [e for e in bar.edges() if abs(e.tangent_at(0.5).X) > 0.99])
+    return bar - C(x0 - 0.1, x1 + 0.1, pk.YC, pk.ZC, pk.ROD_D) - C(x0 - 0.1, x1 + 0.1, pk.YS, pk.ZC, pk.SCREW_D) \
+        - C(x0 - 0.1, x1 - THREAD_L, pk.YS, pk.ZC, pk.SCREW_BORE)
 
 
 def extra_parts() -> dict[str, Solid]:
@@ -253,7 +249,7 @@ def extra_parts() -> dict[str, Solid]:
     lx, ly = pk.LED_XY
     pipe = Z(lx, ly, pz1 + 0.75, top - 0.05, 2.0)
     c0 = 27.56 + pk.XS                                                                              # barrel rear end (on the stop ring)
-    pusher = C(c0 - 0.5, c0 + 0.3, pk.YC, pk.ZC, 8.5) + C(c0 - 2.0, c0 - 0.5, pk.YC, pk.ZC, 4.0) - C(c0 - 2.1, c0 - 0.5, pk.YC, pk.ZC, PRESS_D)   # 0.8 floor
+    pusher = C(c0 - 0.5, c0 + 0.3, pk.YC, pk.ZC, 8.5) + C(c0 - 2.0, c0 - 0.5, pk.YC, pk.ZC, 6.6) - C(c0 - 2.1, c0 - 0.5, pk.YC, pk.ZC, pk.ROD_D - 0.05)   # 0.8 floor; v2.6: d4 rod
     return {"yoke": yk, "button_plunger": plunger, "light_pipe": pipe, "pusher": pusher}   # pusher d8.5 passes the d8.9 stop ring
 
 
@@ -503,8 +499,8 @@ def skin_openings(halves: dict[str, Solid], depth: float = 0.35) -> list:
     inner = loft(depth, XJ).fuse(hd.place(hd.prism_inset(depth)))
     missing = (env - inner) - halves["bottom"] - halves["top"] - B((-5, XF + 5), (-5, 70), (SEAM - SEAM_BAND, SEAM + SEAM_BAND))
     r = HOLE_D / 2 + (CSK_D - HOLE_D) / 2 + 0.6
-    wanted = [("USB-C", (pk.USB_X - 6.0, pk.USB_X + 6.0), (35.0, 40.0), (pk.USB_Z - 3.5, pk.USB_Z + 3.5)),
-              ("sound slots", (54.0, 62.0), (23.5, 28.5), (-0.5, 1.5)),
+    wanted = [("USB-C", (pk.USB_X - 6.0, pk.USB_X + 6.0), (pk.BODY_FAR - 3.0, pk.BODY_FAR + 2.0), (pk.USB_Z - 3.5, pk.USB_Z + 3.5)),
+              ("sound slots", (pk.SOUNDER_XY[0] - 3.0, pk.SOUNDER_XY[0] + 3.0), (pk.SOUNDER_XY[1] - 2.5, pk.SOUNDER_XY[1] + 2.5), (-0.5, 1.5)),
               ("button", (pk.BUTTON_XY[0] - 3.5, pk.BUTTON_XY[0] + 3.5), (pk.BUTTON_XY[1] - 3.5, pk.BUTTON_XY[1] + 3.5), (17.0, 19.5)),
               ("light pipe", (pk.LED_XY[0] - 1.8, pk.LED_XY[0] + 1.8), (pk.LED_XY[1] - 1.8, pk.LED_XY[1] + 1.8), (17.0, 19.5)),
               ("lock face edge (lowered areas + rounded far edge of the tested face, under the adapter)", (XF - 2.5, XF + 0.1), (-1.0, 50.0), (-0.5, 19.5)),

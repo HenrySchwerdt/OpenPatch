@@ -22,7 +22,7 @@ LIGHT = float(next((a.split("=")[1] for a in sys.argv if a.startswith("--light="
 
 # form numbers shared with package.py (kept in sync by hand: package.py is the source)
 BUTTON_XY, LED_XY, USB_X, USB_Z = (46.5, 22.05), (39.0, 22.05), 42.0, 9.90   # v2.3: seam = FACE4 bore height 9.90
-TOP_BUTTON, TOP_LED, FAR_WALL_Y, SEAM_Z = 19.0, 19.0, 38.0, 9.90
+TOP_BUTTON, TOP_LED, FAR_WALL_Y, SEAM_Z = 19.0, 19.0, 40.45, 9.90
 
 COLORS = {
     "shell": ((0.86, 0.85, 0.82, 1), 0.42, 0.0), "base": ((0.055, 0.058, 0.064, 1), 0.5, 0.0),
@@ -33,6 +33,7 @@ COLORS = {
     "magnet": ((0.45, 0.46, 0.48, 1), 0.3, 1.0), "pcb": ((0.06, 0.30, 0.16, 1), 0.35, 0.0),
     "black": ((0.03, 0.03, 0.03, 1), 0.45, 0.0), "rubber": ((0.06, 0.06, 0.07, 1), 0.6, 0.0),
     "plastic_dark": ((0.12, 0.13, 0.14, 1), 0.45, 0.0), "cell": ((0.20, 0.32, 0.55, 1), 0.35, 0.3),
+    "insulator": ((0.85, 0.62, 0.20, 1), 0.5, 0.0),
     "led": ((1.0, 1.0, 1.0, 1), 0.2, 0.0),
 }
 
