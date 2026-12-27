@@ -1,7 +1,17 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-12-27 (cart A second design: in-line drive, branch claude/cart-a-inline)**.
+> It is updated on every push. Last updated: **2026-12-27 (cart A narrow study: long board, body 35 mm wide, branch claude/cart-a-narrow)**.
+
+## Cart A, narrow study (2026-12-27, branch `claude/cart-a-narrow`)
+Owner request: develop the in-line design into a really narrow pump, keep the older designs, smaller adapters may follow. Details and open
+points: `mechanical/cart_a_narrow/README.md`. **Package study only: no board, not built, not ordered.**
+- The board reaches back over the cell: body 35.0 mm wide (was 41.1). Head 49.6 (set by the adapter), length and height unchanged.
+- Same in-line drive and lock face. USB-C at the rear of the far side, radio at the head end, motor and cell connectors on the top side.
+- All 73 parts of `a_slim` fit by area (`board_budget.py`); nets and routing are not checked. The board must be placed and routed from scratch,
+  with the hardware interlock unchanged.
+- Needs an insulating sheet and foam between cell and board. No screw at the rear far corner. The 33 mm E-flite cell does not fit.
+- Body width (`pk.BODY_FAR`) and head outline are separate, so a smaller adapter later changes the head, not the body.
 
 ## Cart A, second design: in-line drive (2026-12-27, branch `claude/cart-a-inline`)
 Owner request: must not jam, simpler, not bigger. Details: `mechanical/cart_a_inline/README.md`. Not built, not ordered; forces are estimates.

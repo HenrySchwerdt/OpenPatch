@@ -26,6 +26,7 @@ FRONT_SEAT, SADDLE = (22.95, 23.9), (9.4, 11.0)  # motor front stop, motor rear 
 Y_DRIVE, CELL_Y, CELL_TOP = 23.6, ly.CELL_BAY[1], ly.CELL_BAY[2][1] + 0.1
 FAR_Y = CELL_Y[1] + 0.4
 PINION_HOLE = 4.8
+PREFIX = "inline"
 
 sh.SCREWS = (sh.SCREWS[0], ly.FAR_SCREW, *sh.SCREWS[2:])
 sh.MOVING, sh.FIXED = ("pusher",), ("button_plunger", "light_pipe")
@@ -162,10 +163,10 @@ def main() -> None:
                           "gaps": {f"{a}-{b}": round(P[a][0].distance_to(P[b][0]), 2) for a, b in PART_GAPS}}, indent=1))
         return
     sh.OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copy(pk.MECH / "out" / pk.OUT.name.replace("inline", "v2") / "adapter.stl", pk.OUT / "adapter.stl")
+    shutil.copy(pk.MECH / "out" / ("cart_a_v2_mjf" if pk.MJF else "cart_a_v2") / "adapter.stl", pk.OUT / "adapter.stl")
     use_cache()
     plain = sh.screw_cuts
-    sh.screw_cuts = screw_cuts
+    sh.screw_cuts = screw_cuts                              # (module global: cart_a_narrow replaces it)
     parts = sh.build()
     sh.screw_cuts = plain                                   # the checks use the plain screw holes
     chk = sh.check(parts) | {"parts_" + k: v for k, v in part_collisions().items()}
@@ -174,7 +175,7 @@ def main() -> None:
     for k, s in parts.items():
         mesh[k] = sh.export_closed(s, sh.OUT / f"placed_{k}.stl")
         info[k] = {"volume_cm3": round(s.volume / 1000, 2), "valid": s.is_valid, "solids": len(s.solids())}
-        step = sh.OUT / f"inline_{k}.step"
+        step = sh.OUT / f"{PREFIX}_{k}.step"
         export_step(s, str(step))
         if k in ("bottom", "top"):
             mesh[k]["solidcraft"] = sh.solidcraft_import(step)
