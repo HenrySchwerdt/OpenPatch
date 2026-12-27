@@ -72,6 +72,7 @@ COUPON_X = 64.0                     # test coupon: lock face zone + 1.3 mm of bo
 Z_COMP = 0.0 if pk.MJF else 0.15    # the slicer's Z_ADJUST -0.15 prints every half 0.15 low: the FDM print STLs are stretched by it
 PRESS_D = 2.0 if pk.MJF else 1.95   # stem press holes (MJF holes come out about 0.1 small)
 PIN_HOLE_D = 2.45 if pk.MJF else 2.3
+MOVING, FIXED = ("yoke", "pusher"), ("button_plunger", "light_pipe")   # extra parts that travel with the stopper / stay (cart_a_inline has no yoke)
 T = 1.6                             # rib / wall thickness of inner structure
 BUTTON_DIMPLE = 0.5                 # finger dimple d5.6 round the d3 button pin (pin top flush with the top face, 0.5 above the dimple floor)
 WIRE_Y, WIRE_Z = (34.0, 37.5), (1.0, 5.2)   # motor leads run along the floor to the connector under the board (no soldering)
@@ -370,14 +371,13 @@ def check(parts: dict[str, Solid]) -> dict:
     import head as hd
     res = {}
     halves = {k: parts[k] for k in ("bottom", "top")}
-    extras = {k: parts[k] for k in ("yoke", "button_plunger", "light_pipe", "pusher")}
+    extras = {k: parts[k] for k in MOVING + FIXED}
     for state in ("full", "empty"):
-        P = {k: v[0] for k, v in pk.parts(state).items() if not k.startswith("ko_") and k not in ("yoke", "pusher")}
+        P = {k: v[0] for k, v in pk.parts(state).items() if not k.startswith("ko_") and k not in MOVING}
         dx = pk.STROKE if state == "empty" else 0.0
-        P["yoke"] = Pos(dx, 0, 0) * extras["yoke"]
-        P["pusher"] = Pos(dx, 0, 0) * extras["pusher"]
+        P |= {k: Pos(dx, 0, 0) * extras[k] for k in MOVING}
         if state == "full":
-            P |= {k: extras[k] for k in ("button_plunger", "light_pipe")}
+            P |= {k: extras[k] for k in FIXED}
             P |= {f"screw{i}": sc for i, sc in enumerate(screw_solids())}
         hits = []
         for hn, hs in halves.items():

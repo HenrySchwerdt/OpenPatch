@@ -1,7 +1,17 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-12-26 (cart A v2.6: slim board routed, narrow housing that continues the head)**.
+> It is updated on every push. Last updated: **2026-12-27 (cart A second design: in-line drive, branch claude/cart-a-inline)**.
+
+## Cart A, second design: in-line drive (2026-12-27, branch `claude/cart-a-inline`)
+Owner request: must not jam, simpler, not bigger. Details: `mechanical/cart_a_inline/README.md`. Not built, not ordered; forces are estimates.
+- The M2.5 rod runs on the cartridge axis and is held against turning by two flats. The gear is the nut and pushes on one ball bearing (F3-8M).
+  4 drive parts instead of 7, no CNC yoke, same outer form and stroke as v2.6. The cell lies on the floor, 3.2 mm from the pinion (was 0.69).
+- **Correction to the v2.6 thrust figure:** the 1.49 left out the washer under the gear and the side force of the offset rod. With both, the
+  yoke drive reaches about 0.97 (greased, PTFE washer) to 1.42 (greased, ball bearing) of the 18.1 N needed: **below the 1.5 gate**. The
+  in-line drive reaches 1.89 greased and 1.24 dry, so grease is required (`cart_a_inline/drive.py`).
+- **The routed `a_slim` board does not fit it yet:** it needs a 4.5 x 5 mm corner with the TMAG5273 moved onto it, and an angle correction.
+- Hold: no yoke, no nylon housing and no board order until the owner has chosen a design and the stopper force is measured.
 
 ## Cart A v2.6: slim board, narrow housing, new drive (2026-12-26)
 Nothing is ordered, nothing is built. All strength numbers are calculated estimates.

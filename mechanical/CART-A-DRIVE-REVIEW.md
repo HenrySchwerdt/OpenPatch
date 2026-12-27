@@ -33,6 +33,9 @@ Finite element results (Claude 3D Builds, target factor 2): yoke 6.0 running / 3
 Smallest gaps in the model: yoke to top half 0.18, to bottom half 0.29, screw to its pocket 0.05 (it is a bearing there, check that it
 turns), pusher to glass 0.37, yoke to gear at EMPTY 1.6.
 
+**Correction (2026-12-27):** every thrust margin on this page leaves out the washer under the gear and the side force of the offset rod. With both,
+this drive reaches 0.97 (greased, PTFE washer) to 1.42 (greased, ball bearing), below the 1.5 gate. See `cart_a_inline/README.md` and `drive.py`.
+
 **Open points**
 - **Thrust margin 1.49 is just below the project's 1.5 gate** (friction 0.15 assumed). Greasing the thread helps; measure the stopper
   force first, the 8 N seal force is itself an estimate. The gate was not changed.
