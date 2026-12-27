@@ -1,15 +1,18 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-12-27 (cart A narrow study: long board, body 35 mm wide, branch claude/cart-a-narrow)**.
+> It is updated on every push. Last updated: **2026-12-27 (cart A narrow board routed, branch claude/cart-a-narrow)**.
 
 ## Cart A, narrow study (2026-12-27, branch `claude/cart-a-narrow`)
 Owner request: develop the in-line design into a really narrow pump, keep the older designs, smaller adapters may follow. Details and open
-points: `mechanical/cart_a_narrow/README.md`. **Package study only: no board, not built, not ordered.**
+points: `mechanical/cart_a_narrow/README.md`. **Board routed on paper, not built, not ordered, not reviewed.**
 - The board reaches back over the cell: body 35.0 mm wide (was 41.1). Head 49.6 (set by the adapter), length and height unchanged.
 - Same in-line drive and lock face. USB-C at the rear of the far side, radio at the head end, motor and cell connectors on the top side.
-- All 73 parts of `a_slim` fit by area (`board_budget.py`); nets and routing are not checked. The board must be placed and routed from scratch,
-  with the hardware interlock unchanged.
+- **Board** `electronics/v010/cart/a_narrow/` (README, PINMAP-A): all 73 parts placed, 6 layers, DRC 0 errors, 0 unconnected, net list check OK,
+  same circuit and hardware interlock as `a_slim`. New module pin map: `a_slim` firmware must not run on it. Smooth 45 degree edge to the lock
+  switch instead of steps. JLC package, independent review and firmware are open.
+- The scripts in `cart/a` and `cart/a_slim` that read the housing interface file currently stop with `KeyError: 'x'` (its format changed).
+  The committed boards are not affected; `a_narrow` does not use that file.
 - Needs an insulating sheet and foam between cell and board. No screw at the rear far corner. The 33 mm E-flite cell does not fit.
 - Body width (`pk.BODY_FAR`) and head outline are separate, so a smaller adapter later changes the head, not the body.
 

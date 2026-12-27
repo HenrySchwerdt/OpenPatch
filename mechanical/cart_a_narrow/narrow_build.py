@@ -53,7 +53,7 @@ def top_features() -> tuple[list[Solid], list[Solid]]:
     x1 = pk.BOARD["x"][1]
     f = [B((33.4, 62.0), (18.55, 20.1), (z1, cz)), sh.wedge_x((33.4, 62.0), 18.55, 20.1, cz),
          B((x1 + 0.1, x1 + 1.2), (18.55, 22.0), (sh.SEAM, z1 + 0.46))]
-    for xr in ((17.6, 19.6), (33.6, 35.0), (48.2, 53.9)):
+    for xr in ((17.6, 19.6), (33.6, 35.0), (46.6, 50.2)):
         f += [B(xr, (FE - 1.0, 60.0), (z1, cz)), sh.wedge_x(xr, FE + 0.6, FE - 1.0, cz), B(xr, (FE + 0.6, 60.0), (cz, cz + 1.6))]
     (bx, by), (lx, ly_) = pk.BUTTON_XY, pk.LED_XY
     f += [pk.cyl_z(bx, by, 14.5 + sh.DZ, 25.0, 7.0), pk.cyl_z(lx, ly_, 13.0 + sh.DZ, 25.0, 4.2)]

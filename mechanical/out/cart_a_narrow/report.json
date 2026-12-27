@@ -12,7 +12,7 @@
    "solids": 1
   },
   "top": {
-   "volume_cm3": 8.18,
+   "volume_cm3": 8.13,
    "valid": true,
    "solids": 1
   },
@@ -39,12 +39,12 @@
   "gear-motor": 9.3,
   "gear-gearhead": 1.2,
   "gear-cartridge_glass": 2.46,
-  "gear-board": 2.76,
+  "gear-board": 2.79,
   "pinion-bottom": 0.2,
   "pinion-top": 0.2,
   "pinion-board": 0.9,
   "pinion-cell": 2.37,
-  "pinion-tmag": 1.1,
+  "pinion-tmag": 0.95,
   "bearing-gearhead": 0.8,
   "cell-bottom": 0.1,
   "cell-top": 4.3,

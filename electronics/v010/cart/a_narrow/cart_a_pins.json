@@ -1,0 +1,117 @@
+{
+ "AENBL": {
+  "pad": "31",
+  "nrf": "P0.13",
+  "wide_a_nrf": "P0.26"
+ },
+ "APHASE": {
+  "pad": "37",
+  "nrf": "P0.19",
+  "wide_a_nrf": "P0.29"
+ },
+ "ARM_CLK": {
+  "pad": "38",
+  "nrf": "P0.20",
+  "wide_a_nrf": "P0.16"
+ },
+ "BENBL": {
+  "pad": "27",
+  "nrf": "P0.11",
+  "wide_a_nrf": "P0.08"
+ },
+ "BPHASE": {
+  "pad": "60",
+  "nrf": "P1.04",
+  "wide_a_nrf": "P0.12"
+ },
+ "BTN_N": {
+  "pad": "19",
+  "nrf": "P0.03",
+  "wide_a_nrf": "P0.30"
+ },
+ "BUZ_A": {
+  "pad": "63",
+  "nrf": "P1.14",
+  "wide_a_nrf": "P0.06"
+ },
+ "CHG_STAT": {
+  "pad": "64",
+  "nrf": "P1.15",
+  "wide_a_nrf": "P0.05"
+ },
+ "DOCK_N": {
+  "pad": "32",
+  "nrf": "P0.14",
+  "wide_a_nrf": "P0.31"
+ },
+ "I2C_SCL": {
+  "pad": "21",
+  "nrf": "P0.05",
+  "wide_a_nrf": "P0.19"
+ },
+ "I2C_SDA": {
+  "pad": "23",
+  "nrf": "P0.07",
+  "wide_a_nrf": "P0.25"
+ },
+ "LATCH_Q": {
+  "pad": "11",
+  "nrf": "P0.30",
+  "wide_a_nrf": "P0.27"
+ },
+ "LED_B": {
+  "pad": "15",
+  "nrf": "P0.02",
+  "wide_a_nrf": "P0.03"
+ },
+ "LED_G": {
+  "pad": "61",
+  "nrf": "P1.12",
+  "wide_a_nrf": "P1.09"
+ },
+ "LED_R": {
+  "pad": "62",
+  "nrf": "P1.13",
+  "wide_a_nrf": "P0.07"
+ },
+ "MCU_EN": {
+  "pad": "28",
+  "nrf": "P0.12",
+  "wide_a_nrf": "P1.12"
+ },
+ "MOT_FWD": {
+  "pad": "33",
+  "nrf": "P0.15",
+  "wide_a_nrf": "P0.15"
+ },
+ "OC_OK": {
+  "pad": "49",
+  "nrf": "P1.06",
+  "wide_a_nrf": "P0.28"
+ },
+ "SUP_BOOT0": {
+  "pad": "48",
+  "nrf": "P1.05",
+  "wide_a_nrf": "P0.02"
+ },
+ "SUP_NRST": {
+  "pad": "41",
+  "nrf": "P0.23",
+  "wide_a_nrf": "P0.11"
+ },
+ "SUP_OK": {
+  "pad": "56",
+  "nrf": "P1.00",
+  "wide_a_nrf": "P1.08"
+ },
+ "SUP_RXD": {
+  "pad": "42",
+  "nrf": "P0.24",
+  "wide_a_nrf": "P1.00"
+ },
+ "SUP_TXD": {
+  "pad": "40",
+  "nrf": "P0.22",
+  "wide_a_nrf": "P1.02"
+ }
+}
