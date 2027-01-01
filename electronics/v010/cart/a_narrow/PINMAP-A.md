@@ -16,7 +16,7 @@ and PHASE 1 + ENABLE 1 would brake it.
 | 27 | P0.11 | `BENBL` | out: U7B DRV8837 IN2: NOT BPHASE while coil B is driven; both 0 = coast; both 1 = brake | P0.08 |
 | 28 | P0.12 | `MCU_EN` | out: hardware leg of the motor enable (AND3 U36), 100 k pull-down | P1.12 |
 | 31 | P0.13 | `AENBL` | out: U7A DRV8837 IN2: NOT APHASE while coil A is driven; both 0 = coast; both 1 = brake | P0.26 |
-| 32 | P0.14 | `DOCK_N` | in: adapter-lock detector switch SW2 via RLK, LOW = adapter locked (100 k pull-up RDK, 100 nF CLK to 3V3) | P0.31 |
+| 32 | P0.14 | `DOCK_N` | in: adapter-lock detector switch SW2 via RLK, LOW = adapter locked (39 k pull-up RDK, 100 nF CLK to 3V3) | P0.31 |
 | 33 | P0.15 | `MOT_FWD` | out: forward intent, HIGH = forward (pull-up: reset default = forward = blocked when not locked) | P0.15 |
 | 37 | P0.19 | `APHASE` | out: U7A DRV8837 IN1 = coil direction, also supervisor input (PA1) | P0.29 |
 | 38 | P0.20 | `ARM_CLK` | out: rising edge sets the latch and arms the supervisor, 100 k pull-down | P0.16 |

@@ -3,7 +3,8 @@
 # Narrow cart A board (2026-12-27)
 
 Long, narrow board for the 35 mm wide body (`mechanical/cart_a_narrow`). Same circuit and parts as `../a_slim`, new outline, placement, module
-pin map and routing. **Not ordered, not built. Nobody independent has reviewed the schematic.**
+pin map and routing. **Not ordered, not built.** The wide board's
+schematic was reviewed (`../a/README.md`, 2026-11-28); this board and its changes were not.
 
 | | `../a_slim` | **narrow** |
 |---|---|---|
@@ -29,10 +30,19 @@ Unchanged from `../a_slim`: motor supply only with MCU enable AND watchdog latch
 `../../INTERLOCK.md`. The net list differs from `a_slim` only in which module pad carries which signal (`pin_assign.json`), so **firmware for
 `a_slim` must not run on this board**.
 
+## Lock switch (2027-01-01)
+Two findings of the 2026-11-28 review are closed here, without moving a part or a track:
+- **Stroke (HIGH):** solved in the housing with a 3 mm ball and pin, margins now 0.40 / 0.30 mm (`mechanical/cart_a_narrow/README.md`). The
+  values are calculated, not measured.
+- **Contact current:** 30 uA was below the switch's minimum of 50. RDK is now 39 k (C25783) and RLK 3.9 k (C51721): 77 uA, closed level still 0.3 V.
+
+Still open from that review: the XOR gate U33 has no Schmitt input but gets slow edges (now about 0.4 and 4 ms), and the other MEDIUM / LOW points.
+**Bring-up gate:** with the adapter off `DOCK_N` must read high and the forward direction must stay dead, on every unit, before anything else.
+
 ## Routing and checks (2026-12-27)
 6 layers: signals on F, In2, In3, In4 and B, ground on In1 and in every free area, a 3V3 area on In4. 73 parts, 157 vias.
 - KiCad DRC with all track errors: **0 errors, 0 unconnected**. Net list check: board == `netlist_cart_a.json` (73 parts).
-- Net list against `a_slim`: same parts, same connections, only 23 module pads carry another signal.
+- Net list against `a_slim`: same parts, same connections, only 23 module pads carry another signal, and RDK / RLK have new values.
 - Supply tracks 0.3 mm, motor coils 0.2 mm, signals 0.1 mm.
 - Warnings left, all looked at: 12 close courtyards (the housing's part boxes do not collide), silkscreen near pads or edges, and two vias in
   the J2 pads that the DRC calls dangling but the router tool kept because they carry a connection.

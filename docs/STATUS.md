@@ -1,7 +1,7 @@
 # Project status & handover
 
 > This file is the **entry point for every new session** (another machine, another Claude subscription, another person).
-> It is updated on every push. Last updated: **2026-12-27 (cart A narrow board routed, branch claude/cart-a-narrow)**.
+> It is updated on every push. Last updated: **2027-01-01 (cart A narrow: longer lock switch stroke, wire guides, branch claude/cart-a-narrow)**.
 
 ## Cart A, narrow study (2026-12-27, branch `claude/cart-a-narrow`)
 Owner request: develop the in-line design into a really narrow pump, keep the older designs, smaller adapters may follow. Details and open
@@ -11,6 +11,10 @@ points: `mechanical/cart_a_narrow/README.md`. **Board routed on paper, not built
 - **Board** `electronics/v010/cart/a_narrow/` (README, PINMAP-A): all 73 parts placed, 6 layers, DRC 0 errors, 0 unconnected, net list check OK,
   same circuit and hardware interlock as `a_slim`. New module pin map: `a_slim` firmware must not run on it. Smooth 45 degree edge to the lock
   switch instead of steps. JLC package, independent review and firmware are open.
+- **Lock detector (2027-01-01):** the known HIGH finding (margins 0.17 / 0.20 mm) was still in this design. Now a 3 mm ball and pin, stroke 0.70,
+  margins 0.40 / 0.30 (calculated). RDK / RLK 39 k / 3.9 k for enough contact current. Board layout unchanged. The older designs keep the
+  finding. The signal comes 12 to 20 degrees before the end of the turn; firmware must require off-then-on at every cartridge change.
+- **Wires (2027-01-01):** guided by a slot, a post and a rib in the lid. The motor plug's height is still an estimate.
 - The scripts in `cart/a` and `cart/a_slim` that read the housing interface file currently stop with `KeyError: 'x'` (its format changed).
   The committed boards are not affected; `a_narrow` does not use that file.
 - Needs an insulating sheet and foam between cell and board. No screw at the rear far corner. The 33 mm E-flite cell does not fit.

@@ -7,12 +7,12 @@
  "stroke_mm": 22.66,
  "parts": {
   "bottom": {
-   "volume_cm3": 9.51,
+   "volume_cm3": 9.54,
    "valid": true,
    "solids": 1
   },
   "top": {
-   "volume_cm3": 8.13,
+   "volume_cm3": 8.18,
    "valid": true,
    "solids": 1
   },

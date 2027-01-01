@@ -27,8 +27,19 @@ U1_FIXED = {**{str(n): "GND" for n in GND_PINS}, "17": "3V3", "65": "VBAT", "66"
 QFN_TO_TSSOP = {str(q): str((q + 1) % 20 + 1) for q in range(1, 21)}
 
 
+# Narrow board only (a_slim is routed and frozen): the switch contact carried 30 uA, its data sheet asks for at least 50. Same footprints and the
+# same ratio (closed = 0.3 V), now 77 uA at 3.3 V.
+NARROW = os.path.basename(HERE) == "a_narrow"
+SWITCH_R = {"RLK": ("3.9k", "C51721", "0402WGF3901TCE", "series resistor switch -> DOCK_N: with RDK 39 k the closed switch gives 0.3 V (AUP VIL 0.9 V) "
+                    "and 77 uA through the contact (minimum 50); open RLK reads not locked"),
+            "RDK": ("39k", "C25783", "0402WGF3902TCE", "pull-up on the lock switch: an open switch or joint reads not locked = forward blocked")}
+
+
 def change(p: dict) -> dict:
     ref = p["ref"]
+    if NARROW and ref in SWITCH_R:
+        value, lcsc, mpn, note = SWITCH_R[ref]
+        return {**p, "value": value, "lcsc": lcsc, "mpn": mpn, "note": note}
     if ref == "U1":
         return {**p, "value": "BMD-340-A-R nRF52840 module", "fp": ["CARTA", "BMD340"], "pins": dict(U1_FIXED), "lcsc": "C5456944",
                 "mpn": "BMD-340-A-R", "side": "B",

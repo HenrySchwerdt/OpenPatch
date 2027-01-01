@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "cart_a_inline"))
 import layout as ly  # noqa: E402
 import package as pk  # noqa: E402
+import lock_ball as lb  # noqa: E402
 
 B = pk.box
 bg_path = pk.MECH.parent / "electronics" / "v010" / "cart" / "a_narrow" / "cartgeom_a.py"
@@ -66,8 +67,26 @@ def parts(state: str = "full") -> dict:
             small[q["side"]].append(B(q["x"], q["y"], (z1, z1 + q["h"]) if q["side"] == "F" else (z0 - q["h"], z0)))
     P["parts_top"], P["parts_bottom"] = (Compound(small["F"]), "black", False), (Compound(small["B"]), "black", False)
     P["cell_sheet"] = (B((5.0, 34.6), (24.3, 31.0), SHEET_Z), "insulator", False)
-    return P
+    return P | lb.parts() | wire_room()
+
+
+def wire_room() -> dict:
+    """Room for the wires, drawn as boxes so that every collision check covers them. Motor: 4 wires as 1.6 x 1.6, cell: 2 wires as 2 x 1."""
+    motor = [B((1.8, 6.0), (20.2, 21.7), (11.7, 13.3)), B((1.8, 3.4), (20.2, 24.9), (11.7, 13.3)),            # behind the guide post
+             B((1.8, 17.7), (23.3, 24.9), (11.7, 13.3)), B((16.1, 17.7), (23.3, 24.9), (11.7, 17.9)),         # lane beside the motor, up to the plug
+             B((16.1, 17.7), (23.3, 27.2), (16.9, 17.9)), B((16.1, 27.5), (25.2, 27.2), (16.9, 17.9))]         # flat over the plug
+    cell = [B((1.9, 2.9), (22.9, 24.9), (5.7, 11.5)), B((1.9, 6.0), (23.2, 25.2), (10.5, 11.5)), B((6.0, 18.0), (23.2, 25.2), (10.5, 11.5)),
+            B((16.1, 18.1), (23.2, 31.1), (10.5, 11.5)), B((16.1, 18.1), (29.1, 31.1), (10.5, 12.9)), B((16.1, 30.2), (29.1, 31.1), (11.9, 12.9)),
+            B((29.2, 30.2), (25.5, 31.1), (11.9, 12.9))]
+    return {"leads_motor": (_fuse(motor), "wire_motor", False), "leads_cell": (_fuse(cell), "wire_cell", False)}
+
+
+pk.IN_PORT = pk.IN_PORT | {"leads_motor": 0.25}    # the roof is 0.35 thinner over the motor plug (narrow_build.PLUG_ROOF)
+
+
+def _fuse(solids: list[Solid]) -> Solid:
+    return solids[0].fuse(*solids[1:])
 
 
 pk.parts = parts
-pk.EXCLUDE = pk.EXCLUDE | {frozenset(p) for p in (("board", "radio"), ("board", "j2_motor"), ("board", "j3_cell"), ("board", "parts_top"), ("board", "parts_bottom"), ("board", "tmag"))}
+pk.EXCLUDE = pk.EXCLUDE | {frozenset(p) for p in (("board", "radio"), ("board", "j2_motor"), ("board", "j3_cell"), ("board", "parts_top"), ("board", "parts_bottom"), ("board", "tmag"), ("lock_ball", "lock_pin"))}

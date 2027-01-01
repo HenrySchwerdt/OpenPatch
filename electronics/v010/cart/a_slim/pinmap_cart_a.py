@@ -23,6 +23,9 @@ FIXED = [("39", "P0.18", "NRST", "reset (UICR PSELRESET), TPL5010 RSTn"), ("20",
          ("68/67/66", "D+ / D- / VBUS", "USB_DP / USB_DM / VBUS_P", "USB (DFU, charging)"), ("44/43", "SWDIO / SWCLK", "SWDIO / SWDCLK", "pogo pads (bottom)"),
          ("65", "VCCH", "VBAT", "the cell through F1 and the reverse-polarity P-FET Q1"), ("17", "VCC", "3V3", "output of REG0 (UICR REGOUT0 = 3.3 V once)")]
 
+if NARROW:
+    USE = {**USE, "DOCK_N": USE["DOCK_N"].replace("100 k pull-up RDK", "39 k pull-up RDK")}
+
 
 def main() -> None:
     pa = {s: int(p) for s, p in json.load(open(os.path.join(HERE, "pin_assign.json"))).items()}
