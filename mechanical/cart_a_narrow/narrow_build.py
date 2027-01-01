@@ -17,6 +17,7 @@ Y_LEDGE, Y_WALL = 24.0, 22.9       # drive walls: ledge under the board's tail, 
 FE, z0, z1, cz = sh.FE, sh.pz0, sh.pz1, sh.CLAMP_Z
 FAR_LEDGES = ((17.6, 19.6), (33.0, 34.8), (41.0, 43.0))
 ib.PREFIX = "narrow"
+sh.EXCLUDE = sh.EXCLUDE - {("bottom", "board"), ("top", "board")}      # contact has no volume, so any overlap of board and housing is a fault
 PLUG_ROOM, PLUG_ROOF = ((15.9, 29.6), (23.1, 29.6)), 0.85       # thinner roof over the motor plug: room for the wires' bend
 
 sh.SCREWS = (sh.SCREWS[0], nl.REAR_SCREW, *sh.SCREWS[2:], nl.MID_SCREW)
@@ -40,7 +41,14 @@ def common_features() -> tuple[list[Solid], list[Solid]]:
     add = [s for s in add if not (s.bounding_box().min.Y > 30.0 and s.bounding_box().max.X < 29.0 and s.bounding_box().max.Y > 59.0)]
     # slot for the board's tail, inside the skin only; the top half's walls clamp the board
     cut.append(B((1.0, 28.6), (Y_WALL, 60.0), (z0, z1)) & sh.loft(pk.WALL + 0.05, pk.X_JOINT))
-    return add, cut
+    return add, cut + board_corner_room()
+
+
+def board_corner_room() -> list[Solid]:
+    """Air round the two rounded corners of the board's sensor tongue, in the board's own thickness only: ledge and clamp stay."""
+    pts = [(33.3, 17.85), (33.6, 17.85), (35.0, 19.25), (35.0, 19.5), (33.3, 19.5)]
+    slant = Solid.extrude(Face(Wire.make_polygon([Vector(x, y, z0) for x, y in pts], close=True)), Vector(0, 0, z1 - z0))
+    return [slant, B((28.2, 28.7), (22.5, 22.95), (z0, z1))]
 
 
 def bottom_features() -> list[Solid]:

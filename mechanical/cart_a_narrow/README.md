@@ -76,6 +76,10 @@ cell; lay the wires behind the post and into the lane; lid. Look into the lane f
 ## Checks (2027-01-01)
 `narrow_build.py`: pass. No collisions with a full or empty cartridge, one closed solid per half, no openings in the skin other than the planned
 ones (USB, button, light pipe, screws, three 5 x 0.7 mm sounder slots in the floor). Smallest gaps: pinion to cell 2.4, motor to cell 1.5 mm.
+Found on 2027-01-01 by a second CAD program: the rounded corner of the board's sensor tongue (x 33.4 to 34.9, y 18.15 to 19.3) stood 0.31 mm3
+deep in the wall of each half, so the board would not have fitted. Cause: the check skipped board against housing below 0.5 mm3. The corner now
+has 0.2 mm air, and any overlap of board and housing stops the build (checked: the old halves fail this rule, the new ones pass).
+Halves exported before this fix must not be printed.
 The first run found the board slot cutting through the outer wall beside the USB port; it now stays inside the skin.
 
 ## Files
