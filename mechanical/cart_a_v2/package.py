@@ -442,6 +442,9 @@ INTO_WALL = {"screw": 0.85}     # rear end in a pocket of the rear wall (v1 scre
 IN_PORT = {"usb_c": 0.6}        # its front reaches this far into the wall, inside the USB opening (0.25 play round it, checked in shells.py)
 
 
+REAR_IN = WALL                # inner side of the rear wall (cart_a_gluestick moves it back)
+
+
 def fit_check(name: str, solid: Solid) -> dict:
     pts = []
     for e in solid.edges():                                # extremes of primitives lie on their edges
@@ -454,10 +457,10 @@ def fit_check(name: str, solid: Solid) -> dict:
         x, y, z = v.X, v.Y, v.Z
         if x >= X_JOINT - GAP:
             continue                       # inside the head (checked by make_face / v1 cart_check)
-        if x < WALL and x < INTO_WALL.get(name, WALL) - 1e-6:
+        if x < REAR_IN and x < INTO_WALL.get(name, REAR_IN) - 1e-6:
             bad += 1
             continue
-        if x < WALL:
+        if x < REAR_IN:
             continue
         if not inside(inner_poly(x, -IN_PORT[name] if name in IN_PORT else CLR), y, z):
             bad += 1

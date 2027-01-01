@@ -17,8 +17,10 @@ points: `mechanical/cart_a_narrow/README.md`. **Board routed on paper, not built
 - **Wires (2027-01-01):** guided by a slot, a post and a rib in the lid. The motor plug's height is still an estimate.
 - **Board fit (2027-01-01):** one board corner stood in the housing wall (0.31 mm3 per half) and the check had skipped it. Fixed, check tightened,
   full build passes. Do not print halves exported before this fix.
-- **Glue-stick drive, package study (2027-01-01, `mechanical/cart_a_gluestick`):** the screw turns, a bought M2 nut sits in a printed sleeve. No thread
-  cutting, no filing. 78.0 mm long (+6.1), calculated thrust 40.9 N greased. Parts pass the collision check; housing and board are not drawn yet.
+- **Glue-stick drive (2027-01-01, `mechanical/cart_a_gluestick`, board `electronics/v010/cart/a_gluestick`):** the screw turns, a bought M2 nut sits in
+  a printed sleeve. No thread cutting, no filing. 78.0 mm long (+6.1), calculated thrust 40.9 N greased. Housing and board are drawn and pass their
+  checks; not built, not ordered. The narrow in-line design stays. **Gate:** the motor is turned round, so the firmware's step order must be reversed and
+  the real direction checked on every unit before water or a cartridge goes in.
 - **Safety review of the model (2027-01-01):** added a wall between gears and cell bay, a rear opening with a cable-tie stop for bench supply
   leads, and WATER ONLY / NEVER ON A PERSON on both halves. Open: cell leads and protection circuit, lock signal comes early, stuck lock switch.
 - The scripts in `cart/a` and `cart/a_slim` that read the housing interface file currently stop with `KeyError: 'x'` (its format changed).

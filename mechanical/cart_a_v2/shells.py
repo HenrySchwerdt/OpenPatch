@@ -131,6 +131,7 @@ def fuse(solids: list[Solid]) -> Solid:
 B, C, Z = pk.box, pk.cyl_x, pk.cyl_z
 BIG = (-1.0, 60.0)
 UP = (-1.0, 25.0)
+REAR_X = -5.0                       # everything of the pump lies in front of this x (cart_a_gluestick: longer at the rear)
 
 
 def common_features() -> tuple[list[Solid], list[Solid]]:
@@ -329,8 +330,8 @@ def build() -> dict[str, Solid]:
     rim, tongue, groove = tongue_groove(cavity)
     common = common + rim
     log("shell + lock face zone + common structure + rim", t0)
-    below = B((-5, 90), (-5, 70), (-5, SEAM))
-    above = B((-5, 90), (-5, 70), (SEAM, 30))
+    below = B((REAR_X, 90), (-5, 70), (-5, SEAM))
+    above = B((REAR_X, 90), (-5, 70), (SEAM, 30))
     tf, tcut = top_features()
     sb, st = screw_cuts()
     pb, pt = pins()
@@ -495,9 +496,9 @@ def skin_openings(halves: dict[str, Solid], depth: float = 0.35) -> list:
     # the layer starts 0.02 under the surface: with the outer faces coincident with the halves' skin, OpenCascade returned no result
     # for the v2.3 MJF bottom (skin & bottom = None, so the whole skin came out 'missing'); 0.02 cannot hide a real opening
     top = 0.02
-    env = loft(top, XJ).fuse(hd.place(hd.prism_inset(top))) & B((-5, XF - top), (-5, 70), (-5, 30))
+    env = loft(top, XJ).fuse(hd.place(hd.prism_inset(top))) & B((REAR_X, XF - top), (-5, 70), (-5, 30))
     inner = loft(depth, XJ).fuse(hd.place(hd.prism_inset(depth)))
-    missing = (env - inner) - halves["bottom"] - halves["top"] - B((-5, XF + 5), (-5, 70), (SEAM - SEAM_BAND, SEAM + SEAM_BAND))
+    missing = (env - inner) - halves["bottom"] - halves["top"] - B((REAR_X, XF + 5), (-5, 70), (SEAM - SEAM_BAND, SEAM + SEAM_BAND))
     r = HOLE_D / 2 + (CSK_D - HOLE_D) / 2 + 0.6
     wanted = [("USB-C", (pk.USB_X - 6.0, pk.USB_X + 6.0), (pk.BODY_FAR - 3.0, pk.BODY_FAR + 2.0), (pk.USB_Z - 3.5, pk.USB_Z + 3.5)),
               ("sound slots", (pk.SOUNDER_XY[0] - 3.0, pk.SOUNDER_XY[0] + 3.0), (pk.SOUNDER_XY[1] - 2.5, pk.SOUNDER_XY[1] + 2.5), (-0.5, 1.5)),

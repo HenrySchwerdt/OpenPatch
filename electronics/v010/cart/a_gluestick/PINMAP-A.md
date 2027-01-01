@@ -1,0 +1,1 @@
+../a_narrow/PINMAP-A.md

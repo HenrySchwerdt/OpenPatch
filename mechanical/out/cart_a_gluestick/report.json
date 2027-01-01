@@ -1,0 +1,107 @@
+{
+ "size_mm": [
+  77.96,
+  49.63,
+  19.0
+ ],
+ "stroke_mm": 22.66,
+ "parts": {
+  "bottom": {
+   "volume_cm3": 10.2,
+   "valid": true,
+   "solids": 1
+  },
+  "top": {
+   "volume_cm3": 8.52,
+   "valid": true,
+   "solids": 1
+  },
+  "button_plunger": {
+   "volume_cm3": 0.06,
+   "valid": true,
+   "solids": 1
+  },
+  "light_pipe": {
+   "volume_cm3": 0.02,
+   "valid": true,
+   "solids": 1
+  },
+  "sleeve": {
+   "volume_cm3": 1.06,
+   "valid": true,
+   "solids": 1
+  }
+ },
+ "gaps_mm": {
+  "gear-bottom": 0.76,
+  "gear-top": 0.76,
+  "gear-cell": 4.03,
+  "gear-gearhead": 1.2,
+  "pinion-bottom": 0.2,
+  "pinion-top": 0.2,
+  "pinion-board": 0.43,
+  "pinion-cell": 2.73,
+  "sleeve-bottom": 0.15,
+  "sleeve-top": 0.15,
+  "sleeve-motor": 1.0,
+  "cell-bottom": 0.0,
+  "cell-top": 4.3,
+  "nut_front-bottom": 1.81,
+  "nut_rear-bottom": 0.45,
+  "motor-bottom": 0.1,
+  "motor-top": 0.1,
+  "magnet-bottom": 0.48,
+  "magnet-board": 1.53
+ },
+ "check": {
+  "full": [],
+  "empty": [],
+  "closed_halves": [],
+  "adapter": [],
+  "seamless_joint": [],
+  "skin_openings": [],
+  "zone_holes": [],
+  "sleeve_way": [],
+  "parts_full": [],
+  "parts_empty": [],
+  "outside": []
+ },
+ "mesh": {
+  "bottom": {
+   "open_edges": 0,
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 2971,
+   "solidcraft": ""
+  },
+  "top": {
+   "open_edges": 0,
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 3947,
+   "solidcraft": ""
+  },
+  "button_plunger": {
+   "open_edges": 0,
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 0,
+   "solidcraft": ""
+  },
+  "light_pipe": {
+   "open_edges": 0,
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 0,
+   "solidcraft": ""
+  },
+  "sleeve": {
+   "open_edges": 0,
+   "tolerance": 0.01,
+   "angular": 0.1,
+   "sliver_edges": 0,
+   "solidcraft": ""
+  }
+ },
+ "pass": true
+}
