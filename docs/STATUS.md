@@ -17,6 +17,8 @@ points: `mechanical/cart_a_narrow/README.md`. **Board routed on paper, not built
 - **Wires (2027-01-01):** guided by a slot, a post and a rib in the lid. The motor plug's height is still an estimate.
 - **Board fit (2027-01-01):** one board corner stood in the housing wall (0.31 mm3 per half) and the check had skipped it. Fixed, check tightened,
   full build passes. Do not print halves exported before this fix.
+- **Safety review of the model (2027-01-01):** added a wall between gears and cell bay, a rear opening with a cable-tie stop for bench supply
+  leads, and WATER ONLY / NEVER ON A PERSON on both halves. Open: cell leads and protection circuit, lock signal comes early, stuck lock switch.
 - The scripts in `cart/a` and `cart/a_slim` that read the housing interface file currently stop with `KeyError: 'x'` (its format changed).
   The committed boards are not affected; `a_narrow` does not use that file.
 - Needs an insulating sheet and foam between cell and board. No screw at the rear far corner. The 33 mm E-flite cell does not fit.

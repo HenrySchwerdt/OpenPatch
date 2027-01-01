@@ -11,6 +11,7 @@ import package as pk
 import shells as sh
 import build as ib
 import lock_ball as lb
+import bench_safety as bs
 
 B, C = pk.box, pk.cyl_x
 Y_LEDGE, Y_WALL = 24.0, 22.9       # drive walls: ledge under the board's tail, wall beside its edge
@@ -56,7 +57,7 @@ def bottom_features() -> list[Solid]:
     f = [B((35.4, x1 + 0.2), (18.55, 20.2), (-1.0, z0)), B((x1 + 0.1, x1 + 1.2), (18.55, 22.0), (-1.0, sh.SEAM))]
     f += [B(x, (FE - 1.0, 60.0), (-1.0, z0)) for x in FAR_LEDGES] + [B((59.0, 60.3), (37.0, 60.0), (-1.0, z0))]
     f.append(B((34.8, 36.4), (20.6, 23.6), (-1.0, 4.6)))     # cell front stop, with the middle screw's column
-    return f + wire_guide()
+    return f + wire_guide() + [bs.shield()]
 
 
 def wire_guide() -> list[Solid]:
@@ -90,7 +91,7 @@ def screw_cuts() -> tuple[list[Solid], list[Solid]]:
     x, y = nl.REAR_SCREW
     r1, r2 = sh.CSK_D / 2, sh.HOLE_D / 2
     sink = [pk.cyl_z(x, y, -1.0, nl.REAR_SINK, sh.CSK_D), Solid.make_cone(r1, r2, r1 - r2, pk.Plane(origin=(x, y, nl.REAR_SINK)))]
-    return bot + sink + [cell_tunnel()], top
+    return bot + sink + [cell_tunnel(), bs.lead_opening()] + bs.text_cut(False), top + bs.text_cut(True)
 
 
 _old_cache = ib.use_cache
@@ -103,6 +104,8 @@ def use_cache() -> None:
 
 
 ib.use_cache = use_cache
+_old_skin = sh.skin_openings
+sh.skin_openings = lambda halves: [p for p in _old_skin(halves) if not bs.is_wanted(p)] + bs.faults(halves)
 sh.common_features, sh.bottom_features, sh.top_features, ib.screw_cuts = common_features, bottom_features, top_features, screw_cuts
 
 if __name__ == "__main__":

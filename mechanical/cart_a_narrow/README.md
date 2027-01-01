@@ -59,7 +59,20 @@ must require one change of the signal (off, then on) at every cartridge change. 
   estimate. Measure the real plug with its wires before printing in nylon.**
 - The wires are drawn as boxes (4 x 0.8 mm and 2 x 1.0 mm), so the collision check covers them.
 
+## Bench supply, gear wall, warning text (2027-01-01, `bench_safety.py`)
+From a safety review of the model. All of it is calculated or judged, nothing is tested.
+- **Bench supply instead of the cell:** the motor's boost is fed from the cell connector J3 only; USB just charges. The rear wall now has a
+  3.4 x 2.0 mm opening at the joint for two leads (up to 1.6 mm thick each). Leave the cell out, lay the leads in with their plug on, put a
+  cable tie round them inside the cell bay (it is meant to stop a pull and takes the cell's place), then run them like the cell's wires to J3.
+  Supply: 3.7 V, never above 4.2 V, current limit 1 A (the boost's peak is estimated at 0.7 to 0.9 A). Check the polarity at J3 first.
+  **Never plug in USB while the supply is connected:** the charger shares its line.
+- **Wall between the gears and the cell bay:** 1.1 mm upright, sloped above the cell, 0.9 mm from the pinion and 1.1 mm from the gear.
+- **Text on both halves:** WATER ONLY / NEVER ON / A PERSON, cut 0.4 mm deep. The build checks that 0.7 mm of wall stays behind every letter.
+- Still open from the review: the cell's leads may be too thin for J3's contacts, its protection circuit is unconfirmed (use a protected cell with
+  a factory plug; never cut both leads at once), and the outlet takes a real adapter.
+
 ## Assembly order
+For a bench supply, leave out the cell and lay in the leads as above. The insulating sheet stays. With a cell (logic only, never the motor):
 Motor, rod, gear and cartridge parts; cell (wires to the rear, into the slot); foam and insulating sheet; board; plug in the motor, then the
 cell; lay the wires behind the post and into the lane; lid. Look into the lane from the USB side before tightening the screws.
 
